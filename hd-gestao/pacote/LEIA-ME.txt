@@ -1,0 +1,88 @@
+﻿===============================================================
+  HD Gestão 1.0.0
+  Gestão do grupo HD Serviços — funciona sem internet
+  Fábrica de blocos e pavê  +  Transportes e frota
+===============================================================
+
+UM SÓ PROGRAMA PARA O GRUPO
+
+  Entra uma vez e escolhe o negócio no menu da esquerda:
+    - Visão geral do grupo (lucro, receitas e despesas dos
+      dois negócios juntos, alertas, melhores clientes)
+    - Fábrica de blocos e pavê
+    - Transportes e frota
+  Os clientes são os mesmos nos dois negócios.
+
+
+COMO INSTALAR (2 minutos)
+
+  1. Copie esta pasta inteira para o computador novo
+     (pen USB, disco externo ou rede).
+
+  2. Abra a pasta "Instalador" e faça duplo clique em
+     HDGestao_Setup_1.0.0.exe
+
+  3. Se o Windows mostrar "O Windows protegeu o seu PC":
+     clique em "Mais informações" e depois em
+     "Executar mesmo assim".
+     (Acontece porque o instalador ainda não tem assinatura
+     digital. O ficheiro é seguro.)
+
+  4. Siga o instalador e clique em "Instalar".
+
+  5. No fim fica no ambiente de trabalho o ícone
+     HD Gestão (letras HD brancas sobre fundo azul).
+
+
+PRIMEIRA VEZ QUE ABRE
+
+  Aparece um assistente de 3 passos: dados do grupo,
+  negócios a gerir (fábrica e/ou transportes) e conta de
+  administrador.
+
+  >>> GUARDE BEM A PALAVRA-PASSE DO ADMINISTRADOR.
+      Como o programa funciona offline, não há recuperação
+      por email.
+
+  Depois crie as contas da equipa em Utilizadores. Cada
+  conta pode ver só a fábrica, só os transportes ou os dois.
+  O operador não vê valores em dinheiro.
+
+
+SE O INSTALADOR FOR BLOQUEADO PELO ANTIVÍRUS
+
+  Use a versão portátil: extraia
+  Instalador\HDGestao-portatil.zip para uma pasta
+  (por exemplo C:\HD Gestao) e abra "HD Gestao.exe"
+
+
+REQUISITOS
+
+  Windows 10 ou 11, 64 bits — 400 MB de disco — 4 GB de RAM
+  Não é necessária internet. Não é preciso ser administrador
+  do computador.
+
+
+BACKUPS — IMPORTANTE
+
+  Os dados ficam só neste computador. O programa guarda
+  sozinho uma cópia por dia (últimos 30 dias), mas no mesmo
+  disco. Faça um backup para uma pen pelo menos uma vez por
+  semana:
+  Definições e backup -> Criar backup...
+
+  Os dados ficam em %APPDATA%\HD Gestão
+  (desinstalar o programa NÃO apaga os dados).
+
+
+GUIA COMPLETO, COM IMAGENS
+
+  Documentos\Guia-Instalacao-HD-Gestao.pdf
+
+
+SUPORTE
+
+  KingBalas Ltd — Beira
+  WhatsApp: +258 83 108 5097
+
+===============================================================

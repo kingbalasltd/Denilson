@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>HD Gestão — Guia de instalação e utilização</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 18mm; }
+body { font-family: "Segoe UI", Inter, Arial, sans-serif; color: #1d2633; font-size: 10.6pt; line-height: 1.5; margin: 0; }
+h1 { font-size: 24pt; margin: 0; color: #16304f; }
+h2 { font-size: 14pt; color: #16304f; border-bottom: 2px solid #d9a62e; padding-bottom: 4px; margin: 22px 0 10px; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14px 0 6px; color: #16304f; break-after: avoid; }
+.capa { display: flex; align-items: center; gap: 18px; padding: 10px 0 18px; border-bottom: 1px solid #dde3ea; }
+.capa img { width: 74px; height: 74px; }
+.sub { color: #5b6878; font-size: 11pt; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 10pt; break-inside: avoid; }
+th { text-align: left; background: #eef2f7; color: #16304f; padding: 6px 8px; font-weight: 600; }
+td { padding: 6px 8px; border-bottom: 1px solid #e4e8ee; vertical-align: top; }
+td:first-child { white-space: nowrap; }
+code { font-family: Consolas, monospace; background: #f1f3f6; padding: 1px 5px; border-radius: 3px; font-size: 9.5pt; }
+figure { margin: 10px 0 16px; break-inside: avoid; text-align: center; }
+figure img { width: 100%; border: 1px solid #d5dbe3; border-radius: 6px; }
+figcaption { font-size: 9pt; color: #5b6878; margin-top: 4px; }
+.aviso { background: #fff5e0; border-left: 4px solid #d9a62e; padding: 9px 12px; margin: 10px 0; break-inside: avoid; }
+.perigo { background: #fdecea; border-left: 4px solid #b3261e; padding: 9px 12px; margin: 10px 0; break-inside: avoid; }
+ol, ul { padding-left: 20px; margin: 6px 0; } li { margin: 3px 0; }
+.quebra { break-before: page; }
+.lado { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lado figure { margin: 4px 0 10px; }
+</style></head><body>
+
+<div class="capa"><img src="../../build/icon.png"><div><h1>HD Gestão</h1><div class="sub">Guia de instalação e utilização · versão 1.0.0</div><div class="sub">Grupo HD Serviços — fábrica de blocos e pavê + transportes e frota</div></div></div>
+<p>Um só programa para gerir o grupo. Entra uma vez e escolhe o negócio: <b>Fábrica de blocos e pavê</b>, <b>Transportes e frota</b>, ou a <b>Visão geral do grupo</b>, com os dois negócios juntos. Funciona sem internet: todos os dados ficam guardados neste computador.</p>
+
+<h2>1. O que vem nesta pasta</h2>
+<table><tr><th>Pasta / ficheiro</th><th>Para que serve</th></tr>
+<tr><td><code>Instalador\HDGestao_Setup_1.0.0.exe</code></td><td>Instalador. É o único ficheiro necessário para instalar</td></tr>
+<tr><td><code>Instalador\HDGestao-portatil.zip</code></td><td>Versão sem instalação, para o caso de o instalador ser bloqueado</td></tr>
+<tr><td><code>Documentos\Guia-Instalacao-HD-Gestao.pdf</code></td><td>Este guia</td></tr>
+<tr><td><code>LEIA-ME.txt</code></td><td>Resumo rápido dos passos</td></tr></table>
+<p>Não é preciso descarregar mais nada nem ter internet.</p>
+
+<h2>2. Requisitos do computador</h2>
+<table><tr><td>Sistema</td><td>Windows 10 ou Windows 11, 64 bits</td></tr>
+<tr><td>Espaço em disco</td><td>400 MB para a aplicação, mais espaço para os dados (normalmente poucos MB por ano)</td></tr>
+<tr><td>Memória</td><td>4 GB de RAM ou mais</td></tr>
+<tr><td>Internet</td><td>Não é necessária, nem para instalar nem para trabalhar</td></tr>
+<tr><td>Permissões</td><td>Não é preciso ser administrador do computador</td></tr></table>
+
+<h2>3. Instalar</h2>
+<ol>
+<li>Copie a pasta <b>HD Gestão - Instalação</b> para o computador (por pen USB, por exemplo).</li>
+<li>Abra a pasta <b>Instalador</b> e faça duplo clique em <code>HDGestao_Setup_1.0.0.exe</code>.</li>
+<li><b>Aviso do Windows:</b> como o instalador ainda não tem assinatura digital, o Windows pode mostrar "O Windows protegeu o seu PC". Carregue em <b>Mais informações</b> e depois em <b>Executar mesmo assim</b>.</li>
+<li>Carregue em <b>Seguinte</b>, confirme a pasta de instalação (a sugerida serve) e carregue em <b>Instalar</b>.</li>
+<li>No fim aparece no ambiente de trabalho o ícone <b>HD Gestão</b> (letras HD brancas sobre fundo azul). O mesmo atalho fica também no menu Iniciar.</li>
+</ol>
+<p>A aplicação instala-se para o utilizador actual do Windows. Se outra pessoa usar o mesmo computador com outra conta do Windows, deve instalar também na conta dela.</p>
+<h3>Alternativa sem instalação</h3>
+<p>Se o instalador for bloqueado (por exemplo por um antivírus), use a versão portátil: extraia <code>HDGestao-portatil.zip</code> para uma pasta (por exemplo <code>C:\HD Gestao</code>) e abra <code>HD Gestao.exe</code>. Para ter o ícone no ambiente de trabalho: botão direito em <code>HD Gestao.exe</code> → Mostrar mais opções → Enviar para → Ambiente de trabalho (criar atalho).</p>
+
+<h2>4. Primeira utilização</h2>
+<p>Ao abrir a aplicação pela primeira vez, aparece um assistente de 3 passos (menos de 2 minutos):</p>
+<ol>
+<li><b>Dados do grupo</b> — nome (HD Serviços, Lda), NUIT, telefone, cidade e província. Aparecem nos relatórios, guias e fichas impressas.</li>
+<li><b>Negócios do grupo</b> — marque os negócios a gerir (fábrica de blocos, transportes, ou os dois) e o nome de cada um.</li>
+<li><b>Conta de administrador</b> — o seu nome, nome de acesso e palavra-passe.</li>
+</ol>
+<div class="lado"><figure><img src="img/assistente2.png"><figcaption>Passo 2 — negócios do grupo</figcaption></figure><figure><img src="img/assistente3.png"><figcaption>Passo 3 — conta de administrador</figcaption></figure></div>
+<div class="aviso"><b>Guarde bem esta palavra-passe.</b> Como a aplicação funciona offline, não há recuperação por email. Recomenda-se criar depois uma segunda conta de administrador.</div>
+<h3>Dados de demonstração</h3>
+<p>Se marcar <b>Criar dados de demonstração</b> no passo 3, a aplicação cria produtos, máquinas, encomendas, camiões, motoristas, viagens, abastecimentos e despesas de exemplo, para experimentar ou mostrar a outras pessoas. Para começar a trabalhar com os dados reais: <b>Definições e backup → Apagar todos os dados</b> e o assistente aparece de novo.</p>
+
+<h2>5. Como está organizado</h2>
+<p>No menu da esquerda, em <b>Negócios</b>, escolhe onde quer trabalhar. O menu por baixo muda conforme o negócio escolhido.</p>
+<figure><img src="img/grupo.png"><figcaption>Visão geral do grupo — receitas, despesas e lucro dos dois negócios, com alertas de ambos</figcaption></figure>
+<table><tr><th>Área</th><th>O que tem</th></tr>
+<tr><td>Visão geral do grupo</td><td>Lucro do grupo e de cada negócio, receita por negócio mês a mês, contas a receber, alertas, melhores clientes. <b>Relatório consolidado</b> para imprimir, PDF ou Excel.</td></tr>
+<tr><td>Fábrica de blocos e pavê</td><td>Produção por turno, paragens, máquinas, matéria-prima e stock, produtos e custo por unidade, encomendas, entregas com guia de remessa, recebimentos, despesas e relatórios.</td></tr>
+<tr><td>Transportes e frota</td><td>Veículos, motoristas, documentos com aviso de validade, viagens com o lucro de cada uma, despacho, combustível e consumo, manutenções, receitas, despesas, pagamentos e relatórios.</td></tr>
+<tr><td>Clientes</td><td>Os mesmos clientes nos dois negócios. Na ficha do cliente vê o que comprou na fábrica e o que transportou.</td></tr></table>
+<p>A barra de pesquisa no topo procura em tudo: clientes, encomendas, viagens, matrículas, motoristas.</p>
+
+<h2>6. Fábrica de blocos e pavê — por onde começar</h2>
+<ol>
+<li><b>Gestão → Produtos:</b> registe os blocos e pavês, com preço de venda e a receita (cimento, areia, pó de pedra por unidade).</li>
+<li><b>Produção → Matérias-primas:</b> registe o cimento, a areia e os outros materiais, com o stock actual e o stock mínimo.</li>
+<li><b>Produção → Máquinas:</b> registe as máquinas de blocos e a betoneira.</li>
+<li><b>Produção:</b> todos os dias, registe o que cada turno fabricou e as paragens. O stock de produto aumenta e o de matéria-prima desce sozinhos.</li>
+<li><b>Vendas → Encomendas e Entregas:</b> registe as encomendas dos clientes, as entregas (com guia de remessa para imprimir) e os pagamentos.</li>
+</ol>
+<figure><img src="img/fabrica.png"><figcaption>Painel da fábrica</figcaption></figure>
+<p>Se o grupo também tem os transportes activos, ao registar uma entrega pode escolher o camião e o motorista da frota.</p>
+
+<h2 class="quebra">7. Transportes e frota — por onde começar</h2>
+<ol>
+<li><b>Frota → Veículos:</b> registe os camiões (matrícula, marca, capacidade, quilometragem).</li>
+<li><b>Frota → Motoristas:</b> registe os motoristas e a validade da carta de condução.</li>
+<li><b>Frota → Documentos:</b> registe seguros, inspecções, licenças e livretes com a data de validade — a aplicação avisa 30 dias antes de vencerem.</li>
+<li><b>Operações → Viagens → Nova viagem:</b> cliente, rota, camião, motorista e preço do frete. A receita do cliente é criada sozinha. Durante a viagem registe as despesas (portagens, alimentação…) e o combustível. Ao concluir, a aplicação mostra o lucro da viagem e o custo por km.</li>
+<li><b>Manutenção → Combustível:</b> registe cada abastecimento com o odómetro; a aplicação calcula o consumo de cada camião (litros por 100 km).</li>
+<li><b>Operações → Despacho:</b> veja onde está cada camião neste momento e as viagens planeadas.</li>
+</ol>
+<figure><img src="img/viagem.png"><figcaption>Ficha de uma viagem, com o lucro calculado</figcaption></figure>
+<figure><img src="img/despacho.png"><figcaption>Quadro de despacho</figcaption></figure>
+
+<h2 class="quebra">8. Utilizadores e permissões</h2>
+<p>O administrador cria contas em <b>Sistema → Utilizadores → Novo utilizador</b>. Cada conta tem um perfil e os negócios a que tem acesso (só a fábrica, só os transportes, ou os dois):</p>
+<table><tr><th>Perfil</th><th>Pode usar</th></tr>
+<tr><td>Administrador</td><td>Tudo, em todos os negócios, incluindo utilizadores, definições e backup</td></tr>
+<tr><td>Gestor</td><td>Tudo nos negócios a que tem acesso, excepto gerir utilizadores</td></tr>
+<tr><td>Financeiro</td><td>Vendas e receitas, despesas, pagamentos, resumo financeiro, clientes e relatórios</td></tr>
+<tr><td>Operador</td><td>O dia-a-dia: produção, máquinas, entregas, viagens, despacho, combustível, manutenção. <b>Não vê preços, custos, vendas nem lucros.</b></td></tr></table>
+<figure><img src="img/utilizadores.png"><figcaption>Utilizadores, com o perfil e os negócios de cada um</figcaption></figure>
+
+<h2 class="quebra">9. Backups — muito importante</h2>
+<p>Como os dados estão só neste computador, se o computador avariar ou for roubado, os dados perdem-se — a não ser que tenha um backup noutro sítio.</p>
+<ul>
+<li><b>Backup automático:</b> todos os dias a aplicação guarda sozinha uma cópia (guarda os últimos 30 dias). Isto protege contra erros, mas não contra avaria do computador.</li>
+<li><b>Backup manual:</b> em <b>Definições e backup → Criar backup…</b> escolha uma pen USB ou disco externo. É criado um ficheiro <code>.hdbackup</code> com todos os dados dos dois negócios.</li>
+</ul>
+<div class="aviso"><b>Recomendação:</b> faça um backup manual para uma pen pelo menos uma vez por semana e guarde a pen fora do escritório. A aplicação avisa na Visão geral quando o último backup tem mais de 7 dias.</div>
+<figure><img src="img/backup.png"><figcaption>Definições e backup</figcaption></figure>
+<h3>Restaurar</h3>
+<p><b>Definições e backup → Restaurar backup…</b> e escolha o ficheiro. A aplicação mostra de que empresa é o backup e pede confirmação. Antes de substituir, guarda automaticamente uma cópia dos dados actuais na pasta de backups.</p>
+<h3>Passar os dados para outro computador</h3>
+<ol>
+<li>No computador antigo: <b>Criar backup…</b> para uma pen.</li>
+<li>No computador novo: instale o HD Gestão e conclua o assistente (pode usar dados provisórios).</li>
+<li><b>Restaurar backup…</b> e escolha o ficheiro da pen.</li>
+<li>Entre com o utilizador e a palavra-passe do computador antigo.</li>
+</ol>
+
+<h2>10. Onde ficam os dados</h2>
+<p><code>%APPDATA%\HD Gestão\dados\</code></p>
+<table><tr><th>Ficheiro / pasta</th><th>Conteúdo</th></tr>
+<tr><td><code>hd-gestao.json</code></td><td>Os dados do grupo (os dois negócios)</td></tr>
+<tr><td><code>hd-gestao.json.anterior</code></td><td>A versão anterior, usada se o ficheiro principal se estragar (por exemplo, falta de luz)</td></tr>
+<tr><td><code>backups\</code></td><td>Backups automáticos diários e cópias de segurança antes de restaurar ou apagar</td></tr></table>
+<p>Pode abrir esta pasta em <b>Definições e backup → Abrir pasta dos dados</b>.</p>
+
+<h2>11. Actualizar para uma versão nova</h2>
+<p>Feche o programa e execute o instalador da versão nova no mesmo computador. Os dados mantêm-se. Por precaução, faça um backup manual antes.</p>
+
+<h2>12. Desinstalar</h2>
+<p>Definições do Windows → Aplicações → HD Gestão → Desinstalar. A desinstalação <b>não apaga os dados</b> (a pasta acima mantém-se), para que uma reinstalação os recupere. Para apagar tudo, faça primeiro um backup e depois apague a pasta <code>%APPDATA%\HD Gestão</code>.</p>
+
+<h2>13. Problemas frequentes</h2>
+<table><tr><th>Problema</th><th>Solução</th></tr>
+<tr><td>"O Windows protegeu o seu PC"</td><td>Mais informações → Executar mesmo assim (ver secção 3)</td></tr>
+<tr><td>O antivírus bloqueia o instalador</td><td>Use a versão portátil (secção 3) ou peça ao responsável de informática para autorizar o ficheiro</td></tr>
+<tr><td>Esqueci a palavra-passe</td><td>Outro administrador pode definir uma nova em Utilizadores → Editar. Se for o único administrador, contacte o suporte</td></tr>
+<tr><td>Não vejo o ícone</td><td>Procure HD Gestão no menu Iniciar e arraste-o para o ambiente de trabalho</td></tr>
+<tr><td>Um funcionário não vê um negócio</td><td>Utilizadores → Editar → marque o negócio</td></tr>
+<tr><td>O PDF não abre</td><td>Precisa de um leitor de PDF (o Microsoft Edge serve)</td></tr>
+<tr><td>O Excel mostra acentos errados</td><td>Abra o ficheiro .csv com duplo clique (não pelo "Importar texto"). O ficheiro já vem preparado para o Excel</td></tr></table>
+<p style="margin-top:18px"><b>Suporte:</b> KingBalas Ltd, Beira — WhatsApp +258 83 108 5097</p>
+</body></html>

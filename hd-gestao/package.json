@@ -1,0 +1,49 @@
+{
+  "name": "hd-gestao",
+  "productName": "HD Gestão",
+  "version": "1.0.0",
+  "description": "HD Gestão — gestão do grupo HD Serviços: fábrica de blocos e transportes. Funciona sem internet.",
+  "author": "KingBalas Ltd",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --x64 && makensis -V2 build/instalador.nsi"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "^25.1.8",
+    "resedit": "^2.0.3"
+  },
+  "build": {
+    "appId": "mz.kingbalas.hdgestao",
+    "productName": "HD Gestão",
+    "copyright": "© 2026 KingBalas Ltd",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "app/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "HD Gestao",
+      "artifactName": "HDGestao-portatil.${ext}",
+      "signAndEditExecutable": false
+    },
+    "afterPack": "build/afterPack.mjs"
+  }
+}
