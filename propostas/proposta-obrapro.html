@@ -33,7 +33,7 @@
   .caixa .rot { font-size: 7.5pt; letter-spacing: 1.5pt; color: var(--ouro-esc); font-weight: 700; margin-bottom: 1.5mm; }
   .campo { display: inline-block; min-width: 55mm; border-bottom: 1px dotted #999; color: #999; }
 
-  .hero { background: var(--creme); border-left: 3px solid var(--ouro); padding: 3.5mm 5mm; border-radius: 0 3mm 3mm 0; margin-bottom: 4.5mm; }
+  .hero { background: var(--creme); border-left: 3px solid var(--ouro); padding: 3mm 5mm; border-radius: 0 3mm 3mm 0; margin-bottom: 4.5mm; }
   .hero h2 { margin-bottom: 1.5mm; }
   .problemas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-bottom: 4.5mm; }
   .problemas div { border: 1px solid var(--linha); border-radius: 3mm; padding: 2.5mm 3.5mm; font-size: 8.6pt; }
@@ -46,7 +46,7 @@
   .mod p { margin: 0; font-size: 8.2pt; color: #444; line-height: 1.32; }
   .mod.extra .n { background: var(--ouro); color: #000; }
 
-  .selos { display: flex; gap: 2.5mm; flex-wrap: wrap; margin: 4mm 0 0; }
+  .selos { display: flex; gap: 2.5mm; flex-wrap: wrap; margin: 3mm 0 0; }
   .selos span { background: var(--creme); border: 1px solid var(--linha); border-radius: 2mm; padding: 1.5mm 3mm; font-size: 8.2pt; font-weight: 600; }
 
   table { width: 100%; border-collapse: collapse; }
@@ -99,25 +99,25 @@
 
     <div class="hero">
       <h2>ObraPro — <span class="ouro">a sua obra, controlada do escritório ao estaleiro.</span></h2>
-      <p>Um sistema feito para empreiteiros em Moçambique: cada obra com os seus trabalhadores, salários, materiais, máquinas, progresso e pagamentos — num só lugar. O encarregado regista no telemóvel, no estaleiro; o dono vê tudo no escritório, <b>em tempo real</b>.</p>
+      <p>Um sistema feito para empreiteiros em Moçambique — <b>edifícios, estradas, pontes, drenagem e outras obras</b>. Cada obra com os seus trabalhadores, salários, materiais, máquinas, progresso e pagamentos, num só lugar. O encarregado regista no telemóvel, no estaleiro; o dono vê tudo no escritório, <b>em tempo real</b>.</p>
     </div>
 
     <div class="problemas">
       <div><b>“Quanto já gastei nesta obra?”</b>Custo real por obra, comparado com o orçamento — antes de ser tarde.</div>
       <div><b>“O que o cliente ainda me deve?”</b>Trabalho feito, medido e facturado — e o que falta receber.</div>
-      <div><b>“Onde está o material?”</b>Cimento, ferro e blocos controlados por obra, com alertas de falta.</div>
+      <div><b>“Onde está o material?”</b>Cimento, ferro, brita e betume controlados por obra, com alertas de falta.</div>
     </div>
 
     <h2>O que o sistema faz</h2>
     <div class="modulos">
-      <div class="mod"><div class="n">1</div><div><h3>Obras / projectos</h3><p>Várias obras em simultâneo: cliente, local, valor do contrato, prazos e estado.</p></div></div>
+      <div class="mod"><div class="n">1</div><div><h3>Obras / projectos</h3><p>Várias obras em simultâneo — edifício, estrada, ponte ou outra: cliente, local, valor do contrato, prazos e estado.</p></div></div>
       <div class="mod"><div class="n">2</div><div><h3>Trabalhadores e presenças</h3><p>Equipas por obra, presença diária no telemóvel, horas extra.</p></div></div>
       <div class="mod"><div class="n">3</div><div><h3>Salários e vales</h3><p>Calculados pelas presenças; vales, pagos e em dívida por trabalhador.</p></div></div>
-      <div class="mod"><div class="n">4</div><div><h3>Stock e materiais</h3><p>Entradas, consumo por obra, transferências estaleiro → obra, alertas.</p></div></div>
-      <div class="mod"><div class="n">5</div><div><h3>Progresso da obra</h3><p>Fases (fundação, estrutura, alvenaria, cobertura, acabamentos) em %, previsto × real.</p></div></div>
+      <div class="mod"><div class="n">4</div><div><h3>Stock e materiais</h3><p>Cimento, ferro, blocos, brita, betume…: entradas, consumo por obra, transferências, alertas.</p></div></div>
+      <div class="mod"><div class="n">5</div><div><h3>Progresso da obra</h3><p>Fases prontas por tipo de obra (ex.: terraplenagem, base, pavimentação), medidas em m², m³, ton ou km; previsto × real.</p></div></div>
       <div class="mod"><div class="n">6</div><div><h3>Trabalho feito por receber</h3><p>Autos de medição: medido, facturado, pago — e o saldo do cliente.</p></div></div>
       <div class="mod"><div class="n">7</div><div><h3>Pagamentos</h3><p>Recebimentos do cliente; pagamentos a fornecedores, trabalhadores e subempreiteiros.</p></div></div>
-      <div class="mod"><div class="n">8</div><div><h3>Máquinas na obra</h3><p>Próprias ou alugadas: em que obra estão, horas, combustível, custo de aluguer.</p></div></div>
+      <div class="mod"><div class="n">8</div><div><h3>Máquinas na obra</h3><p>Motoniveladora, cilindro, escavadora, basculante…: em que obra estão, horas, combustível, aluguer.</p></div></div>
       <div class="mod"><div class="n">9</div><div><h3>Orçamento × custo real</h3><p>Lucro ou prejuízo de cada obra, por categoria de custo.</p></div></div>
       <div class="mod"><div class="n">10</div><div><h3>Relatórios e permissões</h3><p>Diários, semanais, mensais (PDF/Excel). Dono, engenheiro e encarregado — cada um vê o que deve.</p></div></div>
       <div class="mod extra"><div class="n">+</div><div><h3>Fotos da obra</h3><p>O encarregado envia fotos do progresso, organizadas por fase e data.</p></div></div>
@@ -152,7 +152,7 @@
       <thead><tr><th style="width:9mm">Nº</th><th>DESCRIÇÃO</th><th>VALOR</th></tr></thead>
       <tbody>
         <tr><td>01</td><td><b>Sistema de Gestão de Obras (10 módulos)</b>
-          <ul><li>Obras / projectos</li><li>Trabalhadores e presenças</li><li>Salários e vales</li><li>Stock e materiais</li><li>Progresso por fases</li><li>Autos de medição e saldo do cliente</li><li>Pagamentos e recebimentos</li><li>Máquinas na obra</li><li>Orçamento × custo real</li><li>Relatórios e permissões</li></ul></td><td>Incluído</td></tr>
+          <ul><li>Obras / projectos</li><li>Trabalhadores e presenças</li><li>Salários e vales</li><li>Stock e materiais</li><li>Progresso por fases (edifícios, estradas, pontes)</li><li>Autos de medição e saldo do cliente</li><li>Pagamentos e recebimentos</li><li>Máquinas na obra</li><li>Orçamento × custo real</li><li>Relatórios e permissões</li></ul></td><td>Incluído</td></tr>
         <tr><td>02</td><td><b>Módulos extra</b>
           <ul><li>Fotos da obra por fase</li><li>Subempreiteiros</li><li>Portal do dono de obra</li><li>Importação do mapa de quantidades (Excel)</li></ul></td><td>Incluído</td></tr>
         <tr><td>03</td><td><b>Personalização</b> — nome, logótipo e cores da empresa; configuração das obras, utilizadores e dados iniciais.</td><td>Incluído</td></tr>
