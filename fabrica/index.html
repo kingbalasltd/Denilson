@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c2530">
+<title>FabriBloco MZ</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="raiz"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  (async () => {
+    // ?demo abre logo com dados de demonstração (para apresentações)
+    if (new URLSearchParams(location.search).has('demo') && !localStorage.getItem(CHAVE_DB)) await demoRapido();
+    iniciar();
+  })();
+</script>
+</body>
+</html>
