@@ -1,0 +1,9 @@
+﻿Relatório de frota
+Período: 2026-01-01 a 2026-12-31
+Gerado em: 10/09/2026, 11:04:34
+
+Matrícula;Veículo;Ano;Tipo;Estado;Km actuais;Viagens;Km no período;Receita;Custos;Lucro
+AAA-123-MC;Scania R440;2018;Camião articulado;Em viagem;400800;3;4000;620000;304114,5;315885,5
+ABC-456-MP;Mercedes-Benz Actros 2645;2020;Camião;Em manutenção;228584;3;2284;361000;150848,5;210151,5
+ADE-789-MC;Toyota Hiace;2019;Carrinha;Disponível;151616;2;416;34500;15722,25;18777,75
+TOTAL;;;;;;8;6700;1015500;470685,25;544814,75

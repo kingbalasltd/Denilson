@@ -1,0 +1,16 @@
+OK
+frota: 3 linha(s)
+viagens: 10 linha(s)
+receitas: 8 linha(s)
+despesas: 45 linha(s)
+combustivel: 3 linha(s)
+manutencao: 4 linha(s)
+motoristas: 4 linha(s)
+rentabilidade-veiculo: 3 linha(s)
+rentabilidade-viagem: 10 linha(s)
+financeiro: 4 linha(s)
+documentos: 6 linha(s)
+PDF rentabilidade-veiculo: 123611 bytes
+PDF financeiro: 130229 bytes
+PDF documentos: 121885 bytes
+PDF viagem VG2026-0008: 136123 bytes

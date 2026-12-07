@@ -1,0 +1,14 @@
+﻿Relatório de receitas
+Período: 2026-01-01 a 2026-12-31
+Gerado em: 10/09/2026, 11:04:34
+
+Data;Cliente;Descrição;Viagem;Facturado;Recebido;Em dívida;Estado
+2026-09-04;Construtora Limpopo, SA;Viagem VG2026-0008;VG2026-0008;185000;55500;129500;Parcial
+2026-08-13;Agro Niassa, Lda;Viagem VG2026-0007;VG2026-0007;125000;62500;62500;Parcial
+2026-08-02;Distribuidora Zambeze, Lda;Viagem VG2026-0006;VG2026-0006;16000;16000;0;Pago
+2026-07-19;Cimentos de Moçambique, SA;Viagem VG2026-0005;VG2026-0005;78000;78000;0;Pago
+2026-07-06;Mercado Grossista Nampula;Viagem VG2026-0004;VG2026-0004;310000;310000;0;Pago
+2026-06-19;Construtora Limpopo, SA;Viagem VG2026-0003;VG2026-0003;18500;18500;0;Pago
+2026-06-12;Distribuidora Zambeze, Lda;Viagem VG2026-0002;VG2026-0002;98000;98000;0;Pago
+2026-06-05;Cimentos de Moçambique, SA;Viagem VG2026-0001;VG2026-0001;185000;185000;0;Pago
+TOTAL;;;;1015500;823500;192000;

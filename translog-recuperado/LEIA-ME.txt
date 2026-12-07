@@ -1,0 +1,64 @@
+﻿===============================================================
+  TransLog MZ 1.0.0
+  Gestão de transporte e frota — funciona sem internet
+===============================================================
+
+COMO INSTALAR (2 minutos)
+
+  1. Copie esta pasta inteira para o computador novo
+     (pen USB, disco externo ou rede).
+
+  2. Abra a pasta "Instalador" e faça duplo clique em
+     TransLogMZ_Setup_1.0.0.exe
+
+  3. Se o Windows mostrar "O Windows protegeu o seu PC":
+     clique em "Mais informações" e depois em
+     "Executar mesmo assim".
+     (Acontece porque o instalador ainda não tem assinatura
+     digital. O ficheiro é seguro.)
+
+  4. Siga o instalador e clique em "Instalar".
+
+  5. No fim fica no ambiente de trabalho o ícone
+     TransLog MZ (um camião branco sobre fundo azul).
+
+
+PRIMEIRA VEZ QUE ABRE
+
+  Aparece um assistente de 4 passos: dados da empresa,
+  conta de administrador e algumas preferências.
+
+  >>> GUARDE BEM A PALAVRA-PASSE DO ADMINISTRADOR.
+      Como o programa funciona offline, não há recuperação
+      por email.
+
+
+SE O INSTALADOR FOR BLOQUEADO PELO ANTIVÍRUS
+
+  Use a versão portátil: extraia
+  Instalador\TransLogMZ-portatil.zip para uma pasta
+  (por exemplo C:\TransLog MZ) e abra TransLog MZ.exe
+
+
+REQUISITOS
+
+  Windows 10 ou 11, 64 bits — 400 MB de disco — 4 GB de RAM
+  Não é necessária internet. Não é preciso ser administrador
+  do computador.
+
+
+BACKUPS — IMPORTANTE
+
+  Os dados ficam só neste computador. Faça um backup para
+  uma pen pelo menos uma vez por semana:
+  menu Backup -> Criar backup...
+
+
+GUIA COMPLETO, COM IMAGENS
+
+  Documentos\Guia-Instalacao-TransLog-MZ.pdf
+  (instalação, primeiros passos, utilizadores, backups,
+  passar os dados para outro computador e problemas
+  frequentes)
+
+===============================================================

@@ -1,0 +1,16 @@
+﻿Relatório de viagens
+Período: 2026-01-01 a 2026-12-31
+Gerado em: 10/09/2026, 11:04:34
+
+Número;Data;Cliente;Veículo;Motorista;Rota;Estado;Receita;Despesas;Lucro
+VG2026-0010;2026-09-12;Agro Niassa, Lda;ADE-789-MC;Carlos Alberto Nhamirre;Maputo -> Maxixe;Planeada;32000;0;32000
+VG2026-0009;2026-09-08;Mercado Grossista Nampula;AAA-123-MC;Joaquim Manuel Chissano;Tete -> Maputo;Em andamento;240000;10675;229325
+VG2026-0008;2026-09-01;Construtora Limpopo, SA;ABC-456-MP;Armando Sitoe;Maputo -> Beira;Concluída;185000;41887;143113
+VG2026-0007;2026-08-11;Agro Niassa, Lda;AAA-123-MC;Joaquim Manuel Chissano;Nampula -> Lichinga;Concluída;125000;26190,5;98809,5
+VG2026-0006;2026-08-01;Distribuidora Zambeze, Lda;ADE-789-MC;Carlos Alberto Nhamirre;Beira -> Chimoio;Concluída;16000;2565;13435
+VG2026-0005;2026-07-17;Cimentos de Moçambique, SA;ABC-456-MP;Armando Sitoe;Maputo -> Inhambane;Concluída;78000;19586;58414
+VG2026-0004;2026-07-02;Mercado Grossista Nampula;AAA-123-MC;Joaquim Manuel Chissano;Maputo -> Nampula;Concluída;310000;112775,75;197224,25
+VG2026-0003;2026-06-18;Construtora Limpopo, SA;ADE-789-MC;Carlos Alberto Nhamirre;Maputo -> Xai-Xai;Concluída;18500;3407,25;15092,75
+VG2026-0002;2026-06-10;Distribuidora Zambeze, Lda;ABC-456-MP;Armando Sitoe;Beira -> Tete;Concluída;98000;20525,5;77474,5
+VG2026-0001;2026-06-02;Cimentos de Moçambique, SA;AAA-123-MC;Joaquim Manuel Chissano;Maputo -> Beira;Concluída;185000;45723,25;139276,75
+TOTAL;;;;;;;1287500;283335,25;1004164,75

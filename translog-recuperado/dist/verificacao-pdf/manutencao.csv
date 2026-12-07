@@ -1,0 +1,10 @@
+﻿Relatório de manutenção
+Período: 2026-01-01 a 2026-12-31
+Gerado em: 10/09/2026, 11:04:34
+
+Data;Veículo;Tipo;Descrição;Oficina;Peças;Mão-de-obra;Total;Estado;Próxima
+2026-09-18;ADE-789-MC;Preventiva;Revisão periódica (em atraso);Oficina Central Maputo;3800;1500;5300;Agendada;--
+2026-09-08;ABC-456-MP;Correctiva;Substituição de embraiagem;Oficina Central Maputo;28500;9000;37500;Em andamento;--
+2026-07-27;AAA-123-MC;Preventiva;Revisão dos 400.000 km;Oficina Central Maputo;22900;8500;31400;Concluída;2027-01-23
+2026-06-07;ADE-789-MC;Preventiva;Mudança de óleo e filtros;Oficina Central Maputo;3600;1200;4800;Concluída;2026-09-05
+TOTAL;;;;;58800;20200;79000;;

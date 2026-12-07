@@ -1,0 +1,179 @@
+{
+  "data": "2026-09-10T09:01:24.573Z",
+  "pasta_dados": "C:\\Users\\VICTUS\\AppData\\Local\\Temp\\translog-e2e-DQUyyq",
+  "total": 34,
+  "falhas": 0,
+  "erros_consola": [],
+  "passos": [
+    {
+      "ok": true,
+      "passo": "Mostra o assistente de primeira utilizacao",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Recusa avancar sem nome da empresa",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Preenche os dados da empresa",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Recusa palavras-passe diferentes",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Conclui com dados de demonstracao",
+      "detalhe": "painel carregado com dados de demonstracao"
+    },
+    {
+      "ok": true,
+      "passo": "Abre o ecra Veículos",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre o ecra Motoristas",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre o ecra Documentos",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre o ecra Viagens",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre o ecra Despacho",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre o ecra Resumo financeiro",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre o ecra Receitas",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre o ecra Despesas",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre o ecra Pagamentos",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre o ecra Manutenções",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre o ecra Combustível",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre o ecra Clientes",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre o ecra Relatórios",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre o ecra Utilizadores",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre o ecra Backup",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre o ecra Definições",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre a ficha de uma viagem com lucro calculado",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Abre a ficha de um veiculo com rentabilidade",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Cria um veiculo pelo formulario",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Recusa matricula repetida com mensagem no campo",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Gera o relatorio de rentabilidade por veiculo",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Pesquisa global encontra uma viagem pela cidade",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Termina e volta a iniciar sessao",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "O administrador cria uma conta de operador",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "O operador nao ve os resultados financeiros da empresa",
+      "detalhe": "menu: Dashboard, Veículos, Motoristas, Documentos6, Viagens, Despacho, Clientes"
+    },
+    {
+      "ok": true,
+      "passo": "O operador nao consegue eliminar um veiculo",
+      "detalhe": "sem botao na interface; pedido directo recusado pelo servidor"
+    },
+    {
+      "ok": true,
+      "passo": "Volta a entrar como administrador",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Depois de reiniciar, pede sessao (nao repete o assistente)",
+      "detalhe": ""
+    },
+    {
+      "ok": true,
+      "passo": "Os dados persistem depois de reiniciar",
+      "detalhe": "veiculo MMM-777-MP continua na base de dados"
+    }
+  ]
+}
