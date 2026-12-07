@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ObraPro MZ — Prospecção de empreiteiros</title>
+<style>
+:root{--preto:#0e0e10;--ouro:#c9a227;--ouro-claro:#f3e3a6;--cinza:#6b6f76;--linha:#e4e1d8;--fundo:#faf8f3;--verde:#1a7f4b;--vermelho:#b42318;--azul:#2c6db0}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d1d1f;background:var(--fundo)}
+header{background:var(--preto);color:#fff;padding:28px 32px 22px;border-bottom:4px solid var(--ouro)}
+header h1{margin:0;font-size:26px;letter-spacing:.2px}
+header h1 b{color:var(--ouro)}
+header p{margin:6px 0 0;color:#cfcfd4}
+nav{position:sticky;top:0;z-index:5;background:#16161a;display:flex;gap:4px;padding:8px 24px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;padding:6px 12px;border-radius:6px;font-size:14px}
+nav a:hover{background:#2a2a30;color:var(--ouro)}
+main{max-width:1180px;margin:0 auto;padding:24px 24px 60px}
+section{margin-top:34px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid var(--ouro);display:inline-block}
+h3{font-size:16px;margin:18px 0 6px}
+.cartao{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:16px 18px;margin:12px 0}
+.grelha{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--linha);border-left:4px solid var(--ouro);border-radius:8px;padding:12px 14px}
+.kpi b{display:block;font-size:22px}
+.kpi span{color:var(--cinza);font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--linha);border-radius:10px;overflow:hidden;font-size:13.5px}
+th{background:#f1ede2;text-align:left;padding:9px 10px;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:#4a4a50}
+td{padding:9px 10px;border-top:1px solid var(--linha);vertical-align:top}
+td small{color:var(--cinza);display:block}
+.tier{display:inline-block;font-weight:700;border-radius:5px;padding:1px 8px;font-size:12px}
+.tA{background:#e3f4ea;color:var(--verde)}.tB{background:#e6effa;color:var(--azul)}.tC{background:#f2f2f2;color:#777}
+.etq{display:inline-block;font-size:11.5px;border-radius:4px;padding:0 6px;background:#fff7dc;color:#7a5a00;border:1px solid #efdc9b}
+select{font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--linha);border-radius:6px;background:#fff}
+textarea.nota{width:100%;min-height:34px;font:inherit;font-size:12.5px;border:1px solid var(--linha);border-radius:6px;padding:4px 6px;resize:vertical}
+.msg{background:#fff;border:1px solid var(--linha);border-radius:10px;margin:12px 0;overflow:hidden}
+.msg-cab{display:flex;justify-content:space-between;align-items:center;background:#f1ede2;padding:8px 14px;font-weight:600;font-size:14px}
+.msg pre{margin:0;padding:14px 16px;white-space:pre-wrap;font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wa pre{background:#e7f8dc}
+button{font:inherit;font-size:13px;border:1px solid #d4c38a;background:var(--ouro-claro);border-radius:6px;padding:4px 10px;cursor:pointer}
+button:hover{background:var(--ouro);color:#000}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.ctl input{font:inherit;padding:6px 10px;border:1px solid var(--linha);border-radius:6px;min-width:260px}
+.aviso{background:#fff7dc;border:1px solid #efdc9b;border-radius:8px;padding:10px 14px;font-size:14px}
+ol li,ul li{margin:4px 0}
+.fontes li{font-size:13px;word-break:break-all}
+.ok{color:var(--verde);font-weight:600}.nao{color:var(--vermelho)}
+@media print{nav,button,select,textarea{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1><b>ObraPro MZ</b> — Prospecção de empreiteiros</h1>
+  <p>KingBalas · Lista de alvos a partir de contratos públicos, mensagens prontas e seguimento · Dezembro 2026</p>
+</header>
+<nav>
+  <a href="#estrategia">Estratégia</a><a href="#alvos">Alvos</a><a href="#mensagens">Mensagens</a><a href="#objeccoes">Objecções</a><a href="#chamada">Chamada / demo</a><a href="#mais">Encontrar mais</a><a href="#fontes">Fontes</a>
+</nav>
+<main>
+
+<section id="estrategia">
+<h2>1. Estratégia</h2>
+<div class="grelha">
+  <div class="kpi"><b>Cliente ideal</b><span>Empreiteiro moçambicano, 20–300 trabalhadores, 2+ obras ao mesmo tempo, ganha concursos da ANE, municípios, FIPAG/FIPAAS, escolas</span></div>
+  <div class="kpi"><b>A dor</b><span>Folhas de presenças em papel, vales esquecidos, não sabe quanto gastou por obra, trabalho feito e ainda não facturado</span></div>
+  <div class="kpi"><b>Oferta</b><span>45 000 MT pagamento único, 12 meses de alojamento incluídos · renovação 6 000 MT/ano · com a marca da empresa</span></div>
+  <div class="kpi"><b>Canal</b><span>WhatsApp primeiro (curto + 2 imagens), depois chamada de 20 min para mostrar o sistema</span></div>
+</div>
+<div class="cartao">
+<b>Porquê usar contratos públicos?</b> Quem acabou de ganhar um contrato tem dinheiro a entrar, obra a arrancar, gente a contratar e pressão do dono da obra (ANE, município) para mostrar progresso e autos de medição. É o melhor momento para falar com eles. Cada mensagem refere a obra concreta que ganharam: mostra que fizemos o trabalho de casa.
+</div>
+<div class="aviso"><b>Atenção:</b> o ObraPro ainda está em fase de design (temos as maquetes). Não prometer data de entrega na primeira mensagem. Vender os primeiros 2–3 como <b>clientes-piloto</b>: eles ajudam a afinar o sistema e recebem prioridade. Na demo usar as 8 imagens das maquetes.</div>
+</section>
+
+<section id="alvos">
+<h2>2. Lista de alvos</h2>
+<p>Encontrados em listas públicas de adjudicação (UFSA/MEF), notícias sobre contratos da ANE, e sites de empresas. <span class="tier tA">A</span> = contactar primeiro · <span class="tier tB">B</span> = segunda ronda · <span class="tier tC">C</span> = grandes/estrangeiras, provavelmente já têm sistema (ERP) — não gastar tempo agora.</p>
+<p style="font-size:13.5px;color:#555">Contactos: só pusemos contactos <b>publicados pela própria empresa</b>. Onde diz <span class="nao">“por encontrar”</span>, ver a secção <a href="#mais">Encontrar mais</a> (Facebook, Google Maps, delegação da ANE). As listas públicas da UFSA também mostram nomes de sócios/beneficiários; não os copiámos aqui — perguntar sempre pelo “director” ou “responsável de obras”.</p>
+<div class="ctl"><input id="filtro" placeholder="Filtrar por nome, província, tipo de obra…"><span id="contagem" style="color:#666;font-size:13px"></span><button onclick="exportar()">Exportar CSV</button></div>
+<table id="tab">
+<thead><tr><th>Prioridade</th><th>Empresa</th><th>Contrato / obra que ganharam</th><th>Contacto publicado</th><th>Gancho para a mensagem</th><th>Estado</th><th>Notas</th></tr></thead>
+<tbody></tbody>
+</table>
+</section>
+
+<section id="mensagens">
+<h2>3. Mensagens</h2>
+<div class="ctl">
+  <label>Empresa: <select id="selEmp"></select></label>
+  <span style="font-size:13px;color:#666">Escolha a empresa e as mensagens abaixo preenchem o nome e a obra automaticamente.</span>
+</div>
+<div id="msgs"></div>
+</section>
+
+<section id="objeccoes">
+<h2>4. Respostas a objecções</h2>
+<div class="grelha">
+<div class="cartao"><b>“Está caro.”</b><br>Um capataz que se engana em 2 dias de presença por mês, em 60 trabalhadores, já são mais de 40 000 MT perdidos por mês. O ObraPro paga-se no primeiro mês e é pagamento único, não é mensalidade. Pode pagar 50% no início e 50% na entrega.</div>
+<div class="cartao"><b>“Já usamos Excel.”</b><br>O Excel fica no computador do escritório. No ObraPro o encarregado marca as presenças e o material no telemóvel, na obra, e o senhor vê tudo em tempo real, de todas as obras, num só ecrã. Os salários, vales e autos calculam-se sozinhos.</div>
+<div class="cartao"><b>“Na obra não há rede.”</b><br>Funciona sem internet. O encarregado regista tudo no telemóvel e quando apanhar rede os dados sobem sozinhos.</div>
+<div class="cartao"><b>“Os meus encarregados não sabem usar.”</b><br>Se sabem usar WhatsApp, sabem usar isto: botões grandes, em português. Damos formação no local/por vídeo incluída. E eles não vêem valores nem salários, só registam.</div>
+<div class="cartao"><b>“Agora não, estamos em obra.”</b><br>É exactamente agora que ajuda. Posso mandar só 2 imagens e um vídeo curto para ver quando tiver 5 minutos? Volto a falar daqui a 2 semanas.</div>
+<div class="cartao"><b>“Os nossos dados ficam seguros?”</b><br>Cada empresa tem o seu sistema com a sua marca, acesso só com utilizador e senha, cópias de segurança automáticas. Os dados são vossos; podem exportar tudo para Excel quando quiserem.</div>
+</div>
+</section>
+
+<section id="chamada">
+<h2>5. Guião da chamada / demo (20 min)</h2>
+<div class="cartao">
+<ol>
+<li><b>Perguntar antes de mostrar (5 min):</b> Quantas obras têm agora? Quantos trabalhadores? Como fazem as presenças e os vales hoje? Pagam à quinzena ou ao mês? Algum trabalhador é pago à tarefa (m², laje)? Como sabem quanto já gastaram em cada obra?</li>
+<li><b>Mostrar só o que doeu (10 min):</b> Painel → Obra (progresso por troço, fases) → Presenças → Salários e vales → Autos de medição (o “trabalho feito e não facturado”). Usar o nome da obra deles nos exemplos.</li>
+<li><b>Preço e próximo passo (5 min):</b> 45 000 MT pagamento único, 12 meses incluídos; 50% no início. Propor: “Mando-lhe a proposta em PDF hoje. Se avançarmos esta semana, entra como cliente-piloto e a primeira obra é configurada por nós.”</li>
+<li><b>Depois da chamada:</b> enviar a proposta (Proposta_ObraPro_KingBalas.pdf) com o nome da empresa preenchido, no mesmo dia.</li>
+</ol>
+</div>
+</section>
+
+<section id="mais">
+<h2>6. Como encontrar mais empreiteiros (e os contactos)</h2>
+<div class="grelha">
+<div class="cartao"><b>UFSA — lista de adjudicações</b><br>O Ministério das Finanças publica PDFs “Informação sobre Beneficiário Efectivo” com <i>entidade, obra, valor e empresa contratada</i>. Sair novo a cada trimestre. Procurar por “Empreitada”, “Reabilitação”, “Construção”.</div>
+<div class="cartao"><b>Jornal Notícias / Diário de Moçambique</b><br>Anúncios de concursos e de adjudicação das delegações da ANE, municípios, Direcção Provincial de Obras Públicas de Sofala. Quem aparece várias vezes é um bom alvo.</div>
+<div class="cartao"><b>Ir às obras</b><br>Cada obra pública tem uma <b>placa</b> com o nome e às vezes o telefone do empreiteiro. Na Beira/Dondo/Nhamatanda: tirar foto às placas. É a forma mais rápida de ter contactos reais.</div>
+<div class="cartao"><b>Facebook e Google Maps</b><br>Pesquisar “Construções Lda Beira”, “empreiteiro Chimoio”, “obras públicas Sofala”. Muitas empresas pequenas só têm página de Facebook com número de WhatsApp.</div>
+<div class="cartao"><b>Lojas de material</b><br>Fornecedores de cimento e ferro na Beira (e a própria fábrica do Denilson — HD Serviços) conhecem todos os empreiteiros que compram a crédito. Pedir apresentação; o Denilson já é cliente, pode ser a primeira referência.</div>
+<div class="cartao"><b>Associações</b><br>Associações de empreiteiros/construção civil e a Câmara de Comércio fazem encontros; levar as maquetes num telemóvel/tablet.</div>
+</div>
+</section>
+
+<section id="fontes">
+<h2>7. Fontes</h2>
+<ul class="fontes">
+<li>UFSA/MEF — Informação sobre Beneficiário Efectivo, Jan–Ago 2026: https://ufsa.gov.mz/Docs/BE%20Janeiro%20a%20Setembro%202026.pdf</li>
+<li>O.Económico — ANE adjudica 20,6 mil milhões MT para 485 km em Inhambane e Sofala: https://www.oeconomico.com/ane-adjudica-206-mil-milhoes-de-meticais-para-pavimentar-485-km-de-estradas-em-inhambane-e-sofala/</li>
+<li>Club of Mozambique — ANE awards 20.6 billion meticais: https://clubofmozambique.com/news/mozambique-ane-awards-20-6-billion-meticais-for-inhambane-and-sofala-road-contracts/</li>
+<li>Integrity Magazine — reparação da EN1 Nhamapaza–Caia (2023): https://integritymagazine.co.mz/arquivos/8787</li>
+<li>Tender listing — Tecnil Construções (Banco Mundial, Maputo): https://tenders.indexbox.io/tenders/reabilitacao-parcial-de-edificios-integrados-ao-centro-de-excelencia-em-sistemas-ag-b-op00413123</li>
+<li>JM Global: https://www.jmglobal.co.mz/en/ · Tayanna: https://tayanna.co.mz/ · Engenharia e Construção Moderna: https://engconmoderna.yolasite.com/contact-us.php · Moz Builders: https://mozbuilders.netlify.app/en</li>
+<li>Fundo de Estradas — Relatório PRISE/PESOE 2024 (474 empresas locais contratadas para manutenção de rotina): https://www.fe.gov.mz/storage/app/uploads/public/683/f05/a82/683f05a821585252997885.pdf</li>
+</ul>
+</section>
+</main>
+
+<script>
+const ASS = "Bilal Adamo\nKingBalas — sistemas e websites\nWhatsApp: +258 83 108 5097";
+const ALVOS = [
+ {t:'A',n:'Serralharia e Construção Nasser, Lda',p:'Sofala (Búzi)',o:'Reabilitação do sistema de abastecimento de água rural no distrito de Búzi — FIPAAS, 149,2 M MT, adjudicado Jun 2026, até Jan 2028',c:'',g:'a obra de abastecimento de água no Búzi',k:'água'},
+ {t:'A',n:'Construções KARINA, Serviços e Consultoria, Lda',p:'Sofala (EN1)',o:'Reparação de emergência da EN1 Nhamapaza–Caia — ANE Sofala, ≈609,8 M MT (ajuste directo, Fev 2023)',c:'',g:'as obras de emergência na EN1, troço Nhamapaza–Caia',k:'estrada'},
+ {t:'A',n:'Mzansi Civils and Tar',p:'Sofala (N282)',o:'Pavimentação N282 Muanza–Inhaminga, 50 km — ANE, ≈2,47 mil M MT (Out 2026, arranque previsto 1.º trim. 2027)',c:'',g:'a pavimentação da N282 entre Muanza e Inhaminga',k:'estrada'},
+ {t:'A',n:'Porto Cargas',p:'Sofala (N282)',o:'Pavimentação N282 Inhaminga–Matondo, 50 km — ANE, ≈2,35 mil M MT (Out 2026, arranque previsto 1.º trim. 2027)',c:'',g:'a pavimentação da N282 entre Inhaminga e Matondo',k:'estrada'},
+ {t:'A',n:'JM Global, Lda',p:'Nampula',o:'Estradas, pontes, saneamento, edifícios; clientes ANE e municípios de Nampula e Ilha de Moçambique (1.ª estrada pavimentada da Ilha, 2025). 33 trabalhadores, frota própria. Também fazem blocos e pavê.',c:'+258 83 575 2050 (WhatsApp) · info@jmglobal.co.mz',g:'as vossas estradas e pontes para a ANE e a estrada pavimentada da Ilha de Moçambique',f:'Vi o trabalho da JM Global em estradas e pontes para a ANE, e a primeira estrada pavimentada da Ilha de Moçambique. Parabéns!',k:'estrada'},
+ {t:'A',n:'Engenharia e Construção Moderna, Lda',p:'Beira (Esturro)',o:'Construção residencial e industrial na Beira (empresa pequena, site antigo)',c:'+258 82 570 5050 · +258 84 539 9891 · engconmoderna@gmail.com · Rua Maputo 986, Esturro',g:'as vossas obras aqui na Beira',f:'Vi o trabalho da Engenharia e Construção Moderna aqui na Beira.',k:'edifício'},
+ {t:'B',n:'Khuumba Construções, Obras Públicas e Saneamento, Lda',p:'Gaza',o:'Reabilitação de sistemas de água em Xai-Xai, Chibuto, Chókwè e Maxixe após cheias — FIPAAS, 93,8 M MT (Jun 2026)',c:'',g:'a reabilitação das redes de água em Xai-Xai, Chibuto, Chókwè e Maxixe',k:'água'},
+ {t:'B',n:'Carlos dos Santos Construções, E.I.',p:'Maputo (Umbeluzi)',o:'Reabilitação da Estação de Tratamento de Água do Umbeluzi, Lote 2 — 133,0 M MT (Jun 2026)',c:'',g:'a reabilitação da ETA do Umbeluzi',k:'água'},
+ {t:'B',n:'M&T Empreendimentos, Lda',p:'Matola (Machava)',o:'Construção dos edifícios centrais do IPEME na Machava — 127,6 M MT (Abr 2026, até Jul 2027)',c:'',g:'a construção da sede do IPEME na Machava',k:'edifício'},
+ {t:'B',n:'Construções JJR e Filhos Moçambique, SA',p:'Maputo',o:'Obras de emergência ANE Maputo: N1 Missão Roque/Zimpeto (62,2 M MT) e N2 Matola/Boane (80,0 M MT) — Jun 2026',c:'',g:'as obras de emergência na N1 (Zimpeto) e na N2 (Matola–Boane)',k:'estrada'},
+ {t:'B',n:'Tecnil Construções, Lda',p:'Maputo',o:'Reabilitação parcial de edifícios do Centro de Excelência em Sistemas Agrários — Banco Mundial, ≈9,5 M MT (Dez 2025)',c:'',g:'a reabilitação do Centro de Excelência em Sistemas Agrários',k:'edifício'},
+ {t:'B',n:'Tayanna',p:'Tete',o:'Estradas, terraplanagem, água e esgotos, mineração a céu aberto; 25+ anos em Moçambique; contrato com a mina de grafite da Syrah',c:'+258 239 20386 · info@tayanna.co.mz · EN222, Tete',g:'as vossas obras de estradas e terraplanagem em Tete e Cabo Delgado',f:'Conheço o trabalho da Tayanna em estradas e terraplanagem, de Tete a Pemba.',k:'estrada'},
+ {t:'B',n:'Moz Builders & Engineering, Lda',p:'(cidade não indicada)',o:'Edifícios, hidráulica (água, esgotos, drenagem), terraplanagem',c:'+258 87 988 8811 (WhatsApp) · geral@mozbuilders.com',g:'as vossas obras de construção e de redes de água e drenagem',f:'Vi o trabalho da Moz Builders em construção e em redes de água e drenagem.',k:'drenagem'},
+ {t:'B',n:'CC Building, Lda / GWIC Moçambique, Lda',p:'Inhambane',o:'Consórcio (com Maripoma) que ganhou 5 lotes de estradas em Inhambane, ≈10,1 mil M MT (Out 2026) — a parte local do consórcio é o alvo',c:'',g:'as estradas que o vosso consórcio vai fazer em Inhambane (R444, N222, R483)',k:'estrada'},
+ {t:'C',n:'Zhongmei Engineering Group',p:'Sofala / Gaza',o:'N282 Dondo–Semacuze e Semacuze–Muanza (≈5,7 mil M MT) + emergência em Gaza',c:'',g:'',k:'estrada'},
+ {t:'C',n:'Mota-Engil / Conduril / CRBC',p:'Várias',o:'Grandes contratos de estradas (Nampula, Zambézia, porto da Beira)',c:'',g:'',k:'estrada'},
+];
+const EST=['Por contactar','Mensagem enviada','Respondeu','Demo marcada','Proposta enviada','Fechado ✔','Sem interesse'];
+const KEY='obrapro-prospeccao-v1';
+const st=JSON.parse(localStorage.getItem(KEY)||'{}');
+const salvar=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function linhas(){
+  const f=document.getElementById('filtro').value.toLowerCase();let n=0;
+  document.querySelector('#tab tbody').innerHTML=ALVOS.map((a,i)=>{
+    if(f&&!(a.n+a.p+a.o+a.k).toLowerCase().includes(f))return '';n++;
+    const s=st[i]||{};
+    return `<tr><td><span class="tier t${a.t}">${a.t}</span></td><td><b>${esc(a.n)}</b><small>${esc(a.p)}</small></td><td>${esc(a.o)}</td>
+    <td>${a.c?`<span class="ok">${esc(a.c)}</span>`:'<span class="nao">por encontrar</span>'}</td><td>${a.g?esc(a.g):'—'}</td>
+    <td><select data-i="${i}" class="est">${EST.map(e=>`<option ${s.e===e?'selected':''}>${e}</option>`).join('')}</select></td>
+    <td><textarea class="nota" data-i="${i}" placeholder="data, pessoa, resposta…">${esc(s.n||'')}</textarea></td></tr>`}).join('');
+  document.getElementById('contagem').textContent=n+' empresas';
+}
+document.addEventListener('change',e=>{if(e.target.classList.contains('est')){const i=e.target.dataset.i;(st[i]=st[i]||{}).e=e.target.value;salvar();}
+  if(e.target.id==='selEmp')mensagens();});
+document.addEventListener('input',e=>{if(e.target.classList.contains('nota')){const i=e.target.dataset.i;(st[i]=st[i]||{}).n=e.target.value;salvar();}
+  if(e.target.id==='filtro')linhas();});
+function exportar(){
+  const r=[['Prioridade','Empresa','Provincia','Obra','Contacto','Estado','Notas']].concat(ALVOS.map((a,i)=>[a.t,a.n,a.p,a.o,a.c,(st[i]||{}).e||EST[0],(st[i]||{}).n||'']));
+  const csv=r.map(l=>l.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
+  const b=new Blob(['﻿'+csv],{type:'text/csv'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='prospeccao-obrapro.csv';l.click();
+}
+function msgDe(a){
+  const emp=a.n.replace(/,? ?(Lda|SA|E\.I\.)\.?$/,'').trim();
+  const g=a.g||'as vossas obras';
+  const tipo={estrada:'Na estrada, o progresso é registado por troço (km a km) e por fase: terraplenagem, sub-base, base, revestimento.',água:'Nas obras de água, o progresso é registado por metros de conduta, ligações e órgãos, com o material de cada frente.',edifício:'No edifício, o progresso é registado por fase: fundações, estrutura, alvenaria, acabamentos.',drenagem:'Na drenagem, o progresso é registado por metros de vala e por troço, com o material e as máquinas de cada frente.'}[a.k];
+  return [
+  {id:'wa1',cls:'wa',t:'WhatsApp — 1.ª mensagem (curta)',x:
+`Bom dia. Sou o Bilal, da KingBalas, aqui na Beira — fazemos sistemas de gestão para empresas.
+
+${a.f||`Vi que a ${emp} está com ${g}. Parabéns!`}
+
+Estamos a lançar o *ObraPro*, um sistema para empreiteiros controlarem num só sítio: presenças e salários (com vales), material em cada obra, máquinas e gasóleo, progresso, e o trabalho feito que ainda não foi facturado. Funciona no telemóvel do encarregado, mesmo sem rede.
+
+Posso enviar 2 imagens de como fica? Leva 1 minuto a ver.`},
+  {id:'wa2',cls:'wa',t:'WhatsApp — depois de dizerem “pode enviar”',x:
+`Obrigado! Aqui está o painel geral e o ecrã de uma obra. 👆
+
+${tipo}
+
+Cada empresa recebe o sistema com a sua própria marca. É pagamento único (não é mensalidade): 45 000 MT, já com 12 meses de alojamento incluídos.
+
+Tem 20 minutos esta semana para eu lhe mostrar por chamada (ou passo no vosso escritório)? Que dia lhe dá jeito?`},
+  {id:'fu1',cls:'wa',t:'Seguimento — 3 dias depois, sem resposta',x:
+`Bom dia, só para não deixar cair: conseguiu ver a minha mensagem sobre o ObraPro?
+
+Uma pergunta rápida: hoje, as presenças e os vales dos trabalhadores da obra são controlados em papel, Excel, ou já usam algum sistema?`},
+  {id:'fu2',cls:'wa',t:'Seguimento — 7 dias depois (último)',x:
+`Boa tarde. Última mensagem, prometo 🙂
+
+Estamos a escolher 3 empresas para serem clientes-piloto do ObraPro: configuramos a primeira obra por vocês e ajustamos o sistema à vossa forma de trabalhar.
+
+Se fizer sentido para a ${emp}, diga-me e marcamos 20 minutos. Se não for o momento, sem problema — fica o meu contacto.
+
+${ASS}`},
+  {id:'email',cls:'',t:'E-mail (para quem só tem e-mail publicado)',x:
+`Assunto: Controlo de obra para a ${emp} — presenças, salários, material e autos num só sistema
+
+Exmos. Senhores,
+
+O meu nome é Bilal Adamo, da KingBalas (Beira). Desenvolvemos sistemas de gestão para empresas moçambicanas.
+
+Acompanhamos ${g} e gostaríamos de apresentar o ObraPro MZ, um sistema de gestão de obras pensado para empreiteiros:
+
+• Obras: cliente, valor do contrato, prazos, fases e progresso (incluindo estradas por troço/km)
+• Pessoal: equipas por obra, presenças diárias, diária ou salário mensal, horas extra, vales e salários em dívida
+• Material: stock em cada obra, entradas, consumos e transferências entre obras
+• Máquinas: obra actual, horas, gasóleo e aluguer
+• Autos de medição: trabalho feito, por facturar, facturado e recebido
+• Orçamento × custo real por obra, com previsão do lucro final
+
+Funciona no computador e no telemóvel, mesmo sem internet na obra, e é entregue com a marca da vossa empresa. Investimento único de 45 000 MT, com 12 meses de alojamento incluídos (renovação opcional de 6 000 MT/ano).
+
+Em anexo seguem algumas imagens do sistema. Teríamos todo o gosto em fazer uma demonstração de 20 minutos, presencial ou por chamada, na data que vos for mais conveniente.
+
+Com os melhores cumprimentos,
+${ASS}`},
+  {id:'ref',cls:'wa',t:'Pedido de apresentação (para o Denilson ou fornecedores)',x:
+`Olá! Uma ajuda: estou a lançar o ObraPro, um sistema para empreiteiros controlarem obras, pessoal, salários e material.
+
+Conhece algum empreiteiro (cliente vosso) que esteja com várias obras e a sofrer com papelada? Se me passar o contacto, ou se lhe puder mandar esta mensagem, agradeço muito. 🙏`},
+  ];
+}
+function mensagens(){
+  const i=+document.getElementById('selEmp').value;const a=ALVOS[i];
+  document.getElementById('msgs').innerHTML=msgDe(a).map(m=>`<div class="msg ${m.cls}"><div class="msg-cab"><span>${m.t}</span><button data-c="${m.id}">Copiar</button></div><pre id="m-${m.id}">${esc(m.x)}</pre></div>`).join('');
+}
+document.addEventListener('click',e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;const t=document.getElementById('m-'+c).textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{e.target.textContent='Copiado ✔';setTimeout(()=>e.target.textContent='Copiar',1500)}).catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('m-'+c));getSelection().removeAllRanges();getSelection().addRange(r);});});
+document.getElementById('selEmp').innerHTML=ALVOS.map((a,i)=>a.t==='C'?'':`<option value="${i}">${a.t} · ${esc(a.n)}</option>`).join('');
+linhas();mensagens();
+</script>
+</body>
+</html>
