@@ -1,0 +1,5321 @@
+{
+ "projects": [
+  {
+   "id": "S01",
+   "project": "N282 Dondo–Semacuze (pavimentação)",
+   "companies": [
+    "zhongmei"
+   ],
+   "province": "Sofala",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 2827507108,
+   "value_text": "2 827 507 108 MT (€40,1 M)",
+   "km": 50,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://clubofmozambique.com/news/mozambique-ane-awards-20-6-billion-meticais-for-inhambane-and-sofala-road-contracts/",
+   "needles": [
+    "Dondo-Semacuze",
+    "Dondo–Semacuze",
+    "Zhongmei"
+   ],
+   "notes": "Obras previstas a partir do 1.º trimestre 2027",
+   "lat": -19.55,
+   "lon": 34.75,
+   "award_date": "2026-10",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S02",
+   "project": "N282 Semacuze–Muanza",
+   "companies": [
+    "zhongmei"
+   ],
+   "province": "Sofala",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 2860017657,
+   "value_text": "2 860 017 657 MT (€40,6 M)",
+   "km": 50,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://clubofmozambique.com/news/mozambique-ane-awards-20-6-billion-meticais-for-inhambane-and-sofala-road-contracts/",
+   "needles": [
+    "Semacuze-Muanza",
+    "Semacuze–Muanza",
+    "Zhongmei"
+   ],
+   "notes": "",
+   "lat": -19.1,
+   "lon": 34.75,
+   "award_date": "2026-10",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S03",
+   "project": "N282 Muanza–Inhaminga",
+   "companies": [
+    "mzansi"
+   ],
+   "province": "Sofala",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 2472456197,
+   "value_text": "2 472 456 197 MT (€35,1 M)",
+   "km": 50,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://clubofmozambique.com/news/mozambique-ane-awards-20-6-billion-meticais-for-inhambane-and-sofala-road-contracts/",
+   "needles": [
+    "Mzansi"
+   ],
+   "notes": "",
+   "lat": -18.7,
+   "lon": 34.95,
+   "award_date": "2026-10",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S04",
+   "project": "N282 Inhaminga–Matondo",
+   "companies": [
+    "portocargas"
+   ],
+   "province": "Sofala",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 2354058210,
+   "value_text": "2 354 058 210 MT (€33,4 M)",
+   "km": 50,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://clubofmozambique.com/news/mozambique-ane-awards-20-6-billion-meticais-for-inhambane-and-sofala-road-contracts/",
+   "needles": [
+    "Portocargas",
+    "Porto Cargas",
+    "Inhaminga-Matondo"
+   ],
+   "notes": "Portocargas já é cliente da KingBalas",
+   "lat": -18.3,
+   "lon": 35.0,
+   "award_date": "2026-10",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S05",
+   "project": "R444 Sitila–Funhalouro",
+   "companies": [
+    "maripoma",
+    "ccbuilding",
+    "gwic"
+   ],
+   "province": "Inhambane",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 2469027132,
+   "value_text": "2 469 027 132 MT (€35,0 M)",
+   "km": 70,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://clubofmozambique.com/news/mozambique-ane-awards-20-6-billion-meticais-for-inhambane-and-sofala-road-contracts/",
+   "needles": [
+    "Maripoma"
+   ],
+   "notes": "Consórcio Maripoma (MZ e Gana), CC Building, GWIC Moçambique",
+   "lat": -23.3,
+   "lon": 34.6,
+   "award_date": "2026-10",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S06",
+   "project": "R444 Massinga–Sitila",
+   "companies": [
+    "maripoma",
+    "ccbuilding",
+    "gwic"
+   ],
+   "province": "Inhambane",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 1612980998,
+   "value_text": "1 612 980 998 MT (€22,9 M)",
+   "km": 40,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://clubofmozambique.com/news/mozambique-ane-awards-20-6-billion-meticais-for-inhambane-and-sofala-road-contracts/",
+   "needles": [
+    "Maripoma"
+   ],
+   "notes": "Consórcio Maripoma (MZ e Gana), CC Building, GWIC Moçambique",
+   "lat": -23.35,
+   "lon": 35.1,
+   "award_date": "2026-10",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S07",
+   "project": "N222 Mapinhane–Macumene",
+   "companies": [
+    "maripoma",
+    "ccbuilding",
+    "gwic"
+   ],
+   "province": "Inhambane",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 1946521803,
+   "value_text": "1 946 521 803 MT (€27,6 M)",
+   "km": 58,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://clubofmozambique.com/news/mozambique-ane-awards-20-6-billion-meticais-for-inhambane-and-sofala-road-contracts/",
+   "needles": [
+    "Maripoma"
+   ],
+   "notes": "Consórcio Maripoma (MZ e Gana), CC Building, GWIC Moçambique",
+   "lat": -22.3,
+   "lon": 35.1,
+   "award_date": "2026-10",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S08",
+   "project": "N222 Macumene–Mabote",
+   "companies": [
+    "maripoma",
+    "ccbuilding",
+    "gwic"
+   ],
+   "province": "Inhambane",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 1839547916,
+   "value_text": "1 839 547 916 MT (€26,1 M)",
+   "km": 57,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://clubofmozambique.com/news/mozambique-ane-awards-20-6-billion-meticais-for-inhambane-and-sofala-road-contracts/",
+   "needles": [
+    "Maripoma"
+   ],
+   "notes": "Consórcio Maripoma (MZ e Gana), CC Building, GWIC Moçambique",
+   "lat": -22.1,
+   "lon": 34.6,
+   "award_date": "2026-10",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S09",
+   "project": "R483 Inharrime–Panda",
+   "companies": [
+    "maripoma",
+    "ccbuilding",
+    "gwic"
+   ],
+   "province": "Inhambane",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 2236729159,
+   "value_text": "2 236 729 159 MT (€31,8 M)",
+   "km": 60,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://clubofmozambique.com/news/mozambique-ane-awards-20-6-billion-meticais-for-inhambane-and-sofala-road-contracts/",
+   "needles": [
+    "Maripoma"
+   ],
+   "notes": "Consórcio Maripoma (MZ e Gana), CC Building, GWIC Moçambique",
+   "lat": -24.4,
+   "lon": 34.8,
+   "award_date": "2026-10",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S10",
+   "project": "N324 Namacurra–Macuse",
+   "companies": [
+    "chico"
+   ],
+   "province": "Zambézia",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 3338800000.0,
+   "value_text": "3 338,8 M MT",
+   "km": 46,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://www.rtp.pt/noticias/economia/mocambique-reabilita-240-quilometros-de-estradas-no-centro-do-pais-por-179-7-me_n1776769",
+   "needles": [
+    "Henan"
+   ],
+   "notes": "Mobilização prevista no 1.º trimestre 2027",
+   "lat": -17.6,
+   "lon": 37.0,
+   "award_date": "2026-11",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S11",
+   "project": "N324 Malei–Maganja da Costa",
+   "companies": [
+    "chico"
+   ],
+   "province": "Zambézia",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 3121200000.0,
+   "value_text": "3 121,2 M MT",
+   "km": 56,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://www.rtp.pt/noticias/economia/mocambique-reabilita-240-quilometros-de-estradas-no-centro-do-pais-por-179-7-me_n1776769",
+   "needles": [
+    "Henan"
+   ],
+   "notes": "Mobilização prevista no 1.º trimestre 2027",
+   "lat": -17.3,
+   "lon": 37.4,
+   "award_date": "2026-11",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S12",
+   "project": "N324 Maganja da Costa–Rio Muedebo",
+   "companies": [
+    "nasser"
+   ],
+   "province": "Zambézia",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 1911900000.0,
+   "value_text": "1 911,9 M MT",
+   "km": 40,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://www.rtp.pt/noticias/economia/mocambique-reabilita-240-quilometros-de-estradas-no-centro-do-pais-por-179-7-me_n1776769",
+   "needles": [
+    "Nasser"
+   ],
+   "notes": "Mobilização prevista no 1.º trimestre 2027",
+   "lat": -17.2,
+   "lon": 37.6,
+   "award_date": "2026-11",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S13",
+   "project": "N324 Rio Muedebo–Rio Munhiga",
+   "companies": [
+    "nasser"
+   ],
+   "province": "Zambézia",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 2452500000.0,
+   "value_text": "2 452,5 M MT",
+   "km": 49,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://www.rtp.pt/noticias/economia/mocambique-reabilita-240-quilometros-de-estradas-no-centro-do-pais-por-179-7-me_n1776769",
+   "needles": [
+    "Nasser"
+   ],
+   "notes": "Mobilização prevista no 1.º trimestre 2027",
+   "lat": -17.0,
+   "lon": 38.0,
+   "award_date": "2026-11",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S14",
+   "project": "N324 Rio Munhiga–Pebane",
+   "companies": [
+    "nasser"
+   ],
+   "province": "Zambézia",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 2329800000.0,
+   "value_text": "2 329,8 M MT",
+   "km": 49,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://www.rtp.pt/noticias/economia/mocambique-reabilita-240-quilometros-de-estradas-no-centro-do-pais-por-179-7-me_n1776769",
+   "needles": [
+    "Nasser"
+   ],
+   "notes": "Mobilização prevista no 1.º trimestre 2027",
+   "lat": -17.1,
+   "lon": 38.1,
+   "award_date": "2026-11",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S15",
+   "project": "N301 Matambo–Marara (reabilitação, portagem, pontes)",
+   "companies": [
+    "chico"
+   ],
+   "province": "Tete",
+   "sector": "Estradas",
+   "status": "Em curso",
+   "value_mt": null,
+   "value_text": "—",
+   "km": null,
+   "client": "ANE",
+   "source_url": "https://www.chinadaily.com.cn/a/202603/20/WS69bcb4dba310d6866eb3ee95.html",
+   "needles": [
+    "CHICO",
+    "Henan",
+    "Matambo"
+   ],
+   "notes": "",
+   "lat": -16.0,
+   "lon": 33.0,
+   "award_date": "",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S16",
+   "project": "Drenagem pluvial da Beira – Fase 2",
+   "companies": [
+    "zhongmei"
+   ],
+   "province": "Sofala",
+   "sector": "Drenagem",
+   "status": "Em curso",
+   "value_mt": 1967383935.8999999,
+   "value_text": "USD 30 788 481 (≈ 1,97 mil M MT)",
+   "km": null,
+   "client": "Banco Mundial P171040",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00277802",
+   "needles": [
+    "ZHONGMEI ENGINEERING GROUP",
+    "Zhongmei"
+   ],
+   "notes": "Adjudicado Mar 2024 à JV Zhongmei + Jiangxi Water and Hydropower Construction Group (registo BM). Fonte original (allbusiness.africa) bloqueia navegadores automáticos",
+   "lat": -19.83,
+   "lon": 34.85,
+   "award_date": "",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S17",
+   "project": "Protecção costeira da Beira",
+   "companies": [
+    "mhk"
+   ],
+   "province": "Sofala",
+   "sector": "Protecção costeira",
+   "status": "Em curso (NÃO CONFIRMADO)",
+   "value_mt": null,
+   "value_text": "—",
+   "km": null,
+   "client": "AIAS / Banco Mundial IDA-D5190",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00334641",
+   "needles": [
+    "Coastal Protection"
+   ],
+   "notes": "Concurso BM lançado Jan 2025. Empreiteiro NÃO confirmado: a menção a MHK Buildcon/AMPS vem só de um documento no Scribd (fonte fraca); nenhum registo de adjudicação público encontrado",
+   "lat": -19.82,
+   "lon": 34.86,
+   "award_date": "",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S18",
+   "project": "Reassentamento do Estoril, Beira: infra-estruturas + 99 casas",
+   "companies": [
+    "sogecoa"
+   ],
+   "province": "Sofala",
+   "sector": "Habitação",
+   "status": "Adjudicado",
+   "value_mt": 368385016.21,
+   "value_text": "368 385 016 MT",
+   "km": null,
+   "client": "Banco Mundial P171040",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00411911",
+   "needles": [
+    "SOGECOA"
+   ],
+   "notes": "",
+   "lat": -19.8,
+   "lon": 34.88,
+   "award_date": "2025-11",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S19",
+   "project": "Estrada alternativa de acesso ao Porto da Beira + Terminal Logístico do Dondo (PPP ~USD 160 M)",
+   "companies": [
+    "zhongmei",
+    "unionportlink"
+   ],
+   "province": "Sofala",
+   "sector": "Estradas / Logística",
+   "status": "Acordos assinados",
+   "value_mt": null,
+   "value_text": "~USD 160 M",
+   "km": null,
+   "client": "Governo (PPP)",
+   "source_url": "https://clubofmozambique.com/news/mozambique-picks-chinese-investors-to-build-one-stop-border-post/",
+   "needles": [
+    "Zhongmei",
+    "Union Portlink"
+   ],
+   "notes": "",
+   "lat": -19.65,
+   "lon": 34.8,
+   "award_date": "",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S20",
+   "project": "Posto fronteiriço de paragem única de Machipanda (PPP)",
+   "companies": [
+    "zhongmei",
+    "unionportlink"
+   ],
+   "province": "Manica",
+   "sector": "Fronteira / Edifícios",
+   "status": "Empreiteiro seleccionado",
+   "value_mt": null,
+   "value_text": "—",
+   "km": null,
+   "client": "Governo (PPP)",
+   "source_url": "https://clubofmozambique.com/news/mozambique-picks-chinese-investors-to-build-one-stop-border-post/",
+   "needles": [
+    "Machipanda"
+   ],
+   "notes": "",
+   "lat": -18.98,
+   "lon": 32.73,
+   "award_date": "",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S21",
+   "project": "Drenagem da Baixa de Maputo – Sistema 1",
+   "companies": [
+    "motaengil"
+   ],
+   "province": "Maputo Cidade",
+   "sector": "Drenagem",
+   "status": "Em curso (pode estar a terminar)",
+   "value_mt": 1964649562.888,
+   "value_text": "1 174 334 368 MT + USD 12 367 999,92",
+   "km": null,
+   "client": "CM Maputo / Banco Mundial P171449",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00293587",
+   "needles": [
+    "MOTA-ENGIL",
+    "Mota-Engil",
+    "MOTA ENGIL"
+   ],
+   "notes": "Adjudicado Mai 2024, 18 meses. Contrato misto MZN + USD (USD convertido a ~63,9 MT para o total)",
+   "lat": -25.97,
+   "lon": 32.57,
+   "award_date": "2024-05",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S22",
+   "project": "Afungi Área 4 – obras iniciais (PRIVADO, GNL)",
+   "companies": [
+    "motaengil",
+    "bonatti"
+   ],
+   "province": "Cabo Delgado",
+   "sector": "Privado (GNL)",
+   "status": "Em curso",
+   "value_mt": null,
+   "value_text": "USD 207 M (€178 M)",
+   "km": null,
+   "client": "Mozambique Rovuma Venture (ExxonMobil) — PRIVADO",
+   "source_url": "https://eco.sapo.pt/2026/09/07/mota-engil-assina-contrato-de-178-milhoes-de-euros-em-mocambique/",
+   "needles": [
+    "Mota-Engil",
+    "Bonatti"
+   ],
+   "notes": "Projecto privado, não público",
+   "lat": -10.85,
+   "lon": 40.5,
+   "award_date": "2026-09",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S23",
+   "project": "N1 Benfica–Zimpeto (6,7 km) e 3 de Fevereiro–Incoluane (17 km)",
+   "companies": [],
+   "province": "Maputo Cidade",
+   "sector": "Estradas",
+   "status": "Em contratação (empreiteiro não divulgado)",
+   "value_mt": null,
+   "value_text": "USD 50 M (Fundo Saudita)",
+   "km": 23.7,
+   "client": "ANE",
+   "source_url": "https://clubofmozambique.com/news/mozambique-ane-to-continue-patching-n1-potholes-until-permanent-rehabilitation/",
+   "needles": [
+    "Zimpeto",
+    "Saudi"
+   ],
+   "notes": "Nenhuma fonte pública nomeia o empreiteiro (Dez 2026)",
+   "lat": -25.87,
+   "lon": 32.55,
+   "award_date": "",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S24a",
+   "project": "R698 Montepuez–Namuno",
+   "companies": [
+    "varinda"
+   ],
+   "province": "Cabo Delgado",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 3620761489.8,
+   "value_text": "3 620 761 490 MT",
+   "km": 62,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://moz24h.co.mz/ane-adjudica-quase-99-mil-milhoes-de-meticais-para-tres-estradas-em-cabo-delgado/",
+   "needles": [
+    "VARINDA",
+    "Varinda"
+   ],
+   "notes": "Total dos 3 lotes: 9 881 887 579 MT (197 km). O valor de 9,4 mil M na lista inicial estava errado",
+   "lat": -13.2,
+   "lon": 39.3,
+   "award_date": "2026-10",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S24b",
+   "project": "R760 Mecúfi–Mazeze",
+   "companies": [
+    "varinda"
+   ],
+   "province": "Cabo Delgado",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 3396371772.54,
+   "value_text": "3 396 371 773 MT",
+   "km": 75,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://moz24h.co.mz/ane-adjudica-quase-99-mil-milhoes-de-meticais-para-tres-estradas-em-cabo-delgado/",
+   "needles": [
+    "VARINDA",
+    "Varinda"
+   ],
+   "notes": "Total dos 3 lotes: 9 881 887 579 MT (197 km). O valor de 9,4 mil M na lista inicial estava errado",
+   "lat": -13.3,
+   "lon": 40.3,
+   "award_date": "2026-10",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S24c",
+   "project": "R760 Mazeze–Chiúre",
+   "companies": [
+    "varinda"
+   ],
+   "province": "Cabo Delgado",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 2864754317.02,
+   "value_text": "2 864 754 317 MT",
+   "km": 60,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://moz24h.co.mz/ane-adjudica-quase-99-mil-milhoes-de-meticais-para-tres-estradas-em-cabo-delgado/",
+   "needles": [
+    "VARINDA",
+    "Varinda"
+   ],
+   "notes": "Total dos 3 lotes: 9 881 887 579 MT (197 km). O valor de 9,4 mil M na lista inicial estava errado",
+   "lat": -13.4,
+   "lon": 39.9,
+   "award_date": "2026-10",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S25",
+   "project": "Nametil–Moma (131 km: Nametil–Chalaua, Chalaua–Moma)",
+   "companies": [],
+   "province": "Nampula",
+   "sector": "Estradas",
+   "status": "Concurso",
+   "value_mt": null,
+   "value_text": "—",
+   "km": 131,
+   "client": "ANE",
+   "source_url": "https://www.wamphulafax.co.mz/2026/07/24/asfaltagem-da-estrada-nametil-moma-mais-perto-de-se-tornar-realidade/",
+   "needles": [
+    "Moma"
+   ],
+   "notes": "Concurso lançado Jul 2026; adjudicação ainda não publicada",
+   "lat": -16.0,
+   "lon": 39.2,
+   "award_date": "",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S26",
+   "project": "N1 Inchope–Gorongosa (concepção e construção)",
+   "companies": [],
+   "province": "Sofala",
+   "sector": "Estradas",
+   "status": "Concurso (propostas até 05/01/2027)",
+   "value_mt": null,
+   "value_text": "—",
+   "km": 70,
+   "client": "ANE / Banco Mundial P174639",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00480107",
+   "needles": [
+    "Inchope"
+   ],
+   "notes": "Oportunidade futura. Data-limite 05/01/2027 segundo GTAI",
+   "lat": -18.9,
+   "lon": 34.1,
+   "award_date": "",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S27",
+   "project": "N1 Chimuara–Nicoadala, Lotes 1 e 2 (concepção e construção)",
+   "companies": [],
+   "province": "Zambézia",
+   "sector": "Estradas",
+   "status": "Concurso",
+   "value_mt": null,
+   "value_text": "—",
+   "km": 165,
+   "client": "ANE / Banco Mundial P174639",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00478521",
+   "needles": [
+    "Chimuara",
+    "Nicoadala"
+   ],
+   "notes": "Oportunidade futura. Lote 1: https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00474905",
+   "lat": -17.6,
+   "lon": 36.4,
+   "award_date": "",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S28",
+   "project": "41 pontes metálicas (3 226 m) – Estradas Resilientes do Norte",
+   "companies": [],
+   "province": "Niassa, Nampula, Cabo Delgado, Zambézia",
+   "sector": "Pontes",
+   "status": "Concurso",
+   "value_mt": null,
+   "value_text": "—",
+   "km": null,
+   "client": "ANE / Banco Mundial P500488",
+   "source_url": "https://www.rtp.pt/noticias/economia/mocambique-lanca-concursos-para-41-pontes-metalicas-somando-3-226-metros_n1783059",
+   "needles": [
+    "41 pontes",
+    "3.226"
+   ],
+   "notes": "Oportunidade futura",
+   "lat": -14.5,
+   "lon": 38.5,
+   "award_date": "",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S29",
+   "project": "Ponte Natete (N13, Ribáuè) – reconstrução",
+   "companies": [],
+   "province": "Nampula",
+   "sector": "Pontes",
+   "status": "Concurso (doação japonesa assinada Ago 2026)",
+   "value_mt": null,
+   "value_text": "¥1 691 M",
+   "km": null,
+   "client": "JICA",
+   "source_url": "https://www.jica.go.jp/english/information/press/2026/20260831_12.html",
+   "needles": [
+    "Natete"
+   ],
+   "notes": "Oportunidade futura",
+   "lat": -14.97,
+   "lon": 38.3,
+   "award_date": "",
+   "origin": "seed/news"
+  },
+  {
+   "id": "S30",
+   "project": "Novo módulo 15 000 m³/dia, ETA da Mutua (Dondo/Beira)",
+   "companies": [],
+   "province": "Sofala",
+   "sector": "Água",
+   "status": "Propostas fechadas Fev 2026 (empreiteiro não divulgado)",
+   "value_mt": null,
+   "value_text": "—",
+   "km": null,
+   "client": "FIPAG / BEI",
+   "source_url": "https://www.eib.org/files/procurement/non-eu-notices/20190331-11-tenderinv-cn-2025-12-01.pdf",
+   "needles": [
+    "Mutua",
+    "15 000",
+    "15,000"
+   ],
+   "notes": "Adjudicação não encontrada em fontes públicas",
+   "lat": -19.6,
+   "lon": 34.75,
+   "award_date": "",
+   "origin": "seed/news"
+  },
+  {
+   "id": "N01",
+   "project": "EN104 Nametil–Angoche (asfaltagem ~100 km)",
+   "companies": [
+    "motaengil"
+   ],
+   "province": "Nampula",
+   "sector": "Estradas",
+   "status": "Em curso (conclusão prevista Dez 2026)",
+   "value_mt": null,
+   "value_text": "—",
+   "km": 100,
+   "client": "ANE",
+   "source_url": "https://www.wamphulafax.co.mz/2026/09/02/nametil-angoche-ligado-por-estrada-asfaltada-ate-dezembro/",
+   "needles": [
+    "Mota-Engil",
+    "Mota Engil"
+   ],
+   "notes": "Obras desde Set 2023",
+   "lat": -16.4,
+   "lon": 39.6,
+   "award_date": "",
+   "origin": "seed/news"
+  },
+  {
+   "id": "N02",
+   "project": "Nampula: asfaltagem Monapo–Quixaxe, Liupo–Angoche, N12 Nacala-a-Velha (concurso)",
+   "companies": [],
+   "province": "Nampula",
+   "sector": "Estradas",
+   "status": "Concurso",
+   "value_mt": null,
+   "value_text": "—",
+   "km": 133,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://ikweli.co.mz/2026/03/11/promessas-eleitorais-de-tio-salim-comecam-a-se-concretizar-mais-de-300-quilometros-de-estrada-serao-asfaltados-em-nampula/",
+   "needles": [
+    "Quixaxe",
+    "Liupo"
+   ],
+   "notes": "Oportunidade futura",
+   "lat": -15.0,
+   "lon": 40.3,
+   "award_date": "",
+   "origin": "seed/news"
+  },
+  {
+   "id": "N03",
+   "project": "Manica: asfaltagem de 150 km (Espungabera–Chiurairwe, Chimoio–Macate, Dombe–Chitausse)",
+   "companies": [],
+   "province": "Manica",
+   "sector": "Estradas",
+   "status": "Concurso / planeado (obras previstas Mar 2027)",
+   "value_mt": null,
+   "value_text": "—",
+   "km": 150,
+   "client": "ANE – Mais Estradas 2031",
+   "source_url": "https://aimnews.org/2026/11/04/manica-governo-vai-asfaltar-150-quilometros-de-estradas/",
+   "needles": [
+    "150"
+   ],
+   "notes": "Oportunidade futura",
+   "lat": -19.4,
+   "lon": 33.2,
+   "award_date": "",
+   "origin": "seed/news"
+  },
+  {
+   "id": "WB00484525",
+   "project": "Maputo Solid Waste Management (SWM) Facilities",
+   "companies": [
+    "china-gde-engineering-co-ltd",
+    "kaiyuan-environmental-protection-group-c"
+   ],
+   "province": "Maputo Cidade",
+   "sector": "Saúde",
+   "status": "Adjudicado",
+   "value_mt": 4280593290.5249996,
+   "value_text": "2 456 179 761 MT + USD 28 551 072",
+   "km": null,
+   "client": "Banco Mundial P171449 — Maputo Urban Transformation Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484525",
+   "needles": [
+    "CHINA GDE ENGINEERING CO., LTD",
+    "KAIYUAN ENVIRONMENTAL PROTECTION (GROUP) CO ., LTD"
+   ],
+   "notes": "Duração: 9 Year(s)",
+   "lat": -25.97,
+   "lon": 32.58,
+   "award_date": "2026-11-24",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00485243",
+   "project": "Empreitada de Reabilitação e Melhoria da Imagem Corporativa do BAU (Lote 1 Delegação da Matola; Lote 2 Delegação de Lichinga",
+   "companies": [
+    "strain-construcoes"
+   ],
+   "province": "Niassa, Maputo Província",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 11099091.41,
+   "value_text": "11 099 091 MT",
+   "km": null,
+   "client": "Banco Mundial P171664 — Economic Linkages for Diversification",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485243",
+   "needles": [
+    "STRAIN CONSTRUES, LDA"
+   ],
+   "notes": "Duração: 6 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2026-11-19",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00485244",
+   "project": "Empreitada de Reabilitação e Melhoria da Imagem Corporativa do BAU (Lote 3 Delegação de Tete)",
+   "companies": [
+    "strain-construcoes"
+   ],
+   "province": "Tete",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 8495847.25,
+   "value_text": "8 495 847 MT",
+   "km": null,
+   "client": "Banco Mundial P171664 — Economic Linkages for Diversification",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485244",
+   "needles": [
+    "STRAIN CONSTRUES, LDA"
+   ],
+   "notes": "Duração: 6 Month(s)",
+   "lat": -16.16,
+   "lon": 33.59,
+   "award_date": "2026-11-19",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00485007",
+   "project": "Reabilitação e Melhoria da Imagem Corporativa do BAU (Lote 1 Delegação da Matola)",
+   "companies": [
+    "strain-construcoes"
+   ],
+   "province": "Maputo Província",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 9177311.0,
+   "value_text": "9 177 311 MT",
+   "km": null,
+   "client": "Banco Mundial P171664 — Economic Linkages for Diversification",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485007",
+   "needles": [
+    "STRAIN CONSTRUES, LDA"
+   ],
+   "notes": "Duração: 6 Month(s)",
+   "lat": -25.96,
+   "lon": 32.46,
+   "award_date": "2026-11-19",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00482224",
+   "project": "LOTE 1-CONTRATAÇÃO DE EMPREITADA PARA CONSTRUÇÃO E REQUALIFICAÇÃO DE ESCRITÓRIOS EM EDIFÍCIOS MUNICIPAIS EM NAMPULA.",
+   "companies": [
+    "blue-bird-corporation"
+   ],
+   "province": "Cabo Delgado, Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 8677746.86,
+   "value_text": "8 677 747 MT",
+   "km": null,
+   "client": "Banco Mundial P175266 — Mozambique Northern Urban Development Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00482224",
+   "needles": [
+    "BLUE BIRD CORPORATION"
+   ],
+   "notes": "Duração: 15 Month(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2026-10-23",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00478268",
+   "project": "Construção do Mercado Integrado de Peixe, Hortícolas e Frutas da Cidade de Tete",
+   "companies": [
+    "zhejiang-xingxing",
+    "panleen"
+   ],
+   "province": "Tete",
+   "sector": "Mercados",
+   "status": "Adjudicado",
+   "value_mt": 526825112.9,
+   "value_text": "526 825 113 MT",
+   "km": null,
+   "client": "Banco Mundial P171664 — Economic Linkages for Diversification",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00478268",
+   "needles": [
+    "ZHEJIANG XINGXING",
+    "PANLEEN, LDA"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -16.16,
+   "lon": 33.59,
+   "award_date": "2026-10-21",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00482230",
+   "project": "LOTE III-CONTRATAÇÃO DE EMPREITADA PARA CONSTRUÇÃO E REQUALIFICAÇÃO DE ESCRITÓRIOS EM EDIFÍCIOS MUNICIPAIS : CONSTRUÇÃO DO GABINETE TÉCNICO MUNICIPAL DE MONTEPUEZ",
+   "companies": [
+    "mbm-engenharia-e-construcao-civil"
+   ],
+   "province": "Cabo Delgado, Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 6261528.04,
+   "value_text": "6 261 528 MT",
+   "km": null,
+   "client": "Banco Mundial P175266 — Mozambique Northern Urban Development Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00482230",
+   "needles": [
+    "MBM - ENGENHARIA E CONSTRUCAO CIVIL LDA."
+   ],
+   "notes": "Duração: 15 Month(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2026-10-20",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00482226",
+   "project": "LOTE II-ONTRATAÇÃO DE EMPRITADA PARA CONSTRUÇÃO E REQUALIFICAÇÃO DE ESCRITÓRIOS EM EDIFÍCIOS MUNICIPAIS EM NACALA",
+   "companies": [
+    "sma-engenharia"
+   ],
+   "province": "Cabo Delgado, Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 7340387.07,
+   "value_text": "7 340 387 MT",
+   "km": null,
+   "client": "Banco Mundial P175266 — Mozambique Northern Urban Development Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00482226",
+   "needles": [
+    "SMA ENGENHARIA LDA"
+   ],
+   "notes": "Duração: 15 Month(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2026-10-20",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00477043",
+   "project": "Reabilitação e requalificação das instalações da Direção Nacional de Identificação Civil (DNIC) e da Direção Nacional dos Registos e Notariado (DNRN) na Região Centro",
+   "companies": [
+    "maguta-construcoes"
+   ],
+   "province": "Várias",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 204142317.88,
+   "value_text": "204 142 318 MT",
+   "km": null,
+   "client": "Banco Mundial P172350 — Digital Governance and Economy Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477043",
+   "needles": [
+    "MAGUTA CONSTRUCOES LDA"
+   ],
+   "notes": "Duração: 5 Month(s)",
+   "lat": null,
+   "lon": null,
+   "award_date": "2026-10-16",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00477055",
+   "project": "Obras de Reabilitação e Requalificação das Instalações da Direcção Nacional de Identificação Civil (DNIC) e da Direcção Nacional dos Registos e Notariado (DNRN) na Região Sul",
+   "companies": [
+    "m-t-empreendimentos"
+   ],
+   "province": "Várias",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 93755727.55,
+   "value_text": "93 755 728 MT",
+   "km": null,
+   "client": "Banco Mundial P172350 — Digital Governance and Economy Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477055",
+   "needles": [
+    "MT EMPRENDIMENTOS LDA"
+   ],
+   "notes": "Duração: 5 Month(s)",
+   "lat": null,
+   "lon": null,
+   "award_date": "2026-10-16",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00471806",
+   "project": "Construção de 1 Sistema de Abastecimento de água de Nível I, Solar Multiuso, em Aube, Distrito de Angoche - Lote 3",
+   "companies": [
+    "africa-drilling-company-limitada-afrodri"
+   ],
+   "province": "Nampula",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 24779730.85,
+   "value_text": "24 779 731 MT",
+   "km": null,
+   "client": "Banco Mundial P173518 — Rural and Small Towns Water Security Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00471806",
+   "needles": [
+    "AFRICA DRILLING COMPANY LIMITADA-AFRODRILL"
+   ],
+   "notes": "Duração: 18 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2026-09-29",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00471807",
+   "project": "Construção de 1 Sistema de Abastecimento de água de Nível I, Solar Multiuso, em Micane, Distrito de Moma - Lote 4",
+   "companies": [
+    "team-construcoes-e-servicos"
+   ],
+   "province": "Nampula",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 24891586.13,
+   "value_text": "24 891 586 MT",
+   "km": null,
+   "client": "Banco Mundial P173518 — Rural and Small Towns Water Security Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00471807",
+   "needles": [
+    "TEAM CONSTRUES E SERVIOS, LDA"
+   ],
+   "notes": "Duração: 18 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2026-09-29",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00471808",
+   "project": "Construção de 1 Sistema de Abastecimento de água de Nível I, Solar Multiuso, em Raponha, Distrito de Muecate - Lote 5",
+   "companies": [
+    "babaji-sociedade-unipessoal"
+   ],
+   "province": "Nampula",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 23196935.05,
+   "value_text": "23 196 935 MT",
+   "km": null,
+   "client": "Banco Mundial P173518 — Rural and Small Towns Water Security Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00471808",
+   "needles": [
+    "BABAJI SOCIEDADE UNIPESSOAL LDA."
+   ],
+   "notes": "Duração: 18 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2026-09-29",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00471809",
+   "project": "Construção de 1 Sistema de Abastecimento de água de Nível I, Solar Multiuso, em Negoro, Distrito de Errati - Lote 6",
+   "companies": [
+    "nasser"
+   ],
+   "province": "Nampula",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 24704679.28,
+   "value_text": "24 704 679 MT",
+   "km": null,
+   "client": "Banco Mundial P173518 — Rural and Small Towns Water Security Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00471809",
+   "needles": [
+    "SERRALHARIA E CONSTRUES NASSER LDA"
+   ],
+   "notes": "Duração: 18 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2026-09-29",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00471802",
+   "project": "Construção de 1 Sistema de Abastecimento de água de Nível I, Solar Multiuso, em Mutivaze Sede, Distrito de Rapale - Lote 1",
+   "companies": [
+    "africa-drilling-company-limitada-afrodri"
+   ],
+   "province": "Nampula",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 24775893.61,
+   "value_text": "24 775 894 MT",
+   "km": null,
+   "client": "Banco Mundial P173518 — Rural and Small Towns Water Security Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00471802",
+   "needles": [
+    "AFRICA DRILLING COMPANY LIMITADA-AFRODRILL"
+   ],
+   "notes": "Duração: 18 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2026-09-29",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00471803",
+   "project": "Construção de 1 Sistema de Abastecimento de água de Nível I, Solar Multiuso, em Namachilo B, Distrito de Lalaua - Lote 2",
+   "companies": [
+    "team-construcoes-e-servicos"
+   ],
+   "province": "Nampula",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 25071578.0,
+   "value_text": "25 071 578 MT",
+   "km": null,
+   "client": "Banco Mundial P173518 — Rural and Small Towns Water Security Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00471803",
+   "needles": [
+    "TEAM CONSTRUES E SERVIOS, LDA"
+   ],
+   "notes": "Duração: 18 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2026-09-29",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00468061",
+   "project": "Construction of BRT Infrastructure (Runways, Terminals and Stations, Bus stops, Electricity and ICT connections)",
+   "companies": [
+    "china-henan-international-cooperation-gr"
+   ],
+   "province": "Maputo Cidade",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 7615671773.1,
+   "value_text": "7 615 671 773 MT",
+   "km": null,
+   "client": "Banco Mundial P175322 — Maputo Metropolitan Area Urban Mobility Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00468061",
+   "needles": [
+    "CHINA HENAN INTERNATIONAL COOPERATION GROUP. LTD CHICO"
+   ],
+   "notes": "Duração: 24 Month(s)",
+   "lat": -25.97,
+   "lon": 32.58,
+   "award_date": "2026-09-09",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00480026",
+   "project": "Rehabilitation of 800 meters of Road (Lot 1) and Construction of the Municipal Market (Lot 2)",
+   "companies": [
+    "building-fidelity"
+   ],
+   "province": "—",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 140508260.92,
+   "value_text": "140 508 261 MT",
+   "km": null,
+   "client": "Banco Mundial P163989 — Mozambique Urban Development and Decentralization Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00480026",
+   "needles": [
+    "BUILDING FIDELITY, LDA"
+   ],
+   "notes": "Duração: 4 Month(s)",
+   "lat": null,
+   "lon": null,
+   "award_date": "2026-08-17",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00479516",
+   "project": "REABILITACAO COM ASFALTO DA ESTRADA CHICUNGUE NO TROÇO DE 8OO METROS DESDE A PRACA DOS HEROIS ATE COMPLEXO MARTINS",
+   "companies": [
+    "construcoes-jjr-filhos-mocambique"
+   ],
+   "province": "—",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 27070933.51,
+   "value_text": "27 070 934 MT",
+   "km": null,
+   "client": "Banco Mundial P163989 — Mozambique Urban Development and Decentralization Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479516",
+   "needles": [
+    "CONSTRUCOES JJR & FILHOS MOCAMBIQUE, S.A"
+   ],
+   "notes": "Duração: 4 Month(s)",
+   "lat": null,
+   "lon": null,
+   "award_date": "2026-08-17",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00465484",
+   "project": "Emergency Repair Works on N1 Road in Inhambane and Sofala Provinces",
+   "companies": [
+    "crbc"
+   ],
+   "province": "Sofala, Inhambane",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 896474262.77,
+   "value_text": "896 474 263 MT",
+   "km": null,
+   "client": "Banco Mundial P174639 — Mozambique Safer Roads for Socio-Economic Integration Progra",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00465484",
+   "needles": [
+    "CHINA ROAD AND BRIDGE CORPORATION (CRBC)"
+   ],
+   "notes": "Duração: 8 Month(s)",
+   "lat": -19.84,
+   "lon": 34.84,
+   "award_date": "2026-08-14",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00460680",
+   "project": "Obras de Reabilitação Requalificação das Instalações da Direcção Nacional Identificação Civil (DNIC) e da Direcção Nacional de Registo e Notariado (DNRN) da Região Norte",
+   "companies": [
+    "m-t-empreendimentos"
+   ],
+   "province": "Várias",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 91700419.0,
+   "value_text": "91 700 419 MT",
+   "km": null,
+   "client": "Banco Mundial P172350 — Digital Governance and Economy Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00460680",
+   "needles": [
+    "MT EMPRENDIMENTOS LDA"
+   ],
+   "notes": "Duração: 7 Month(s)",
+   "lat": null,
+   "lon": null,
+   "award_date": "2026-08-04",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00482830",
+   "project": "Empreitada de Obra para a Reabilitação e Adequação das Infraestruturas dos Centros Multimédias Comunitários (CMCs) da Região Norte do País",
+   "companies": [
+    "euro-construcao-e-consultoria"
+   ],
+   "province": "Várias (Norte)",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 19318720.67,
+   "value_text": "19 318 721 MT",
+   "km": null,
+   "client": "Banco Mundial P176459 — Mozambique Digital Acceleration Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00482830",
+   "needles": [
+    "EURO CONSTRUO E CONSULTORIA LDA"
+   ],
+   "notes": "Duração: 6 Month(s)",
+   "lat": null,
+   "lon": null,
+   "award_date": "2026-07-23",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00457786",
+   "project": "Reabilitação e Requalificação do Edificio do CAI de Mueda - Lote 1",
+   "companies": [
+    "help-moz-construcoes"
+   ],
+   "province": "Cabo Delgado",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 11123516.59,
+   "value_text": "11 123 517 MT",
+   "km": null,
+   "client": "Banco Mundial P175298 — Investing in Inclusive Human Capital Development in Northern",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00457786",
+   "needles": [
+    "HELP MOZ CONSTRUES"
+   ],
+   "notes": "Duração: 3 Month(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2026-07-20",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00457789",
+   "project": "Reabilitação e Requalificação do CAI de Meluco - Lote 2",
+   "companies": [
+    "maliq-empreendimentos"
+   ],
+   "province": "Cabo Delgado",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 11748180.19,
+   "value_text": "11 748 180 MT",
+   "km": null,
+   "client": "Banco Mundial P175298 — Investing in Inclusive Human Capital Development in Northern",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00457789",
+   "needles": [
+    "MALIQ EMPREENDIMENTOS, SU"
+   ],
+   "notes": "Duração: 3 Month(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2026-07-20",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00477003",
+   "project": "Obras de Reabilitação dos Escritórios dos Serviços Provinciais de Identificação Civil (SPIC) nas Províncias de Nampula e Inhambane-Lote (I) Nampula",
+   "companies": [
+    "bidvest-manutencao-e-servicos",
+    "artis-engenharia"
+   ],
+   "province": "Nampula, Inhambane",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 14788372.0,
+   "value_text": "14 788 372 MT",
+   "km": null,
+   "client": "Banco Mundial P172350 — Digital Governance and Economy Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477003",
+   "needles": [
+    "BIDVEST MANUTENCAO E SERVICOS LDA",
+    "ARTIS ENGENHARIA, LDA"
+   ],
+   "notes": "Duração: 8 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2026-07-10",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00477005",
+   "project": "Obras de Reabilitação dos Escritórios dos Serviços Provinciais de Identificação Civil (SPIC) nas Províncias de Nampula e Inhambane -Lote 2 Inhambane",
+   "companies": [
+    "bidvest-manutencao-e-servicos",
+    "artis-engenharia"
+   ],
+   "province": "Nampula, Inhambane",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 11488106.0,
+   "value_text": "11 488 106 MT",
+   "km": null,
+   "client": "Banco Mundial P172350 — Digital Governance and Economy Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477005",
+   "needles": [
+    "BIDVEST MANUTENCAO E SERVICOS LDA",
+    "ARTIS ENGENHARIA, LDA"
+   ],
+   "notes": "Duração: 8 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2026-07-10",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00478328",
+   "project": "Empreitada para Preparação das Instalações do INNOQ, IP para Hospedagem da Plataforma de Venda de Normas Online",
+   "companies": [
+    "fpb-future-proof-building",
+    "as-construcoes"
+   ],
+   "province": "Maputo Cidade",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 27948424.46,
+   "value_text": "27 948 424 MT",
+   "km": null,
+   "client": "Banco Mundial P171664 — Economic Linkages for Diversification",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00478328",
+   "needles": [
+    "FPB FUTURE PROOF BUILDING",
+    "AS CONSTRUES"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -25.97,
+   "lon": 32.58,
+   "award_date": "2026-07-03",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00457996",
+   "project": "Obras Prioritárias P9B Fase I Drenagem, Saneamento, Estradas Locais, Abastecimento de água, Espaços Públicos, Iluminação Pública e Recolha de Resíduos Sólidos",
+   "companies": [
+    "cjim",
+    "nanjing-tongli"
+   ],
+   "province": "Maputo Cidade",
+   "sector": "Drenagem",
+   "status": "Adjudicado",
+   "value_mt": 393897378.17,
+   "value_text": "393 897 378 MT",
+   "km": null,
+   "client": "Banco Mundial P171449 — Maputo Urban Transformation Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00457996",
+   "needles": [
+    "CHINA JIANGSU INTERNATIONAL MOZAMBIQUE",
+    "NANJING TONGLI CONSTRUCTION GROUP CO, LTD"
+   ],
+   "notes": "Duração: 18 Month(s)",
+   "lat": -25.97,
+   "lon": 32.58,
+   "award_date": "2026-07-01",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00453577",
+   "project": "EMPREITADA PARA CONSTRUÇÃO DE 2 POSTOS COMUNITÁRIOS NOS BAIRROS DE URBANIZAÇÃO E MAVALANE A NO MUNICÍPIO DE MAPUTO.",
+   "companies": [
+    "magna"
+   ],
+   "province": "Maputo Cidade",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 14776001.39,
+   "value_text": "14 776 001 MT",
+   "km": null,
+   "client": "Banco Mundial P171449 — Maputo Urban Transformation Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00453577",
+   "needles": [
+    "MAGNA, LDA."
+   ],
+   "notes": "Duração: 18 Month(s)",
+   "lat": -25.97,
+   "lon": 32.58,
+   "award_date": "2026-06-24",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00456063",
+   "project": "Construção da Torre Salva Vidas na Praia do Tofo, Cidade de Inhambane",
+   "companies": [
+    "yuna-construcoes"
+   ],
+   "province": "Inhambane",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 2586046.0,
+   "value_text": "2 586 046 MT",
+   "km": null,
+   "client": "Banco Mundial P178658 — Access to Finance & Economic Opportunities Project – Mais Op",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00456063",
+   "needles": [
+    "YUNA CONSTRUCOES, LDA"
+   ],
+   "notes": "Duração: 18 Month(s)",
+   "lat": -23.86,
+   "lon": 35.38,
+   "award_date": "2026-06-23",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00457859",
+   "project": "Completion Of Construction Works Of Support and Learning Centers In Inhambane (8), Gaza (7) and Maputo Province (5)",
+   "companies": [
+    "oga-construcoes"
+   ],
+   "province": "Inhambane, Gaza",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 297861228.69,
+   "value_text": "297 861 229 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00457859",
+   "needles": [
+    "OGA CONSTRUES, LDA"
+   ],
+   "notes": "Duração: 4 Month(s)",
+   "lat": -23.86,
+   "lon": 35.38,
+   "award_date": "2026-06-22",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00476156",
+   "project": "Completion Of Construction Works Of 10 Support and Learning Centers in Tete Province",
+   "companies": [
+    "oga-construcoes"
+   ],
+   "province": "Tete",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 148139443.28,
+   "value_text": "148 139 443 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00476156",
+   "needles": [
+    "OGA CONTRUES"
+   ],
+   "notes": "Duração: 5 Month(s)",
+   "lat": -16.16,
+   "lon": 33.59,
+   "award_date": "2026-06-15",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00450682",
+   "project": "Rehabilitation Works of the PIU/ANE Building - Maputo",
+   "companies": [
+    "design-construcoes"
+   ],
+   "province": "Maputo Cidade",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 2717278.86,
+   "value_text": "2 717 279 MT",
+   "km": null,
+   "client": "Banco Mundial P158231 — Integrated Feeder Road Development Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00450682",
+   "needles": [
+    "DESIGN CONSTRUCOES, LDA"
+   ],
+   "notes": "Duração: 30 Day(s)",
+   "lat": -25.97,
+   "lon": 32.58,
+   "award_date": "2026-05-25",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00472208",
+   "project": "Contratação de 1 (uma) empresa para Reabilitação dos escritórios da AMOMIF",
+   "companies": [
+    "alcar-construcoes"
+   ],
+   "province": "Maputo Cidade",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 1839572.08,
+   "value_text": "1 839 572 MT",
+   "km": null,
+   "client": "Banco Mundial P178658 — Access to Finance & Economic Opportunities Project – Mais Op",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00472208",
+   "needles": [
+    "ALCAR CONSTRUCOES, LDA"
+   ],
+   "notes": "Duração: 12 Month(s)",
+   "lat": -25.97,
+   "lon": 32.58,
+   "award_date": "2026-05-11",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00441790",
+   "project": "Construcao de 2 Centros de Retoma nos Mercados do Zimpeto e Xipamanine no Municipio de Maputo",
+   "companies": [
+    "euler"
+   ],
+   "province": "Maputo Cidade",
+   "sector": "Mercados",
+   "status": "Adjudicado",
+   "value_mt": 11693740.16,
+   "value_text": "11 693 740 MT",
+   "km": null,
+   "client": "Banco Mundial P171449 — Maputo Urban Transformation Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00441790",
+   "needles": [
+    "EULER"
+   ],
+   "notes": "Duração: 18 Month(s)",
+   "lat": -25.97,
+   "lon": 32.58,
+   "award_date": "2026-04-29",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00442191",
+   "project": "Construção de Infraestruturas na Vila das Micro, Pequenas e Médias Empresas (MPMEs) e Centro de Formação no Eco-Parque Industrial de Topuíto em Nampula",
+   "companies": [
+    "panleen"
+   ],
+   "province": "Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 483104737.66,
+   "value_text": "483 104 738 MT",
+   "km": null,
+   "client": "Banco Mundial P171664 — Economic Linkages for Diversification",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00442191",
+   "needles": [
+    "PANLEEN, LDA"
+   ],
+   "notes": "Duração: 12 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2026-04-28",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00441107",
+   "project": "Construction of a water supply system for Zumbo",
+   "companies": [
+    "cd-construcoes-e-remodelacoes"
+   ],
+   "province": "Tete",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 4999982.82,
+   "value_text": "4 999 983 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00441107",
+   "needles": [
+    "CD CONSTRUÇÕES E REMODELAÇÕES, LDA"
+   ],
+   "notes": "Duração: 2 Month(s)",
+   "lat": -16.16,
+   "lon": 33.59,
+   "award_date": "2026-04-21",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00438836",
+   "project": "Construção do Edifício para Escritórios Centrais do Instituto para a Promoção das Pequenas e Médias Empresas (IPEME, IP) na Machava, Município da Matola",
+   "companies": [
+    "m-t-empreendimentos"
+   ],
+   "province": "Maputo Província",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 127555315.1,
+   "value_text": "127 555 315 MT",
+   "km": null,
+   "client": "Banco Mundial P171664 — Economic Linkages for Diversification",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00438836",
+   "needles": [
+    "M&T EMPREENDIEMNTOS, LDA"
+   ],
+   "notes": "Duração: 12 Month(s)",
+   "lat": -25.96,
+   "lon": 32.46,
+   "award_date": "2026-04-14",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00466151",
+   "project": "Reabilitar unidades de sanitarias e escolas destruídas pelos ciclones Chido e Dikeledi - Centros de Saúde em MECUFI em Cabo Delgado Lote II",
+   "companies": [
+    "mac-construcoes"
+   ],
+   "province": "Cabo Delgado",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 19233636.2,
+   "value_text": "19 233 636 MT",
+   "km": null,
+   "client": "Banco Mundial P175298 — Investing in Inclusive Human Capital Development in Northern",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00466151",
+   "needles": [
+    "MAC CONSTRUCOES, LDA"
+   ],
+   "notes": "Duração: 1 Year(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2026-03-27",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00439421",
+   "project": "Contratação de um empreiteiro para a reabilitação e adequação das infras-estruturas dos Centros Multimédias Comunitários (CMC’s) da Zona Centro, LOTE-2",
+   "companies": [
+    "shaquil-construcoes"
+   ],
+   "province": "Várias (Centro)",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 18735954.0,
+   "value_text": "18 735 954 MT",
+   "km": null,
+   "client": "Banco Mundial P176459 — Mozambique Digital Acceleration Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00439421",
+   "needles": [
+    "SHAQUIL CONSTRUÇÕES LDA"
+   ],
+   "notes": "Duração: 3 Month(s)",
+   "lat": null,
+   "lon": null,
+   "award_date": "2026-03-27",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00439417",
+   "project": "Contratação de um Empreiteiro para a Reabilitação e Adequação das Infras-Estruturas dos Centros Multimédias Comunitários (CMC’s) da Zona Sul, LOTE-1",
+   "companies": [
+    "nvw-consultores"
+   ],
+   "province": "Várias (Sul)",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 17637430.0,
+   "value_text": "17 637 430 MT",
+   "km": null,
+   "client": "Banco Mundial P176459 — Mozambique Digital Acceleration Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00439417",
+   "needles": [
+    "NVW CONSULTORES, LDA"
+   ],
+   "notes": "Duração: 3 Month(s)",
+   "lat": null,
+   "lon": null,
+   "award_date": "2026-03-26",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00476508",
+   "project": "Construção e Reabilitação de 200 tanques Psicolas LOTE II-NIASSA",
+   "companies": [
+    "3vps-construcoes-de-obras-publicas-e-ser"
+   ],
+   "province": "Niassa",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 3345165.03,
+   "value_text": "3 345 165 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00476508",
+   "needles": [
+    "3VPS CONSTRUCOES DE OBRAS PUBLICAS E SERVICOS, LDA"
+   ],
+   "notes": "Duração: 7 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2026-03-13",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00476510",
+   "project": "para construção de 73 tanques e reabilitação de 43 tanques Piscícolas Escavados (Lote III) Zambezia",
+   "companies": [
+    "signo-construcoes"
+   ],
+   "province": "Zambézia",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 16968420.0,
+   "value_text": "16 968 420 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00476510",
+   "needles": [
+    "SIGNO CONSTRUES, LDA"
+   ],
+   "notes": "Duração: 7 Month(s)",
+   "lat": -17.87,
+   "lon": 36.89,
+   "award_date": "2026-03-13",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00476507",
+   "project": "Construção e Reabilitação de 200 tanques Psicolas-Lote I Nampula",
+   "companies": [
+    "dalton-construcoes"
+   ],
+   "province": "Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 1300931.5,
+   "value_text": "1 300 932 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00476507",
+   "needles": [
+    "DALTON CONSTRUES S.A"
+   ],
+   "notes": "Duração: 7 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2026-03-13",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00476093",
+   "project": "Construção e Reabilitação de 200 Tanques Piscicolas ( Lote I)Piscicolas, para a construção de 5 tanques e reabilitação de 5 tanques piscícolas escavados- Nampula",
+   "companies": [
+    "dalton-construcoes"
+   ],
+   "province": "Nampula, Manica",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 1300931.5,
+   "value_text": "1 300 932 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00476093",
+   "needles": [
+    "DALTON CONSTRUES S.A"
+   ],
+   "notes": "Duração: 9 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2026-03-13",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00476098",
+   "project": "MZ-PROAZUL -384023- GO-RFB- Construção e Reabilitação de 200 Tanques Piscicolas ( Lote II,IV e V) Niassa, Tete e Manica",
+   "companies": [
+    "3vps-construcoes-de-obras-publicas-e-ser"
+   ],
+   "province": "Niassa, Tete, Manica",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 10631383.99,
+   "value_text": "10 631 384 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00476098",
+   "needles": [
+    "3VPS CONSTRUCOES DE OBRAS PUBLICAS E SERVICOS, LDA"
+   ],
+   "notes": "Duração: 9 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2026-03-13",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00432181",
+   "project": "Hiring for the Construction of Sanitary Infrastructures (Lot 1) including Water Supply and Photovoltaic Energy Systems in the Campsites of the Magoe National Park in Tete Province. LOTE 2",
+   "companies": [
+    "jemine-construcoes"
+   ],
+   "province": "Tete",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 6128744.0,
+   "value_text": "6 128 744 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432181",
+   "needles": [
+    "JEMINE CONSTRUÇOES"
+   ],
+   "notes": "Duração: 5 Month(s)",
+   "lat": -16.16,
+   "lon": 33.59,
+   "award_date": "2026-02-24",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00432180",
+   "project": "Hiring for the Construction of Sanitary Infrastructures (Lot 1) including Water Supply and Photovoltaic Energy Systems in the Campsites of the Magoe National Park in Tete Province. LOTE 1",
+   "companies": [
+    "formac"
+   ],
+   "province": "Tete",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 8875991.78,
+   "value_text": "8 875 992 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432180",
+   "needles": [
+    "FORMAC LDA"
+   ],
+   "notes": "Duração: 4 Month(s)",
+   "lat": -16.16,
+   "lon": 33.59,
+   "award_date": "2026-02-24",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00437331",
+   "project": "51/BIOFUND/MOZRURAL/W/RFQ/25-Construction of Boreholes for safe supply of water",
+   "companies": [
+    "jiangsu-geology-and-engineering-co-ltd-s"
+   ],
+   "province": "—",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 9556241.25,
+   "value_text": "9 556 241 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00437331",
+   "needles": [
+    "JIANGSU GEOLOGY AND ENGINEERING CO. LTD (SUGEC)"
+   ],
+   "notes": "Duração: 107 Day(s)",
+   "lat": null,
+   "lon": null,
+   "award_date": "2026-02-23",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00431930",
+   "project": "Hiring of Rehabilitation Works for Rural Roads in Manica Province - Lots I phase I. RRJ",
+   "companies": [
+    "rrj-engenharias-e-servicos"
+   ],
+   "province": "Manica",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 23444083.43,
+   "value_text": "23 444 083 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00431930",
+   "needles": [
+    "RRJ ENGENHARIAS E SERVIÇOS"
+   ],
+   "notes": "Duração: 5 Month(s)",
+   "lat": -19.12,
+   "lon": 33.48,
+   "award_date": "2026-02-17",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00431932",
+   "project": "Hiring of Rehabilitation Works for Rural Roads in Manica Province - Lots IV, phase I. PROTEL",
+   "companies": [
+    "protel"
+   ],
+   "province": "Manica",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 28269742.12,
+   "value_text": "28 269 742 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00431932",
+   "needles": [
+    "PROTEL"
+   ],
+   "notes": "Duração: 5 Month(s)",
+   "lat": -19.12,
+   "lon": 33.48,
+   "award_date": "2026-02-17",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00431931",
+   "project": "Hiring of Rehabilitation Works for Rural Roads in Manica Province - Lots II RRJ",
+   "companies": [
+    "rrj-engenharias-e-servicos"
+   ],
+   "province": "Manica",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 20818443.18,
+   "value_text": "20 818 443 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00431931",
+   "needles": [
+    "RRJ ENGENHARIAS E SERVIÇOS"
+   ],
+   "notes": "Duração: 5 Month(s)",
+   "lat": -19.12,
+   "lon": 33.48,
+   "award_date": "2026-02-17",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00430863",
+   "project": "Hiring of works for the construction of livestock marketing fairs; Carracicida Tanks in Tete Province, in Lots 2 and 3",
+   "companies": [
+    "blm-construcoes"
+   ],
+   "province": "Tete",
+   "sector": "Mercados",
+   "status": "Adjudicado",
+   "value_mt": 52533607.34,
+   "value_text": "52 533 607 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00430863",
+   "needles": [
+    "BLM CONSTRUÇOES"
+   ],
+   "notes": "Duração: 5 Month(s)",
+   "lat": -16.16,
+   "lon": 33.59,
+   "award_date": "2026-02-13",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00430860",
+   "project": "Hiring of works for the construction of livestock marketing fairs; Carracicida Tanks in Tete Province, in Lots 2 and 3",
+   "companies": [
+    "strain-construcoes"
+   ],
+   "province": "Tete",
+   "sector": "Mercados",
+   "status": "Adjudicado",
+   "value_mt": 19577731.32,
+   "value_text": "19 577 731 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00430860",
+   "needles": [
+    "STRAIN"
+   ],
+   "notes": "Duração: 5 Month(s)",
+   "lat": -16.16,
+   "lon": 33.59,
+   "award_date": "2026-02-13",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00427576",
+   "project": "Obras de Requalificação do CAI de Lichinga",
+   "companies": [
+    "majolela-construcoes"
+   ],
+   "province": "Niassa",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 17950314.22,
+   "value_text": "17 950 314 MT",
+   "km": null,
+   "client": "Banco Mundial P175298 — Investing in Inclusive Human Capital Development in Northern",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00427576",
+   "needles": [
+    "MAJOLELA CONSTRUÇÕES"
+   ],
+   "notes": "Duração: 3 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2026-02-11",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00426528",
+   "project": "Empreitada de Obras de Construção de 15 Escolinhas na Província de Niassa - Lote 2 Distrito de Lichinga",
+   "companies": [
+    "chaid-construcoes"
+   ],
+   "province": "Niassa",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 51678940.32,
+   "value_text": "51 678 940 MT",
+   "km": null,
+   "client": "Banco Mundial P175298 — Investing in Inclusive Human Capital Development in Northern",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00426528",
+   "needles": [
+    "CHAID CONSTRUÇÕES"
+   ],
+   "notes": "Duração: 9 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2026-02-11",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00426536",
+   "project": "Empreitada de Obras de Construção de 15 Escolinhas na Província de Niassa. - Lote 4 Distrito de Mandimba/Ngauma",
+   "companies": [
+    "chaid-construcoes"
+   ],
+   "province": "Niassa",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 25697856.24,
+   "value_text": "25 697 856 MT",
+   "km": null,
+   "client": "Banco Mundial P175298 — Investing in Inclusive Human Capital Development in Northern",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00426536",
+   "needles": [
+    "CHAID CONSTRUÇÕES"
+   ],
+   "notes": "Duração: 9 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2026-02-11",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00426531",
+   "project": "Empreitada de Obras de Construção de 15 Escolinhas na Província de Niassa - Lote 3 Distrito de Marrupa",
+   "companies": [
+    "jg-construcoes"
+   ],
+   "province": "Niassa",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 22609975.0,
+   "value_text": "22 609 975 MT",
+   "km": null,
+   "client": "Banco Mundial P175298 — Investing in Inclusive Human Capital Development in Northern",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00426531",
+   "needles": [
+    "JG CONSTRUÇÕES"
+   ],
+   "notes": "Duração: 9 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2026-02-11",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00426526",
+   "project": "Empreitada de Obras de Construção de 15 Escolinhas na Província de Niassa - Lote 1",
+   "companies": [
+    "signo-construcoes"
+   ],
+   "province": "Niassa",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 58793560.76,
+   "value_text": "58 793 561 MT",
+   "km": null,
+   "client": "Banco Mundial P175298 — Investing in Inclusive Human Capital Development in Northern",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00426526",
+   "needles": [
+    "SIGNO CONSTRUÇÕES"
+   ],
+   "notes": "Duração: 9 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2026-02-11",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00425043",
+   "project": "Construction of AURA IP’s Regional Office in Nampula",
+   "companies": [
+    "mango-tree-construction-company"
+   ],
+   "province": "Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 63171795.65,
+   "value_text": "63 171 796 MT",
+   "km": null,
+   "client": "Banco Mundial P173518 — Rural and Small Towns Water Security Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00425043",
+   "needles": [
+    "MANGO TREE CONSTRUCTION COMPANY"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2026-01-30",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00425132",
+   "project": "Empreitada de Obras para a Requalificação do Hospital Distrital de Meconta na Província de Nampula",
+   "companies": [
+    "construcoes-malak"
+   ],
+   "province": "Nampula",
+   "sector": "Saúde",
+   "status": "Adjudicado",
+   "value_mt": 179508329.3,
+   "value_text": "179 508 329 MT",
+   "km": null,
+   "client": "Banco Mundial P175298 — Investing in Inclusive Human Capital Development in Northern",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00425132",
+   "needles": [
+    "CONSTRUÇÕES MALAK"
+   ],
+   "notes": "Duração: 8 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2026-01-05",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00426658",
+   "project": "Reabilitação do Infantário Provincial - Cidade de Nampula",
+   "companies": [
+    "brc-construcoes"
+   ],
+   "province": "Nampula",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 6321754.54,
+   "value_text": "6 321 755 MT",
+   "km": null,
+   "client": "Banco Mundial P175298 — Investing in Inclusive Human Capital Development in Northern",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00426658",
+   "needles": [
+    "BRC CONSTRUÇÕES"
+   ],
+   "notes": "Duração: 60 Day(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2025-12-22",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00432722",
+   "project": "LOTE III-Construcao de Estendais e Fumeiros melhorados",
+   "companies": [
+    "majolela-construcoes"
+   ],
+   "province": "—",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 643220.0,
+   "value_text": "643 220 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432722",
+   "needles": [
+    "MAJOLELA CONSTRUÇÕES"
+   ],
+   "notes": "Duração: 6 Month(s)",
+   "lat": null,
+   "lon": null,
+   "award_date": "2025-12-19",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00432720",
+   "project": "LOTE I- Construção de Estendais e Fumeiros melhorados",
+   "companies": [
+    "delta-construcoes"
+   ],
+   "province": "—",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 3929769.8,
+   "value_text": "3 929 770 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432720",
+   "needles": [
+    "DELTA CONSTRUÇÕES LDA"
+   ],
+   "notes": "Duração: 6 Month(s)",
+   "lat": null,
+   "lon": null,
+   "award_date": "2025-12-19",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00416123",
+   "project": "Reconstruction and Rehabilitation of Infrastructure in Quirimbas National Park",
+   "companies": [
+    "ecc-engenharia-e-construcao-civil"
+   ],
+   "province": "Cabo Delgado",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 2990422.58,
+   "value_text": "2 990 423 MT",
+   "km": null,
+   "client": "Banco Mundial P174635 — Northern Mozambique Rural Resilience Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00416123",
+   "needles": [
+    "ECC ENGENHARIA E CONSTRUÇÃO CIVIL"
+   ],
+   "notes": "Duração: 5 Month(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2025-12-15",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00432250",
+   "project": "Conclusão das Obras de Construção do Mercado de Peixe de Primeira Venda e Construção da Sede dos CCPs – Nhacapirire, Distrito de Cahora Bassa, Província de Tete",
+   "companies": [
+    "mega-engenharia"
+   ],
+   "province": "Tete",
+   "sector": "Mercados",
+   "status": "Adjudicado",
+   "value_mt": 33743712.25,
+   "value_text": "33 743 712 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432250",
+   "needles": [
+    "MEGA ENGENHARIA, LDA"
+   ],
+   "notes": "Duração: 7 Month(s)",
+   "lat": -16.16,
+   "lon": 33.59,
+   "award_date": "2025-12-05",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00457744",
+   "project": "Consulting Services by NGO and/or Implementing Partner (IP) to Support the Recovery of Housing in the District of Nhamatanda",
+   "companies": [
+    "avis"
+   ],
+   "province": "Sofala",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 61229976.93,
+   "value_text": "60 922 298 MT + USD 4 815",
+   "km": null,
+   "client": "Banco Mundial P171040 — Mozambique: Cyclone Idai & Kenneth Emergency Recovery and Re",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00457744",
+   "needles": [
+    "AVIS LDA"
+   ],
+   "notes": "Duração: 5 Month(s)",
+   "lat": -19.84,
+   "lon": 34.84,
+   "award_date": "2025-12-01",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00409431",
+   "project": "Emergency works",
+   "companies": [
+    "jg-construcoes"
+   ],
+   "province": "Niassa",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 9816842.32,
+   "value_text": "9 816 842 MT",
+   "km": null,
+   "client": "Banco Mundial P175298 — Investing in Inclusive Human Capital Development in Northern",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00409431",
+   "needles": [
+    "JG CONSTRUÇÕES"
+   ],
+   "notes": "Duração: 7 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2025-11-17",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00433722",
+   "project": "Construção resiliente de 09 escolinhas, composta cada uma por 2 salas de aula, arrecadação, alpendre, sanitário Inclusivos e abastecimento de áágua, vedação do recinto e arranjos exteriores, na Proví",
+   "companies": [
+    "frame"
+   ],
+   "province": "Niassa, Nampula, Zambézia",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 182130407.89,
+   "value_text": "182 130 408 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00433722",
+   "needles": [
+    "FRAME, LDA"
+   ],
+   "notes": "Duração: 8 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2025-11-04",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00433726",
+   "project": "Empreitada para construção resiliente de 10 escolinhas composta cada uma por 2 salas de aula, arrecadação, alpendre, sanitário inclusivos e abastecimento de áágua, vedação do recinto e arranjos exterio",
+   "companies": [
+    "lina-amade-construcoes"
+   ],
+   "province": "Niassa, Nampula, Zambézia",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 170172311.19,
+   "value_text": "170 172 311 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00433726",
+   "needles": [
+    "LINA AMADE CONSTRUCOES"
+   ],
+   "notes": "Duração: 8 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2025-11-04",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00433724",
+   "project": "Construção resiliente de 11 escolinhas, composta cada uma por 2 salas de aula, arrecadação, alpendre, sanitário inclusivos, abastecimento de áágua, vedação do recinto e arranjos exteriores, na Provín",
+   "companies": [
+    "dinamica-empreendimentos-e-engenharia-ld"
+   ],
+   "province": "Niassa, Nampula, Zambézia",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 172657894.17,
+   "value_text": "172 657 894 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00433724",
+   "needles": [
+    "DINAMICA EMPREENDIMENTOS E ENGENHARIA, LDA"
+   ],
+   "notes": "Duração: 8 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2025-11-04",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00433721",
+   "project": "Empreitada para construção resiliente de 10 escolinhas composta cada uma por 2 salas de aula, arrecadação, alpendre, sanitário inclusivos e abastecimento de áágua, vedação do recinto e arranjos exterio",
+   "companies": [
+    "planco-engenharia-e-obras"
+   ],
+   "province": "Niassa, Nampula, Zambézia",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 172309607.23,
+   "value_text": "172 309 607 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00433721",
+   "needles": [
+    "PLANCO ENGENHARIA E OBRAS"
+   ],
+   "notes": "Duração: 8 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2025-11-04",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00408529",
+   "project": "Drainage Channel for \"Quick Wins\" Matola Municipality",
+   "companies": [
+    "crbc"
+   ],
+   "province": "Maputo Província",
+   "sector": "Drenagem",
+   "status": "Adjudicado",
+   "value_mt": 548735282.71,
+   "value_text": "548 735 283 MT",
+   "km": null,
+   "client": "Banco Mundial P175322 — Maputo Metropolitan Area Urban Mobility Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00408529",
+   "needles": [
+    "CRBC-CHINA ROAD AND BRIDGE CORPORATION"
+   ],
+   "notes": "Duração: 8 Month(s)",
+   "lat": -25.96,
+   "lon": 32.46,
+   "award_date": "2025-11-04",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00430823",
+   "project": "Reabilitacao da sala de Monitoria da DNIC",
+   "companies": [
+    "m-t-empreendimentos"
+   ],
+   "province": "Maputo Cidade",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 15662121.0,
+   "value_text": "15 662 121 MT",
+   "km": null,
+   "client": "Banco Mundial P172350 — Digital Governance and Economy Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00430823",
+   "needles": [
+    "M&T EMPRENDIMENTOS LDA"
+   ],
+   "notes": "Duração: 12 Month(s)",
+   "lat": -25.97,
+   "lon": 32.58,
+   "award_date": "2025-10-28",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00403825",
+   "project": "Paving the access Road to the KaTembe Sanitary Landfill",
+   "companies": [
+    "afecc-anhui-foreign-economic-constructio"
+   ],
+   "province": "Maputo Cidade",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 501365543.2,
+   "value_text": "501 365 543 MT",
+   "km": null,
+   "client": "Banco Mundial P171449 — Maputo Urban Transformation Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00403825",
+   "needles": [
+    "AFECC - ANHUI FOREIGN ECONOMIC CONSTRUCTION CO. LIMITED"
+   ],
+   "notes": "Duração: 12 Month(s)",
+   "lat": -25.97,
+   "lon": 32.58,
+   "award_date": "2025-10-23",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00405760",
+   "project": "Supply and Assembly of Prefabricated Modular Units at Nacala and Pemba Airports",
+   "companies": [
+    "capa-engenharia-mocambique"
+   ],
+   "province": "Cabo Delgado, Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 13117096.0,
+   "value_text": "13 117 096 MT",
+   "km": null,
+   "client": "Banco Mundial P174635 — Northern Mozambique Rural Resilience Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00405760",
+   "needles": [
+    "CAPA ENGENHARIA MOÇAMBIQUE"
+   ],
+   "notes": "Duração: 6 Month(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2025-10-21",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00402451",
+   "project": "Rehabilitation of Drainage System in Informal Settlements under Component 1, Phase I P9A",
+   "companies": [
+    "nanjing-tongli",
+    "cjim"
+   ],
+   "province": "Maputo Cidade",
+   "sector": "Drenagem",
+   "status": "Adjudicado",
+   "value_mt": 348874620.98,
+   "value_text": "348 874 621 MT",
+   "km": null,
+   "client": "Banco Mundial P171449 — Maputo Urban Transformation Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00402451",
+   "needles": [
+    "NANJING TONGLI CONSTRUCTION GROUP CO., LTD",
+    "CHINA JIANGSU INTERNATIONAL MOZAMBIQUE"
+   ],
+   "notes": "Duração: 18 Month(s)",
+   "lat": -25.97,
+   "lon": 32.58,
+   "award_date": "2025-10-20",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00413153",
+   "project": "Supply and Assembly of Prefabricated Modular Units at Pemba Airport Lote 2",
+   "companies": [
+    "capa-engenharia-mocambique"
+   ],
+   "province": "Cabo Delgado, Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 6652948.0,
+   "value_text": "6 652 948 MT",
+   "km": null,
+   "client": "Banco Mundial P174635 — Northern Mozambique Rural Resilience Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00413153",
+   "needles": [
+    "CAPA ENGENHARIA MOÇAMBIQUE"
+   ],
+   "notes": "Duração: 6 Month(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2025-10-13",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00413152",
+   "project": "Supply and Assembly of Prefabricated Modular Units at Nacala Airport Lote 1",
+   "companies": [
+    "capa-engenharia-mocambique"
+   ],
+   "province": "Cabo Delgado, Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 6464448.0,
+   "value_text": "6 464 448 MT",
+   "km": null,
+   "client": "Banco Mundial P174635 — Northern Mozambique Rural Resilience Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00413152",
+   "needles": [
+    "CAPA ENGENHARIA MOÇAMBIQUE"
+   ],
+   "notes": "Duração: 6 Month(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2025-10-13",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00432145",
+   "project": "Contratação Empreitada de Obras Públicas para Requalificação das Escolas Primárias Completas EPC 03 de Fevereiro; EP Messica Aldeia; EPC Chinamadombe e EPC Bandula, no distrito de Manica",
+   "companies": [
+    "vista-engenharia"
+   ],
+   "province": "Manica",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 193081823.58,
+   "value_text": "193 081 824 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432145",
+   "needles": [
+    "VISTA ENGENHARIA"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -19.12,
+   "lon": 33.48,
+   "award_date": "2025-09-22",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00432140",
+   "project": "Contratação de Empreitada de Obras Públicas para Requalificação das Escolas Primárias Completas de Muda Serração; EPC Ntsuanda e EPC Sanhantunze, no distrito de Barué",
+   "companies": [
+    "golfo-engenharia-mocambique"
+   ],
+   "province": "Manica",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 179959816.57,
+   "value_text": "179 959 817 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432140",
+   "needles": [
+    "GOLFO ENGENHARIA MOÇAMBIQUE"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -19.12,
+   "lon": 33.48,
+   "award_date": "2025-09-22",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00438048",
+   "project": "Empreitada para Requalificação das EPC de Varela, Icidua, Naminane, no distrito de Quelimane; Ilova no Distrito de Inhassunge; Dugudiua no no Distrito de Nicoadala e Malei no Distrito de Namacurra",
+   "companies": [
+    "gansu-hualong-overseas-engineering-corpo"
+   ],
+   "province": "Zambézia",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 347567017.75,
+   "value_text": "347 567 018 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00438048",
+   "needles": [
+    "GANSU HUALONG OVERSEAS ENGINEERING CORPORATION"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -17.87,
+   "lon": 36.89,
+   "award_date": "2025-09-16",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00438047",
+   "project": "Requalificação das das Escolas Primárias Completas (EPC’s), 7 de Abril no Distrito de Mocuba; Siveve no Distrito de Lugela; Maneia no Distrito de Mocubela; Cariua no Distrito de Maganja da Costa",
+   "companies": [
+    "eccop-construcoes"
+   ],
+   "province": "Zambézia",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 165303038.31,
+   "value_text": "165 303 038 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00438047",
+   "needles": [
+    "ECCOP CONSTRUCOES"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -17.87,
+   "lon": 36.89,
+   "award_date": "2025-09-15",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00438046",
+   "project": "Requalificação das EPC’s, de Moniua no Distrito do Ile; de Mutuela no Distrito de Namarrói; Nintulo no Distrito de Gurué; de Mogoliua no Distrito de Mulumbo de Manla no Distrito de Mulevala",
+   "companies": [
+    "cmc-africa-austral"
+   ],
+   "province": "Zambézia",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 293158031.63,
+   "value_text": "293 158 032 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00438046",
+   "needles": [
+    "CMC AFRICA AUSTRAL LDA"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -17.87,
+   "lon": 36.89,
+   "award_date": "2025-09-15",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00379138",
+   "project": "Rehabilitation and Maintenance of OPBRC Civil Works on N1 Road from Gorongosa / Caia Lot 2 (84 - 168km) in Sofala Province",
+   "companies": [
+    "crbc"
+   ],
+   "province": "Sofala",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 3404249423.45,
+   "value_text": "3 404 249 423 MT",
+   "km": null,
+   "client": "Banco Mundial P174639 — Mozambique Safer Roads for Socio-Economic Integration Progra",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00379138",
+   "needles": [
+    "China Road And Bridge Corporation"
+   ],
+   "notes": "Duração: 120 Month(s)",
+   "lat": -19.84,
+   "lon": 34.84,
+   "award_date": "2025-09-12",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00379982",
+   "project": "iring of works for the construction of livestock marketing fairs; Rehabilitation of Carracicida Tanks in Nampula Province. in Lote 2",
+   "companies": [
+    "ecocil"
+   ],
+   "province": "Nampula",
+   "sector": "Mercados",
+   "status": "Adjudicado",
+   "value_mt": 47202760.6,
+   "value_text": "47 202 761 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00379982",
+   "needles": [
+    "ECOCIL"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2025-08-25",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00379971",
+   "project": "Hiring of works for the construction of livestock marketing fairs; Rehabilitation of Carracicida Tanks in Nampula Province. in Lots 1",
+   "companies": [
+    "rapoio-construcoes"
+   ],
+   "province": "Nampula",
+   "sector": "Mercados",
+   "status": "Adjudicado",
+   "value_mt": 10437606.12,
+   "value_text": "10 437 606 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00379971",
+   "needles": [
+    "RAPOIO CONSTRUÇÕES LDA"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2025-08-25",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00379984",
+   "project": "Hiring of works for the opening of multi-purpose boreholes and retention infrastructures for water preservation in the province of Inhambane",
+   "companies": [
+    "sugec"
+   ],
+   "province": "Inhambane",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 89930048.66,
+   "value_text": "89 930 049 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00379984",
+   "needles": [
+    "JIANGSU GEOLOGY & ENGINNERING CO"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -23.86,
+   "lon": 35.38,
+   "award_date": "2025-08-19",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00378996",
+   "project": "Hiring of Construction Works for Rehabilitation of Caricides Tanks; Opening of multipurpose boreholes and retention infrastructures for water preservation in the province of Manica, in Lots 2",
+   "companies": [
+    "sugec"
+   ],
+   "province": "Manica",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 61848596.53,
+   "value_text": "61 848 597 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00378996",
+   "needles": [
+    "JIANGSU GEOLOGY & ENGINEERING CO"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -19.12,
+   "lon": 33.48,
+   "award_date": "2025-08-19",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00378983",
+   "project": "Hiring of works for the opening of multi-purpose boreholes and retention infrastructures for water preservation in the province of Gaza.",
+   "companies": [
+    "sogecoa"
+   ],
+   "province": "Gaza",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 51305365.72,
+   "value_text": "51 305 366 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00378983",
+   "needles": [
+    "SOGECOA MOÇAMBIQUE"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -25.05,
+   "lon": 33.64,
+   "award_date": "2025-08-19",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00378967",
+   "project": "Hiring of works for the opening of multi-purpose boreholes and retention infrastructures for water preservation in the province of Maput",
+   "companies": [
+    "sgec"
+   ],
+   "province": "Maputo Cidade",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 49932072.96,
+   "value_text": "49 932 073 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00378967",
+   "needles": [
+    "SGEC LDA"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -25.97,
+   "lon": 32.58,
+   "award_date": "2025-08-19",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00378995",
+   "project": "Hiring of Construction Works for Rehabilitation of Caricides Tanks; Opening of multipurpose boreholes and retention infrastructures for water preservation in the province of Manica, in Lots 1",
+   "companies": [
+    "protrel"
+   ],
+   "province": "Manica",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 24192361.48,
+   "value_text": "24 192 361 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00378995",
+   "needles": [
+    "PROTREL LDA"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -19.12,
+   "lon": 33.48,
+   "award_date": "2025-08-19",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00438042",
+   "project": "Contratação Empreitada de Obras Públicas para Requalificação das Escolas Primárias Completas A Luta Continua, Meponda, Bairro Popular, Bandece e Thungo, na província de Niassa - Lote I",
+   "companies": [
+    "oga-contrucoes"
+   ],
+   "province": "Niassa",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 220157355.2,
+   "value_text": "220 157 355 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00438042",
+   "needles": [
+    "OGA CONTRUÇÕES"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2025-08-15",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00438041",
+   "project": "Contratação Empreitada de Obras Públicas para Requalificação das Escolas Primárias Completas de Lione, Malemia, Ngame, Mississi e Capunda, na província de Niassa - Lote II",
+   "companies": [
+    "julen-construcoes"
+   ],
+   "province": "Niassa",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 365003888.92,
+   "value_text": "365 003 889 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00438041",
+   "needles": [
+    "JULEN CONSTRUÇÕES LDA"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2025-08-15",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00432196",
+   "project": "Empreitada de Obras Públicas para Requalificação das Escolas Primárias Completas (EPC) Puite no distrito de Mutarara; EPC Canangola e Castro Teófilo, na Cidade de Tete",
+   "companies": [
+    "fh-engenharia-e-servicos"
+   ],
+   "province": "Tete",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 178569041.29,
+   "value_text": "178 569 041 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432196",
+   "needles": [
+    "FH ENGENHARIA E SERVIÇOS"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -16.16,
+   "lon": 33.59,
+   "award_date": "2025-08-05",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00432197",
+   "project": "Empreitada de Obras Públicas para Requalificação das Escolas Primárias Completas EPC’s de Chiandame, Npulu, Banga e Caponda no distrito de Tsangano",
+   "companies": [
+    "varinda",
+    "inve-as"
+   ],
+   "province": "Tete",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 343703889.11,
+   "value_text": "343 703 889 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432197",
+   "needles": [
+    "CONSTRUÇÕES A. VARINDA",
+    "INVE. AS, LDA"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -16.16,
+   "lon": 33.59,
+   "award_date": "2025-08-05",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00432195",
+   "project": "Empreitada de Obras Públicas para Requalificação das Escolas Primárias Completas de 1º de Junho; 1º de Maio; Nhabando, no distrito de Cahora Bassa e EPC Chipembere, no distrito de Changara",
+   "companies": [
+    "tecnicos-construtores"
+   ],
+   "province": "Tete",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 425783838.78,
+   "value_text": "425 783 839 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432195",
+   "needles": [
+    "TÉCNICOS CONSTRUTORES, LDA"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -16.16,
+   "lon": 33.59,
+   "award_date": "2025-08-05",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00373024",
+   "project": "Hiring of Rehabilitation Works for Rural Roads in Manica Province - Lot III , phase I.",
+   "companies": [
+    "ereptz-construcoes"
+   ],
+   "province": "Manica",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 303107.86,
+   "value_text": "303 108 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00373024",
+   "needles": [
+    "EREPTZ CONSTRUÇÕES"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -19.12,
+   "lon": 33.48,
+   "award_date": "2025-07-30",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00373026",
+   "project": "Hiring of Rehabilitation Works for Rural Roads in Manica Province - Lot V, phase I.",
+   "companies": [
+    "rrj-engenharias-e-servicos"
+   ],
+   "province": "Manica",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 19751494.84,
+   "value_text": "19 751 495 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00373026",
+   "needles": [
+    "RRJ ENGENHARIA E SERVIÇOS, LDA"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -19.12,
+   "lon": 33.48,
+   "award_date": "2025-07-30",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00432218",
+   "project": "Contratação Empreitada de Obras Públicas para Requalificação das Escolas Primárias Completas de Inguri, Malatane; Liupo; Mocone, na província de Nampula - Lote IV",
+   "companies": [
+    "v-c-construtora"
+   ],
+   "province": "Nampula",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 388624373.66,
+   "value_text": "388 624 374 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432218",
+   "needles": [
+    "V&C CONSTRUTORA"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2025-07-28",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00432214",
+   "project": "Contratação de Empreitada de Obras Públicas para Requalificação das Escolas Primárias Completas de Murrapane; Canhunha; 19 de Outubro e Nomola, na Província de Nampula - Lote II",
+   "companies": [
+    "nantong-construction"
+   ],
+   "province": "Nampula",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 281420994.36,
+   "value_text": "281 420 994 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432214",
+   "needles": [
+    "NANTONG CONSTRUCTION"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2025-07-28",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00432213",
+   "project": "Contratação Empreitada de Obras Públicas para Requalificação das Escolas Primárias Completas de Serra da Mesa; Muthimuacanha; Namutequeliua; Mutauanha e Teanane, na Província de Nampula - Lote 1",
+   "companies": [
+    "nantong-construction"
+   ],
+   "province": "Nampula",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 672846236.59,
+   "value_text": "672 846 237 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432213",
+   "needles": [
+    "NANTONG CONSTRUCTION"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2025-07-28",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00432217",
+   "project": "Contratação Empreitada de Obras Públicas para Requalificação das Escolas Primárias Completas de Neoce; Mpuitine; ingure Nambui e Milinge, na Provincia de Nampula - Lote III",
+   "companies": [
+    "tecnicos-construtores"
+   ],
+   "province": "Nampula",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 524699068.63,
+   "value_text": "524 699 069 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432217",
+   "needles": [
+    "TÉCNICOS CONSTRUTORES, LDA"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -15.12,
+   "lon": 39.27,
+   "award_date": "2025-07-28",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00368361",
+   "project": "Hiring of Rehabilitation Works for Rural Roads in Sofala Province - Lot I, phase I",
+   "companies": [
+    "consorcio-bidvestartis"
+   ],
+   "province": "Sofala",
+   "sector": "Estradas",
+   "status": "Adjudicado",
+   "value_mt": 27821578.05,
+   "value_text": "27 821 578 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00368361",
+   "needles": [
+    "CONSORCIO BIDVESTARTIS"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -19.84,
+   "lon": 34.84,
+   "award_date": "2025-07-14",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00377759",
+   "project": "Hiring of works for the construction of livestock marketing fairs; Construction of the Mziva irrigation pumping station (165ha) in Nicoadala district, in Zambezia Province. in Lots 1",
+   "companies": [
+    "blm-construcoes"
+   ],
+   "province": "Zambézia",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 15935898.72,
+   "value_text": "15 935 899 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00377759",
+   "needles": [
+    "BLM CONSTRUÇOES LDA"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -17.87,
+   "lon": 36.89,
+   "award_date": "2025-07-01",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00377710",
+   "project": "Hiring of works for the construction of livestock marketing fairs; Construction of the Mziva irrigation pumping station (165ha) in Nicoadala district, in Zambezia Province. in Lots 2",
+   "companies": [
+    "blm-construcoes"
+   ],
+   "province": "Zambézia",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 61222623.63,
+   "value_text": "61 222 624 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00377710",
+   "needles": [
+    "BLM CONSTRUÇOES LDA"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -17.87,
+   "lon": 36.89,
+   "award_date": "2025-07-01",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00373127",
+   "project": "Pacote VI-Reabilitação, Ampliação e Apetrechamento da UMF de Mecuburi",
+   "companies": [
+    "oitus-home"
+   ],
+   "province": "Niassa, Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 9737254.07,
+   "value_text": "9 737 254 MT",
+   "km": null,
+   "client": "Banco Mundial P174635 — Northern Mozambique Rural Resilience Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00373127",
+   "needles": [
+    "OITUS HOME LDA"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2025-06-30",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00373119",
+   "project": "Pacote II-Reabilitação e apetrechamento da DPAQUA Nampula, Construção de Posto de Fiscalização Florestal de Corra, e de Muecate, Reabilitação de Posto de Fiscalização Florestal de Ligonha e de Monapo",
+   "companies": [
+    "ccl-construcoes"
+   ],
+   "province": "Niassa, Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 26210038.06,
+   "value_text": "26 210 038 MT",
+   "km": null,
+   "client": "Banco Mundial P174635 — Northern Mozambique Rural Resilience Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00373119",
+   "needles": [
+    "CCL CONSTRUÇÕES LDA"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2025-06-30",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00373118",
+   "project": "Pacote I-Reabilitação da DPAQUA-Niassa, Construção e apetrechamento de Posto de Fiscalização Florestal de Metarica Lurio, e de Mussa, Reabilitação de Posto de Fiscalização de Lulimile e Lúrio",
+   "companies": [
+    "amila-construcoes"
+   ],
+   "province": "Niassa, Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 43692495.41,
+   "value_text": "43 692 495 MT",
+   "km": null,
+   "client": "Banco Mundial P174635 — Northern Mozambique Rural Resilience Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00373118",
+   "needles": [
+    "AMILA CONSTRUÇÕES LDA"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2025-06-30",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00373141",
+   "project": "Pacote V-Construção do Centro de coordenação de operações de Fiscalização incluindo fornecimento de energia solar em Angoche",
+   "companies": [
+    "moztech-construcoes"
+   ],
+   "province": "Niassa, Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 7180897.75,
+   "value_text": "7 180 898 MT",
+   "km": null,
+   "client": "Banco Mundial P174635 — Northern Mozambique Rural Resilience Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00373141",
+   "needles": [
+    "MOZTECH CONSTRUCOES LDT"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2025-06-30",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00373120",
+   "project": "Pacote III-Construção Posto de saúde Rural Tipo I com Maternidade no Povoado de Macalange, e de Mbatamila (Sede da REN), de dormitórios de 5 quartos no acampamento Ndembo e sanitários e de 5 casas",
+   "companies": [
+    "amila-construcoes"
+   ],
+   "province": "Niassa, Nampula",
+   "sector": "Saúde",
+   "status": "Adjudicado",
+   "value_mt": 85621557.58,
+   "value_text": "85 621 558 MT",
+   "km": null,
+   "client": "Banco Mundial P174635 — Northern Mozambique Rural Resilience Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00373120",
+   "needles": [
+    "AMILA CONSTRUÇÕES LDA"
+   ],
+   "notes": "Duração: 11 Month(s)",
+   "lat": -13.31,
+   "lon": 35.24,
+   "award_date": "2025-06-30",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00431530",
+   "project": "Contratação de Empreitada de Obras Públicas para Requalificação das Escolas (EPC) de Chitanda e Chissinguana no distrito de Búzi; EPC Munhava Central, no distrito da Beira; EPC C.A de Cheringoma e EPC",
+   "companies": [
+    "nantong-construction"
+   ],
+   "province": "Sofala",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 221567833.43,
+   "value_text": "221 567 833 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00431530",
+   "needles": [
+    "NATONG COSTRUÇÕES GROUP"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -19.84,
+   "lon": 34.84,
+   "award_date": "2025-06-24",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00431395",
+   "project": "Contratação de Empreitada de Obras Públicas para Requalificação das Escolas Primárias Completas EPC Heróis Moçambicanos, EPC de Metuchira Hermoque, EPC Nhampoca e EPC Mao Tsé Tung, Nhamatanda",
+   "companies": [
+    "vista-engenharia"
+   ],
+   "province": "Sofala",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 170285514.59,
+   "value_text": "170 285 515 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00431395",
+   "needles": [
+    "VISTA ENGENHARIA E CONSTRUÇÕES, LDA"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -19.84,
+   "lon": 34.84,
+   "award_date": "2025-06-24",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00431381",
+   "project": "Contratação Empreitada de Obras Públicas para Requalificação das Escolas Primárias Completa de Wimbe, Chuiba, Ingonane, Murrebue, Mecufe, Mieze, Impire, na Província de Cabo Delgado - Lote 1",
+   "companies": [
+    "nantong-construction"
+   ],
+   "province": "Cabo Delgado",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 281948250.82,
+   "value_text": "281 948 251 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00431381",
+   "needles": [
+    "NANTONG CONSTRUCOES, LDA"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2025-06-24",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00431390",
+   "project": "Contratação de Empreitada de Obras Públicas para Requalificação das Escolas Primárias Completas (EPC) 25 de Setembro, EPC Vunduzi e EPC Cudzo, no distrito de Gorongosa",
+   "companies": [
+    "consorcio-construcil-lda-e-a-avarinda-ld"
+   ],
+   "province": "Sofala",
+   "sector": "Escolas",
+   "status": "Adjudicado",
+   "value_mt": 169770727.07,
+   "value_text": "169 770 727 MT",
+   "km": null,
+   "client": "Banco Mundial P172657 — Improving Learning and Empowering Girls in Mozambique",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00431390",
+   "needles": [
+    "CONSORCIO CONSTRUCIL, LDA E A. AVARINDA, LDA"
+   ],
+   "notes": "Duração: 10 Month(s)",
+   "lat": -19.84,
+   "lon": 34.84,
+   "award_date": "2025-06-24",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00442309",
+   "project": "Construção de Pequenos Sistemas de Abastecimento de Áágua no Município de MUNICÍPIO DE MONTEPUEZ (Bairro Napai)",
+   "companies": [
+    "jiangsu-suzhong-construction-group-co-lt"
+   ],
+   "province": "Cabo Delgado",
+   "sector": "Água",
+   "status": "Adjudicado",
+   "value_mt": 13880000.0,
+   "value_text": "13 880 000 MT",
+   "km": null,
+   "client": "Banco Mundial P175266 — Mozambique Northern Urban Development Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00442309",
+   "needles": [
+    "JIANGSU SUZHONG CONSTRUCTION GROUP CO., LTD"
+   ],
+   "notes": "Duração: 4 Month(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2025-06-19",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00481621",
+   "project": "LOTE II- Contratação de empreitada de obras para o melhoramento de iluminação pública no município de Montepuez",
+   "companies": [
+    "tecnel-service"
+   ],
+   "province": "Cabo Delgado, Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 14890872.77,
+   "value_text": "14 890 873 MT",
+   "km": null,
+   "client": "Banco Mundial P175266 — Mozambique Northern Urban Development Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00481621",
+   "needles": [
+    "TECNEL SERVICE, LDA"
+   ],
+   "notes": "Duração: 4 Month(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2025-05-28",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00481620",
+   "project": "LOTE I- Contratação de Empreitada de Obra de melhoramento de iluminação pública no Município de Pemba",
+   "companies": [
+    "tecnel-service"
+   ],
+   "province": "Cabo Delgado, Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 9875145.35,
+   "value_text": "9 875 145 MT",
+   "km": null,
+   "client": "Banco Mundial P175266 — Mozambique Northern Urban Development Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00481620",
+   "needles": [
+    "TECNEL SERVICE, LDA"
+   ],
+   "notes": "Duração: 4 Month(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2025-05-28",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00481622",
+   "project": "Lote III- Contratação de empreitada de obras para o melhoramento de iluminação pública no Município de Nacala",
+   "companies": [
+    "tecnel-service"
+   ],
+   "province": "Cabo Delgado, Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 20309283.23,
+   "value_text": "20 309 283 MT",
+   "km": null,
+   "client": "Banco Mundial P175266 — Mozambique Northern Urban Development Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00481622",
+   "needles": [
+    "TECNEL SERVICE, LDA"
+   ],
+   "notes": "Duração: 4 Month(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2025-05-28",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00356955",
+   "project": "Hiring of works for the construction of livestock marketing fairs; Rehabilitation of Laboratories, Carracicida Tanks in Tete Province. in Lot 1",
+   "companies": [
+    "strain-construcoes"
+   ],
+   "province": "Tete",
+   "sector": "Mercados",
+   "status": "Adjudicado",
+   "value_mt": 1286878.52,
+   "value_text": "1 286 879 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00356955",
+   "needles": [
+    "STRAIN CONSTRUÇÕES, LIMITADA"
+   ],
+   "notes": "Duração: 12 Month(s)",
+   "lat": -16.16,
+   "lon": 33.59,
+   "award_date": "2025-05-12",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00351987",
+   "project": "Rehabilitation of Provincial Delegation of AQUA in Tete.",
+   "companies": [
+    "sanney-construcoes"
+   ],
+   "province": "Tete",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 9038895.97,
+   "value_text": "9 038 896 MT",
+   "km": null,
+   "client": "Banco Mundial P174002 — Sustainable Rural Economy Program",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00351987",
+   "needles": [
+    "SANNEY CONSTRUÇÕES, LDA"
+   ],
+   "notes": "Duração: 12 Month(s)",
+   "lat": -16.16,
+   "lon": 33.59,
+   "award_date": "2025-04-09",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00373087",
+   "project": "Reabiltação do Edifício ADZV na Cidade da Beira para o Funcionamento da Unidade de Assistência",
+   "companies": [
+    "maguta-construcoes"
+   ],
+   "province": "Sofala",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 72813007.64,
+   "value_text": "72 813 008 MT",
+   "km": null,
+   "client": "Banco Mundial P171664 — Economic Linkages for Diversification",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00373087",
+   "needles": [
+    "MAGUTA CONSTRUCOES, LDA"
+   ],
+   "notes": "Duração: 18 Month(s)",
+   "lat": -19.84,
+   "lon": 34.84,
+   "award_date": "2025-04-01",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00340684",
+   "project": "Construction of Canine Unit Infrastructure in Nacala (Lot 1)",
+   "companies": [
+    "sogitel"
+   ],
+   "province": "Cabo Delgado, Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 21884021.5,
+   "value_text": "21 884 022 MT",
+   "km": null,
+   "client": "Banco Mundial P174635 — Northern Mozambique Rural Resilience Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00340684",
+   "needles": [
+    "SOGITEL"
+   ],
+   "notes": "Duração: 12 Month(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2025-02-17",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00340677",
+   "project": "Construction of Canine Unit Infrastructure in Pemba (Lot 2)",
+   "companies": [
+    "sogitel"
+   ],
+   "province": "Cabo Delgado, Nampula",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 22098786.08,
+   "value_text": "22 098 786 MT",
+   "km": null,
+   "client": "Banco Mundial P174635 — Northern Mozambique Rural Resilience Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00340677",
+   "needles": [
+    "SOGITEL"
+   ],
+   "notes": "Duração: 12 Month(s)",
+   "lat": -12.97,
+   "lon": 40.52,
+   "award_date": "2025-02-17",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00430862",
+   "project": "Obras de Requalificacao do 6 Andar-UIP",
+   "companies": [
+    "arj-construcoes"
+   ],
+   "province": "Maputo Cidade",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 3980888.0,
+   "value_text": "3 980 888 MT",
+   "km": null,
+   "client": "Banco Mundial P172350 — Digital Governance and Economy Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00430862",
+   "needles": [
+    "ARJ CONSTRUCOES LDA"
+   ],
+   "notes": "Duração: 3 Month(s)",
+   "lat": -25.97,
+   "lon": 32.58,
+   "award_date": "2025-01-09",
+   "origin": "worldbank"
+  },
+  {
+   "id": "WB00332325",
+   "project": "Public Toilets",
+   "companies": [
+    "jakhas-servicos"
+   ],
+   "province": "Maputo Cidade",
+   "sector": "Edifícios",
+   "status": "Adjudicado",
+   "value_mt": 17747555.37,
+   "value_text": "17 747 555 MT",
+   "km": null,
+   "client": "Banco Mundial P171449 — Maputo Urban Transformation Project",
+   "source_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00332325",
+   "needles": [
+    "JAKHAS SERVICOS LDA"
+   ],
+   "notes": "Duração: 6 Month(s)",
+   "lat": -25.97,
+   "lon": 32.58,
+   "award_date": "2025-01-06",
+   "origin": "worldbank"
+  }
+ ],
+ "companies": {
+  "zhongmei": {
+   "key": "zhongmei",
+   "name": "Zhongmei Engineering Group",
+   "origin": "China",
+   "address": "Sede: Nanchang, China; escritório em MZ não encontrado",
+   "address_source": "",
+   "contacts": [],
+   "notes": "Contacto MZ não publicado. Abordar via obra (Beira drenagem Fase 2) ou parceiros.",
+   "warm": false,
+   "lang": "en"
+  },
+  "chico": {
+   "key": "chico",
+   "name": "China Henan International Cooperation Group (CHICO)",
+   "origin": "China",
+   "address": "11 Dong Ming Road, Zhengzhou, Henan, China (sede)",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00468061",
+   "contacts": [
+    [
+     "phone",
+     "+86 371 6634 5779",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00468061",
+     "Medium",
+     "+8637166345779"
+    ],
+    [
+     "email",
+     "chicojtg@c-chico.com",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00468061",
+     "Medium",
+     "chicojtg@c-chico.com"
+    ]
+   ],
+   "notes": "Contactos da sede na China (registo do Banco Mundial, BRT Maputo). Escritório MZ não publicado.",
+   "warm": false,
+   "lang": "en"
+  },
+  "crbc": {
+   "key": "crbc",
+   "name": "China Road and Bridge Corporation (CRBC) Moçambique",
+   "origin": "China",
+   "address": "Av. do Zimbabwe 1708, Maputo",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00408529",
+   "contacts": [
+    [
+     "phone",
+     "+258 21 494 281",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00408529",
+     "Medium",
+     "21494281"
+    ],
+    [
+     "email",
+     "crbc-mz@126.com",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00408529",
+     "Medium",
+     "crbc-mz@126.com"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "en"
+  },
+  "nasser": {
+   "key": "nasser",
+   "name": "Serralharia e Construções Nasser, Lda",
+   "origin": "Moçambique",
+   "address": "Av. do Trabalho – EN8, CP 52, Nampula",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00471809",
+   "contacts": [
+    [
+     "phone",
+     "+258 26 213 579",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00471809",
+     "Medium",
+     "26213579"
+    ]
+   ],
+   "notes": "Ganhou 3 lotes da N324 (Zambézia, ~6,7 mil M MT) + água em Nampula/Búzi",
+   "warm": false,
+   "lang": "pt"
+  },
+  "mzansi": {
+   "key": "mzansi",
+   "name": "Mzansi Civils & Tar",
+   "origin": "África do Sul",
+   "address": "Plot 35 Krause Street, Laezonia, Pretória (África do Sul)",
+   "address_source": "https://mzansicivils.co.za/",
+   "contacts": [
+    [
+     "phone",
+     "+27 12 669 3296",
+     "https://mzansicivils.co.za/",
+     "High",
+     "669 3296"
+    ]
+   ],
+   "notes": "Contacto da sede na África do Sul; escritório MZ não publicado",
+   "warm": false,
+   "lang": "en"
+  },
+  "portocargas": {
+   "key": "portocargas",
+   "name": "Portocargas (Porto Cargas)",
+   "origin": "Moçambique",
+   "address": "Av. Eduardo Mondlane 671, Beira",
+   "address_source": "https://www.zoominfo.com/c/portocargas/461449530",
+   "contacts": [
+    [
+     "phone",
+     "+258 87 465 2699",
+     "https://www.zoominfo.com/c/portocargas/461449530",
+     "Low",
+     "465 2699"
+    ]
+   ],
+   "notes": "CLIENTE ACTUAL da KingBalas — mensagem calorosa, não prospecção",
+   "warm": true,
+   "lang": "pt"
+  },
+  "maripoma": {
+   "key": "maripoma",
+   "name": "Maripoma Enterprise (consórcio)",
+   "origin": "Gana / Moçambique",
+   "address": "Boundary Road, East Legon, Accra (Gana)",
+   "address_source": "https://maripoma.com/index.php/contact-us/",
+   "contacts": [
+    [
+     "phone",
+     "+233 302 765 890",
+     "https://maripoma.com/index.php/contact-us/",
+     "Medium",
+     "765"
+    ],
+    [
+     "email",
+     "maripomaltd@yahoo.com",
+     "https://maripoma.com/index.php/contact-us/",
+     "Medium",
+     "maripomaltd@yahoo.com"
+    ]
+   ],
+   "notes": "Página de contacto antiga; contacto MZ do consórcio não publicado",
+   "warm": false,
+   "lang": "en"
+  },
+  "ccbuilding": {
+   "key": "ccbuilding",
+   "name": "CC Building, Limitada",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "Membro do consórcio Maripoma; contacto não encontrado",
+   "warm": false,
+   "lang": "pt"
+  },
+  "gwic": {
+   "key": "gwic",
+   "name": "GWIC Moçambique, Limitada",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "Membro do consórcio Maripoma; contacto não encontrado",
+   "warm": false,
+   "lang": "pt"
+  },
+  "varinda": {
+   "key": "varinda",
+   "name": "Construção A. Varinda, S.A. (Grupo Abubacar)",
+   "origin": "Moçambique",
+   "address": "Estrada Nacional 106, Pemba, Cabo Delgado",
+   "address_source": "https://www.bizfeira.com/pt/empresas/construcao-a-varinda-grupo-abubacar/",
+   "contacts": [
+    [
+     "phone",
+     "+258 227 220 221",
+     "https://www.bizfeira.com/pt/empresas/construcao-a-varinda-grupo-abubacar/",
+     "Medium",
+     "227"
+    ],
+    [
+     "email",
+     "cav.grupoabubacar@gmail.com",
+     "https://www.bizfeira.com/pt/empresas/construcao-a-varinda-grupo-abubacar/",
+     "Medium",
+     "cav.grupoabubacar"
+    ]
+   ],
+   "notes": "Ganhou 3 lotes em Cabo Delgado (9,88 mil M MT) + escolas em Tete (BM)",
+   "warm": false,
+   "lang": "pt"
+  },
+  "sogecoa": {
+   "key": "sogecoa",
+   "name": "SOGECOA (MOZ), Lda",
+   "origin": "China / Moçambique",
+   "address": "Av. Vladimir Lenine 1985 (Hotel Glória, 2.º andar), Maputo",
+   "address_source": "http://po.sogecoamz.com/Contact.aspx?ClassID=23",
+   "contacts": [
+    [
+     "mobile",
+     "+258 85 999 9555",
+     "http://po.sogecoamz.com/Contact.aspx?ClassID=23",
+     "High",
+     "859999555"
+    ],
+    [
+     "mobile",
+     "+258 85 555 5666",
+     "http://po.sogecoamz.com/Contact.aspx?ClassID=23",
+     "High",
+     "855555666"
+    ],
+    [
+     "email",
+     "sogecoa.mzha@aliyun.com",
+     "http://po.sogecoamz.com/Contact.aspx?ClassID=23",
+     "High",
+     "sogecoa.mzha@aliyun.com"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "motaengil": {
+   "key": "motaengil",
+   "name": "Mota-Engil Engenharia e Construção África (MZ)",
+   "origin": "Portugal / Moçambique",
+   "address": "Av. Vladimir Lenine, Edifício Millennium 14º/15º, Maputo",
+   "address_source": "https://www.mozambiqueyp.com/company/924/Mota_engil_Engenharia_E_Construções_Sa",
+   "contacts": [
+    [
+     "phone",
+     "+258 21 430 134",
+     "https://www.mozambiqueyp.com/company/924/Mota_engil_Engenharia_E_Construções_Sa",
+     "Medium",
+     "430 134"
+    ],
+    [
+     "mobile",
+     "+258 84 763 7094",
+     "https://www.mozambiqueyp.com/company/924/Mota_engil_Engenharia_E_Construções_Sa",
+     "Medium",
+     "763 7094"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "bonatti": {
+   "key": "bonatti",
+   "name": "Bonatti SpA",
+   "origin": "Itália",
+   "address": "Itália",
+   "address_source": "",
+   "contacts": [],
+   "notes": "Projecto privado (GNL)",
+   "warm": false,
+   "lang": "en"
+  },
+  "unionportlink": {
+   "key": "unionportlink",
+   "name": "Union Portlink Capital",
+   "origin": "—",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "en"
+  },
+  "mhk": {
+   "key": "mhk",
+   "name": "MHK Buildcon LLP / AMPS Infra Construção (NÃO CONFIRMADO)",
+   "origin": "Índia / Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "Empreiteiro não confirmado",
+   "warm": false,
+   "lang": "en"
+  },
+  "cmc-africa-austral": {
+   "key": "cmc-africa-austral",
+   "name": "CMC África Austral, Lda",
+   "origin": "Itália / Moçambique",
+   "address": "Matola / Maputo (endereço registado no BM: Dondo, Sofala)",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00438046",
+   "contacts": [
+    [
+     "phone",
+     "+258 21 780 357",
+     "https://www.vivermaputo.com/index.php/diretorio-empresarial/item/cmc-africa-austral-lda.html",
+     "Low",
+     "780357"
+    ]
+   ],
+   "notes": "Registo do BM indica Dondo, Sofala — perto da Beira",
+   "warm": false,
+   "lang": "pt"
+  },
+  "china-gde-engineering-co-ltd": {
+   "key": "china-gde-engineering-co-ltd",
+   "name": "China Gde Engineering Co., Ltd",
+   "origin": "China",
+   "address": "No.A9 Building, Innovation Science & Technology Park, No.63 Chuangqi Road, Shilou Town, Panyu District, Guangzhou, China",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484525",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "en"
+  },
+  "kaiyuan-environmental-protection-group-c": {
+   "key": "kaiyuan-environmental-protection-group-c",
+   "name": "Kaiyuan Environmental Protection (Group) Co ., Ltd",
+   "origin": "China",
+   "address": "Shangcheng Industrial Cluster Area, Henan Province, China",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484525",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "en"
+  },
+  "strain-construcoes": {
+   "key": "strain-construcoes",
+   "name": "Strain Construções, Lda",
+   "origin": "Moçambique",
+   "address": "Av. Emlia Dausse No. 618, 2 Andar, Bairro Central, Cidade de Maputo",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485243",
+   "contacts": [
+    [
+     "phone",
+     "+258 21 422 466",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485243",
+     "Medium",
+     "422466"
+    ],
+    [
+     "mobile",
+     "+258 84 922 9999",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485243",
+     "Medium",
+     "229999"
+    ],
+    [
+     "email",
+     "strain.construcoes.lda@gmail.com",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485243",
+     "Medium",
+     "strain.construcoes.lda@gmail.com"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "blue-bird-corporation": {
+   "key": "blue-bird-corporation",
+   "name": "Blue Bird Corporation",
+   "origin": "Moçambique",
+   "address": "Av. Ahmed Sekou Toure n. 2075",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00482224",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "zhejiang-xingxing": {
+   "key": "zhejiang-xingxing",
+   "name": "Zhejiang Xingxing",
+   "origin": "China",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "en"
+  },
+  "panleen": {
+   "key": "panleen",
+   "name": "Panleen, Lda",
+   "origin": "Moçambique",
+   "address": "Bairro da Coop, no. 207, 6º andar",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00478268",
+   "contacts": [
+    [
+     "mobile",
+     "+258 84 027 9274",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00478268",
+     "Medium",
+     "279274"
+    ],
+    [
+     "email",
+     "geral@panleenmoz.com",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00478268",
+     "Medium",
+     "geral@panleenmoz.com"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "mbm-engenharia-e-construcao-civil": {
+   "key": "mbm-engenharia-e-construcao-civil",
+   "name": "Mbm - Engenharia E Construcao Civil Lda.",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "sma-engenharia": {
+   "key": "sma-engenharia",
+   "name": "Sma Engenharia Lda",
+   "origin": "Moçambique",
+   "address": "Cidade de Nampula",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00482226",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "maguta-construcoes": {
+   "key": "maguta-construcoes",
+   "name": "Maguta Construcoes Lda",
+   "origin": "Moçambique",
+   "address": "Av. 25 de Setembro No. 1509, 6 andar, Maputo, Mocambique Contacto +258 21304439",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477043",
+   "contacts": [
+    [
+     "phone",
+     "+258 21 304 439",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477043",
+     "Medium",
+     "304439"
+    ],
+    [
+     "email",
+     "magutaconstrucoes@gmail.com",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477043",
+     "Medium",
+     "magutaconstrucoes@gmail.com"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "m-t-empreendimentos": {
+   "key": "m-t-empreendimentos",
+   "name": "Mt Emprendimentos Lda",
+   "origin": "Moçambique",
+   "address": "Av 25 de Setembro 1509-4 andar Maputo",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477055",
+   "contacts": [
+    [
+     "email",
+     "mtempreendimentoslda@gmail.com",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477055",
+     "Medium",
+     "mtempreendimentoslda@gmail.com"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "africa-drilling-company-limitada-afrodri": {
+   "key": "africa-drilling-company-limitada-afrodri",
+   "name": "Africa Drilling Company Limitada-Afrodrill",
+   "origin": "Moçambique",
+   "address": "Avenida de Angola, 3016",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00471806",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "team-construcoes-e-servicos": {
+   "key": "team-construcoes-e-servicos",
+   "name": "Team Construções E Serviços, Lda",
+   "origin": "Moçambique",
+   "address": "Rua dos continuadores, n. 24, cidade de Nampula",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00471807",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "babaji-sociedade-unipessoal": {
+   "key": "babaji-sociedade-unipessoal",
+   "name": "Babaji Sociedade Unipessoal Lda.",
+   "origin": "Moçambique",
+   "address": "Avenida do Trabalho, No. 2226",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00471808",
+   "contacts": [
+    [
+     "mobile",
+     "+258 84 541 3363",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00471808",
+     "Medium",
+     "413363"
+    ],
+    [
+     "mobile",
+     "+258 87 752 5618",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00471808",
+     "Medium",
+     "525618"
+    ],
+    [
+     "email",
+     "babajilda@gmail.com",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00471808",
+     "Medium",
+     "babajilda@gmail.com"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "china-henan-international-cooperation-gr": {
+   "key": "china-henan-international-cooperation-gr",
+   "name": "China Henan International Cooperation Group. Ltd Chico",
+   "origin": "China",
+   "address": "11 Dong Ming Road, Zheng Zhou City, He Nan Province - China",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00468061",
+   "contacts": [
+    [
+     "email",
+     "chicojtg@c-chico.com",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00468061",
+     "Medium",
+     "chicojtg@c-chico.com"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "en"
+  },
+  "building-fidelity": {
+   "key": "building-fidelity",
+   "name": "Building Fidelity, Lda",
+   "origin": "Moçambique",
+   "address": "Av. Samora Machel, 1937 Matola, Mocambique",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00480026",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "construcoes-jjr-filhos-mocambique": {
+   "key": "construcoes-jjr-filhos-mocambique",
+   "name": "Construcoes Jjr & Filhos Mocambique, S.A",
+   "origin": "Moçambique",
+   "address": "Bairro Polana Cimento Av. Armando Tivane",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479516",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "euro-construcao-e-consultoria": {
+   "key": "euro-construcao-e-consultoria",
+   "name": "Euro Construção E Consultoria Lda",
+   "origin": "Moçambique",
+   "address": "Av. Ahmed sekou Torr, no1919, 5o, Bairro Vila Nova, Rua da Sobra- Chimoio",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00482830",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "help-moz-construcoes": {
+   "key": "help-moz-construcoes",
+   "name": "Help Moz Construções",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "maliq-empreendimentos": {
+   "key": "maliq-empreendimentos",
+   "name": "Maliq Empreendimentos, Su",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "bidvest-manutencao-e-servicos": {
+   "key": "bidvest-manutencao-e-servicos",
+   "name": "Bidvest Manutencao E Servicos Lda",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [
+    [
+     "email",
+     "propostas@bidvestservicos.co.mz",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477003",
+     "Medium",
+     "propostas@bidvestservicos.co.mz"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "artis-engenharia": {
+   "key": "artis-engenharia",
+   "name": "Artis Engenharia, Lda",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [
+    [
+     "email",
+     "propostas@bidvestservicos.co.mz",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477003",
+     "Medium",
+     "propostas@bidvestservicos.co.mz"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "fpb-future-proof-building": {
+   "key": "fpb-future-proof-building",
+   "name": "Fpb Future Proof Building",
+   "origin": "Moçambique",
+   "address": "Rua Daniel Magaia, 204, Maputo",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00478328",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "as-construcoes": {
+   "key": "as-construcoes",
+   "name": "As Construções",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "cjim": {
+   "key": "cjim",
+   "name": "China Jiangsu International Mozambique",
+   "origin": "China",
+   "address": "Bairro Triunfo, Rua Acordos de Incomati, nº409, nº8, Distrito Kapfumo-Cidade de Maputo",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00457996",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "en"
+  },
+  "nanjing-tongli": {
+   "key": "nanjing-tongli",
+   "name": "Nanjing Tongli Construction Group Co, Ltd",
+   "origin": "China",
+   "address": "Rua Henngguang, n09, Zona de Desenvolvimento Economico e Tecnolgico, Nanjing, Provincia de Jiangsu",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00457996",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "en"
+  },
+  "magna": {
+   "key": "magna",
+   "name": "Magna, Lda.",
+   "origin": "Moçambique",
+   "address": "Av. Avenida Julius Nyerere, 6565, Maputo",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00453577",
+   "contacts": [
+    [
+     "phone",
+     "+258 21 463 119",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00453577",
+     "Medium",
+     "463119"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "yuna-construcoes": {
+   "key": "yuna-construcoes",
+   "name": "Yuna Construcoes, Lda",
+   "origin": "Moçambique",
+   "address": "EN5, Cidade de Inhambane - Mozambique",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00456063",
+   "contacts": [
+    [
+     "mobile",
+     "+258 87 459 4900",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00456063",
+     "Medium",
+     "594900"
+    ],
+    [
+     "email",
+     "yunainvestiment@gmail.com",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00456063",
+     "Medium",
+     "yunainvestiment@gmail.com"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "oga-construcoes": {
+   "key": "oga-construcoes",
+   "name": "Oga Construções, Lda",
+   "origin": "Moçambique",
+   "address": "Av. Dar Es Salaam, 369, Sommershield21 314164/5",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00457859",
+   "contacts": [
+    [
+     "phone",
+     "+258 21 314 164",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00457859",
+     "Medium",
+     "314164"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "design-construcoes": {
+   "key": "design-construcoes",
+   "name": "Design Construcoes, Lda",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "alcar-construcoes": {
+   "key": "alcar-construcoes",
+   "name": "Alcar Construcoes, Lda",
+   "origin": "Moçambique",
+   "address": "Maputo - Mozambique",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00472208",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "euler": {
+   "key": "euler",
+   "name": "Euler",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "cd-construcoes-e-remodelacoes": {
+   "key": "cd-construcoes-e-remodelacoes",
+   "name": "Cd Construções E Remodelações, Lda",
+   "origin": "Moçambique",
+   "address": "Cidade de Nampula",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00441107",
+   "contacts": [
+    [
+     "mobile",
+     "+258 87 022 8854",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00441107",
+     "Medium",
+     "228854"
+    ],
+    [
+     "mobile",
+     "+258 84 022 8854",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00441107",
+     "Medium",
+     "228854"
+    ],
+    [
+     "email",
+     "cdconstrucoeseremodelacoes@gmail.com",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00441107",
+     "Medium",
+     "cdconstrucoeseremodelacoes@gmail.com"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "mac-construcoes": {
+   "key": "mac-construcoes",
+   "name": "Mac Construcoes, Lda",
+   "origin": "Moçambique",
+   "address": "Cabo delgado",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00466151",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "shaquil-construcoes": {
+   "key": "shaquil-construcoes",
+   "name": "Shaquil Construções Lda",
+   "origin": "Moçambique",
+   "address": "Rua Marion Nboab N˚27",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00439421",
+   "contacts": [
+    [
+     "mobile",
+     "+258 84 531 3363",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00439421",
+     "Medium",
+     "313363"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "nvw-consultores": {
+   "key": "nvw-consultores",
+   "name": "Nvw Consultores, Lda",
+   "origin": "Moçambique",
+   "address": "Maputo-Mozambique",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00439417",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "3vps-construcoes-de-obras-publicas-e-ser": {
+   "key": "3vps-construcoes-de-obras-publicas-e-ser",
+   "name": "3Vps Construcoes De Obras Publicas E Servicos, Lda",
+   "origin": "Moçambique",
+   "address": "Av. Karl Marx, 1892, S/I",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00476508",
+   "contacts": [
+    [
+     "mobile",
+     "+258 87 719 4887",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00476508",
+     "Medium",
+     "194887"
+    ],
+    [
+     "email",
+     "3vps.moz@gmail.com",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00476508",
+     "Medium",
+     "3vps.moz@gmail.com"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "signo-construcoes": {
+   "key": "signo-construcoes",
+   "name": "Signo Construções, Lda",
+   "origin": "Moçambique",
+   "address": "Avenida 1 de Julho, n. 1274, Cidade de Quelimane",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00476510",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "dalton-construcoes": {
+   "key": "dalton-construcoes",
+   "name": "Dalton Construções S.A",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "jemine-construcoes": {
+   "key": "jemine-construcoes",
+   "name": "Jemine Construçoes",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "formac": {
+   "key": "formac",
+   "name": "Formac Lda",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "jiangsu-geology-and-engineering-co-ltd-s": {
+   "key": "jiangsu-geology-and-engineering-co-ltd-s",
+   "name": "Jiangsu Geology And Engineering Co. Ltd (Sugec)",
+   "origin": "China",
+   "address": "Av. Cardeal Alexandre dos Santos , no 770, Bairro de Laulane, Mpauto- sugec.ll@gmail.com- 82 318 0760",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00437331",
+   "contacts": [
+    [
+     "mobile",
+     "+258 82 318 0760",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00437331",
+     "Medium",
+     "180760"
+    ],
+    [
+     "email",
+     "sugec.ll@gmail.com",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00437331",
+     "Medium",
+     "sugec.ll@gmail.com"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "en"
+  },
+  "rrj-engenharias-e-servicos": {
+   "key": "rrj-engenharias-e-servicos",
+   "name": "Rrj Engenharias E Serviços",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "protel": {
+   "key": "protel",
+   "name": "Protel",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "blm-construcoes": {
+   "key": "blm-construcoes",
+   "name": "Blm Construçoes",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "majolela-construcoes": {
+   "key": "majolela-construcoes",
+   "name": "Majolela Construções",
+   "origin": "Moçambique",
+   "address": "Av. Julius Nyerere NIASSA-LICHINGA",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00427576",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "chaid-construcoes": {
+   "key": "chaid-construcoes",
+   "name": "Chaid Construções",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "jg-construcoes": {
+   "key": "jg-construcoes",
+   "name": "Jg Construções",
+   "origin": "Moçambique",
+   "address": "LICHINGA",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00426531",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "mango-tree-construction-company": {
+   "key": "mango-tree-construction-company",
+   "name": "Mango Tree Construction Company",
+   "origin": "Moçambique",
+   "address": "EN7, B. Samora Machel - Tete. - Cidade de Tete",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00425043",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "construcoes-malak": {
+   "key": "construcoes-malak",
+   "name": "Construções Malak",
+   "origin": "Moçambique",
+   "address": "Bairro Bloco 1, Cidade Alta, Nacala-Porto - Nampula",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00425132",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "brc-construcoes": {
+   "key": "brc-construcoes",
+   "name": "Brc Construções",
+   "origin": "Moçambique",
+   "address": "Província de Nampula",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00426658",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "delta-construcoes": {
+   "key": "delta-construcoes",
+   "name": "Delta Construções Lda",
+   "origin": "Moçambique",
+   "address": "Bairro samora Machel, parcela 01 R/C MANICA-CHIMOIO",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432720",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "ecc-engenharia-e-construcao-civil": {
+   "key": "ecc-engenharia-e-construcao-civil",
+   "name": "Ecc Engenharia E Construção Civil",
+   "origin": "Moçambique",
+   "address": "Cidade de Pemba",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00416123",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "mega-engenharia": {
+   "key": "mega-engenharia",
+   "name": "Mega Engenharia, Lda",
+   "origin": "Moçambique",
+   "address": "Rua. Zedequias Manganhelas, n⁰ 34",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432250",
+   "contacts": [
+    [
+     "mobile",
+     "+258 86 884 9125",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432250",
+     "Medium",
+     "849125"
+    ],
+    [
+     "email",
+     "info@mega-engenharia.co.mz",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432250",
+     "Medium",
+     "info@mega-engenharia.co.mz"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "avis": {
+   "key": "avis",
+   "name": "Avis Lda",
+   "origin": "Moçambique",
+   "address": "Tete, Mozambique",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00457744",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "frame": {
+   "key": "frame",
+   "name": "Frame, Lda",
+   "origin": "Moçambique",
+   "address": "Rua das quintas quarteirao no 7, casa no. 116 – Vale do Infulene Matola",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00433722",
+   "contacts": [
+    [
+     "mobile",
+     "+258 84 726 2322",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00433722",
+     "Medium",
+     "262322"
+    ],
+    [
+     "email",
+     "frame@frame.co.mz",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00433722",
+     "Medium",
+     "frame@frame.co.mz"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "lina-amade-construcoes": {
+   "key": "lina-amade-construcoes",
+   "name": "Lina Amade Construcoes",
+   "origin": "Moçambique",
+   "address": "MAPUTO-MOZAMBIQUE",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00433726",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "dinamica-empreendimentos-e-engenharia-ld": {
+   "key": "dinamica-empreendimentos-e-engenharia-ld",
+   "name": "Dinamica Empreendimentos E Engenharia, Lda",
+   "origin": "Moçambique",
+   "address": "Maputo - Mozambique",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00433724",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "planco-engenharia-e-obras": {
+   "key": "planco-engenharia-e-obras",
+   "name": "Planco Engenharia E Obras",
+   "origin": "Moçambique",
+   "address": "Av. de Angola n. 103, Maputo",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00433721",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "afecc-anhui-foreign-economic-constructio": {
+   "key": "afecc-anhui-foreign-economic-constructio",
+   "name": "Afecc - Anhui Foreign Economic Construction Co. Limited",
+   "origin": "China",
+   "address": "Av. Vladimir Lenine, 1985 Bairro da Malhangalene Maputo",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00403825",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "en"
+  },
+  "capa-engenharia-mocambique": {
+   "key": "capa-engenharia-mocambique",
+   "name": "Capa Engenharia Moçambique",
+   "origin": "Moçambique",
+   "address": "Matola",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00405760",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "vista-engenharia": {
+   "key": "vista-engenharia",
+   "name": "Vista Engenharia",
+   "origin": "Moçambique",
+   "address": "Moçambique, Chimoio",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432145",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "golfo-engenharia-mocambique": {
+   "key": "golfo-engenharia-mocambique",
+   "name": "Golfo Engenharia Moçambique",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "gansu-hualong-overseas-engineering-corpo": {
+   "key": "gansu-hualong-overseas-engineering-corpo",
+   "name": "Gansu Hualong Overseas Engineering Corporation",
+   "origin": "China",
+   "address": "China",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00438048",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "en"
+  },
+  "eccop-construcoes": {
+   "key": "eccop-construcoes",
+   "name": "Eccop Construcoes",
+   "origin": "Moçambique",
+   "address": "Mozambique-Maputo",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00438047",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "ecocil": {
+   "key": "ecocil",
+   "name": "Ecocil",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "rapoio-construcoes": {
+   "key": "rapoio-construcoes",
+   "name": "Rapoio Construções Lda",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "sugec": {
+   "key": "sugec",
+   "name": "Jiangsu Geology & Enginnering Co",
+   "origin": "China",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "en"
+  },
+  "sgec": {
+   "key": "sgec",
+   "name": "Sgec Lda",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "protrel": {
+   "key": "protrel",
+   "name": "Protrel Lda",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "oga-contrucoes": {
+   "key": "oga-contrucoes",
+   "name": "Oga Contruções",
+   "origin": "Moçambique",
+   "address": "Av. Dar Es Salaam, 369, Sommershield 21 314164/5",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00438042",
+   "contacts": [
+    [
+     "phone",
+     "+258 21 314 164",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00438042",
+     "Medium",
+     "314164"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "julen-construcoes": {
+   "key": "julen-construcoes",
+   "name": "Julen Construções Lda",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "fh-engenharia-e-servicos": {
+   "key": "fh-engenharia-e-servicos",
+   "name": "Fh Engenharia E Serviços",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "inve-as": {
+   "key": "inve-as",
+   "name": "Inve. As, Lda",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "tecnicos-construtores": {
+   "key": "tecnicos-construtores",
+   "name": "Técnicos Construtores, Lda",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "ereptz-construcoes": {
+   "key": "ereptz-construcoes",
+   "name": "Ereptz Construções",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "v-c-construtora": {
+   "key": "v-c-construtora",
+   "name": "V&C Construtora",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "nantong-construction": {
+   "key": "nantong-construction",
+   "name": "Nantong Construction",
+   "origin": "Moçambique",
+   "address": "Av. Ahmed Sekou Toure, no 2411 – Bairro Central B",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432214",
+   "contacts": [
+    [
+     "mobile",
+     "+258 84 777 0502",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432214",
+     "Medium",
+     "770502"
+    ],
+    [
+     "email",
+     "ntmoz@aliyun.com",
+     "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00432214",
+     "Medium",
+     "ntmoz@aliyun.com"
+    ]
+   ],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "consorcio-bidvestartis": {
+   "key": "consorcio-bidvestartis",
+   "name": "Consorcio Bidvestartis",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "oitus-home": {
+   "key": "oitus-home",
+   "name": "Oitus Home Lda",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "ccl-construcoes": {
+   "key": "ccl-construcoes",
+   "name": "Ccl Construções Lda",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "amila-construcoes": {
+   "key": "amila-construcoes",
+   "name": "Amila Construções Lda",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "moztech-construcoes": {
+   "key": "moztech-construcoes",
+   "name": "Moztech Construcoes Ldt",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "consorcio-construcil-lda-e-a-avarinda-ld": {
+   "key": "consorcio-construcil-lda-e-a-avarinda-ld",
+   "name": "Consorcio Construcil, Lda E A. Avarinda, Lda",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "jiangsu-suzhong-construction-group-co-lt": {
+   "key": "jiangsu-suzhong-construction-group-co-lt",
+   "name": "Jiangsu Suzhong Construction Group Co., Ltd",
+   "origin": "China",
+   "address": "Samora Machel Avennue No 11, 2nd Floor 8th Flat Maputo Moçambique",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00442309",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "en"
+  },
+  "tecnel-service": {
+   "key": "tecnel-service",
+   "name": "Tecnel Service, Lda",
+   "origin": "Moçambique",
+   "address": "Av. das Industrias - Machava",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00481621",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "sanney-construcoes": {
+   "key": "sanney-construcoes",
+   "name": "Sanney Construções, Lda",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "sogitel": {
+   "key": "sogitel",
+   "name": "Sogitel",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "arj-construcoes": {
+   "key": "arj-construcoes",
+   "name": "Arj Construcoes Lda",
+   "origin": "Moçambique",
+   "address": "",
+   "address_source": "",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  },
+  "jakhas-servicos": {
+   "key": "jakhas-servicos",
+   "name": "Jakhas Servicos Lda",
+   "origin": "Moçambique",
+   "address": "Av. de Mocambique km 2.5 - Bairro Inhagoia B",
+   "address_source": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00332325",
+   "contacts": [],
+   "notes": "",
+   "warm": false,
+   "lang": "pt"
+  }
+ },
+ "clients": [
+  [
+   "ANE – Administração Nacional de Estradas (sede)",
+   "+258 21 476 163",
+   "",
+   "Av. de Moçambique 1225, Maputo",
+   "https://www.ane.gov.mz"
+  ],
+  [
+   "MOPHRH – Ministério das Obras Públicas",
+   "",
+   "",
+   "Av. Karl Marx 606, Maputo",
+   ""
+  ],
+  [
+   "AIAS, IP",
+   "",
+   "procurement.psu.aias@gmail.com",
+   "Maputo",
+   "https://www.netherlandsandyou.nl/web/mozambique/w/request-for-bid-coastal-protection-construction-works-in-city-of-beira"
+  ],
+  [
+   "Fundo de Estradas – Tete",
+   "+258 20 300 360",
+   "",
+   "Bairro Mpadue, Tete",
+   ""
+  ],
+  [
+   "PNUD Moçambique – aquisições",
+   "+258 21 481 400",
+   "procurement.mozambique@undp.org",
+   "Av. Kenneth Kaunda 931, Maputo",
+   ""
+  ],
+  [
+   "UFSA – Unidade Funcional de Supervisão das Aquisições",
+   "",
+   "",
+   "Maputo",
+   "https://www.ufsa.gov.mz"
+  ]
+ ]
+}

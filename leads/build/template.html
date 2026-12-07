@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Obras Públicas em Moçambique — Mapa de Oportunidades (Dez 2026) · KingBalas Ltd</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--navy:#0b1a33;--navy2:#13284a;--gold:#d4af37;--gold2:#f3df9b;--txt:#1b2333;--mut:#64708a;--lin:#e3e7ef;--bg:#f4f6fa;--ok:#1a7f4b;--warn:#b26b00;--bad:#b42318;--blue:#2c6db0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--bg)}
+header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:18px 16px 16px;border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.brand svg{width:26px;height:26px}
+h1{margin:8px 0 4px;font-size:21px;line-height:1.25}
+header p{margin:0;color:#c6cfdf;font-size:13px}
+.lang{position:absolute;top:14px;right:14px;display:flex;border:1px solid #3a4f75;border-radius:20px;overflow:hidden}
+.lang button{background:none;border:0;color:#c6cfdf;padding:4px 10px;font:inherit;font-size:12px}
+.lang button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:0 12px 60px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:-1px 0 0;padding:12px 0}
+.stat{background:#fff;border:1px solid var(--lin);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:20px;color:var(--navy)}.stat span{font-size:12px;color:var(--mut)}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--lin);background:#fff;border-radius:20px;padding:7px 14px;font:inherit;font-size:14px;color:var(--txt)}
+nav.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 10px}
+.filters input,.filters select{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--lin);border-radius:10px;background:#fff;min-width:0}
+.filters input{grid-column:1/-1}
+.count{font-size:13px;color:var(--mut);margin:0 0 8px}
+.card{background:#fff;border:1px solid var(--lin);border-radius:14px;padding:12px 13px;margin:0 0 10px}
+.card h3{margin:0 0 4px;font-size:15.5px;line-height:1.3}
+.meta{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px}
+.val{font-weight:700;color:var(--navy);font-size:14.5px;margin-top:6px}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;border-radius:10px;padding:1px 8px;border:1px solid}
+.c-adj{color:var(--ok);border-color:#a8dcc0;background:#effaf3}.c-cur{color:var(--blue);border-color:#b7cff0;background:#eff5fd}.c-ten{color:var(--warn);border-color:#f0d29a;background:#fff8ea}.c-oth{color:#555;border-color:#ddd;background:#f6f6f6}.c-priv{color:#7a2fb3;border-color:#ddc4f2;background:#f8f1fd}
+.ver{font-size:11.5px;font-weight:600}.ver.ok{color:var(--ok)}.ver.no{color:var(--bad)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--lin);background:#fff;border-radius:10px;padding:7px 12px;font:inherit;font-size:13.5px;color:var(--txt);text-decoration:none;cursor:pointer}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+.btn.wa{background:#25d366;border-color:#25d366;color:#fff;font-weight:600}
+.btn.nv{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn svg{width:16px;height:16px}
+.conf{font-size:10.5px;font-weight:700;border-radius:6px;padding:0 5px;margin-left:4px}
+.High{background:#e3f4ea;color:var(--ok)}.Medium{background:#fff3d6;color:var(--warn)}.Low{background:#fde8e6;color:var(--bad)}
+.contacts{margin:8px 0 0;padding:0;list-style:none;font-size:13.5px}
+.contacts li{padding:4px 0;border-top:1px dashed var(--lin);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}
+.contacts small{color:var(--mut)}
+.contacts a.src{font-size:11.5px;color:var(--blue)}
+.warm{border:2px solid var(--gold);background:#fffdf3}
+.track{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+.track label{display:flex;align-items:center;gap:4px}
+details.msg{margin-top:8px}details.msg summary{cursor:pointer;font-size:13.5px;color:var(--blue)}
+details.msg pre{white-space:pre-wrap;font:13px/1.5 system-ui,sans-serif;background:#f1fbf3;border:1px solid #cfe9d6;border-radius:10px;padding:10px;margin:6px 0}
+.plist{font-size:13px;margin:6px 0 0;padding-left:18px;color:#333}
+#map{height:70vh;border-radius:14px;border:1px solid var(--lin)}
+.lb{position:fixed;inset:0;background:rgba(5,12,25,.88);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:72vh;border-radius:8px;background:#fff}
+.lb .cap{color:#e8ecf4;font-size:13px;max-width:900px;margin-top:10px;word-break:break-word}
+.lb .cap a{color:var(--gold2)}
+.lb .x{position:absolute;top:10px;right:14px;font-size:30px;color:#fff;background:none;border:0}
+.note{background:#fff8e6;border:1px solid #f0d29a;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:8px 0}
+footer{font-size:12.5px;color:var(--mut);padding:20px 12px;border-top:1px solid var(--lin);margin-top:20px}
+footer ol{padding-left:18px;word-break:break-all}
+.hide{display:none!important}
+.grid{display:grid;gap:0 10px}
+@media(min-width:760px){
+  header{padding:26px 28px 22px}h1{font-size:28px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .filters{grid-template-columns:2fr 1fr 1fr 1fr 1fr}.filters input{grid-column:auto}
+  .grid{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1100px){.grid{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<header style="position:relative">
+  <div class="brand"><svg viewBox="0 0 64 64"><path d="M8 46 L12 20 L24 32 L32 14 L40 32 L52 20 L56 46 Z" fill="#d4af37"/><rect x="8" y="48" width="48" height="6" rx="2" fill="#d4af37"/></svg>KingBalas Ltd</div>
+  <h1 data-t="title">Obras Públicas em Moçambique — Mapa de Oportunidades (Dez 2026)</h1>
+  <p data-t="subtitle">Obras adjudicadas e em curso, quem as faz, e como contactar. Cada linha tem prova (captura de ecrã da fonte).</p>
+  <div class="lang"><button id="lpt" class="on">PT</button><button id="len">EN</button></div>
+</header>
+<div class="wrap">
+  <div class="stats" id="stats"></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="proj" class="on" data-t="tProj">Projectos</button>
+    <button data-tab="comp" data-t="tComp">Empresas e contactos</button>
+    <button data-tab="fut" data-t="tFut">Oportunidades futuras</button>
+    <button data-tab="map" data-t="tMap">Mapa</button>
+    <button data-tab="cli" data-t="tCli">Clientes públicos</button>
+  </nav>
+
+  <section id="s-proj">
+    <div class="filters">
+      <input id="q" type="search" data-tp="search" placeholder="Pesquisar obra, empresa, província…">
+      <select id="fProv"></select><select id="fStat"></select><select id="fSec"></select><select id="fCo"></select>
+    </div>
+    <p class="count" id="cProj"></p>
+    <div class="grid" id="lProj"></div>
+  </section>
+
+  <section id="s-comp" class="hide">
+    <div class="note" data-t="compNote">Mensagens personalizadas por empresa. <b>Nada é enviado automaticamente</b> — o botão abre o WhatsApp/e-mail com o texto pronto para rever. Só contactos comerciais publicados. WhatsApp: só números móveis, “não confirmado” até responderem.</div>
+    <div class="filters"><input id="qc" type="search" data-tp="searchCo" placeholder="Pesquisar empresa…"><select id="fCont"></select><button class="btn nv" id="exp" data-t="export">Exportar CSV (tracker)</button></div>
+    <p class="count" id="cComp"></p>
+    <div class="grid" id="lComp"></div>
+  </section>
+
+  <section id="s-fut" class="hide">
+    <div class="note" data-t="futNote">Concursos abertos ou em avaliação: ainda não há empreiteiro. Bom para preparar abordagem a quem concorre.</div>
+    <div class="grid" id="lFut"></div>
+  </section>
+
+  <section id="s-map" class="hide"><div id="map"></div><p class="count" data-t="mapNote">Posições aproximadas (centro do troço ou capital provincial).</p></section>
+
+  <section id="s-cli" class="hide"><div id="lCli"></div></section>
+
+  <footer>
+    <p><b data-t="disc">Dados recolhidos de fontes públicas; verificar antes de usar.</b> <span data-t="disc2">Valores em MT; € à taxa aprox. 1 € = 70,4 MT. Contratos só em USD não entram no total.</span></p>
+    <details><summary data-t="srcs">Fontes</summary><ol id="srcList"></ol></details>
+    <p>© KingBalas Ltd — Beira · <span id="gen"></span></p>
+  </footer>
+</div>
+<div class="lb" id="lb"><button class="x" id="lbx">×</button><img id="lbimg" alt=""><div class="cap" id="lbcap"></div></div>
+
+<script>
+const DATA=/*__DATA__*/null;
+const I18N={pt:{},en:{title:'Public Works in Mozambique — Opportunity Map (Dec 2026)',subtitle:'Awarded and ongoing works, who is doing them, and how to reach them. Every row has proof (a screenshot of the source).',
+tProj:'Projects',tComp:'Companies & contacts',tFut:'Upcoming opportunities',tMap:'Map',tCli:'Public clients',search:'Search project, company, province…',searchCo:'Search company…',
+compNote:'Personalised messages per company. <b>Nothing is sent automatically</b> — the button opens WhatsApp/e-mail with the text ready to review. Only published business contacts. WhatsApp: mobile numbers only, “unconfirmed” until they reply.',
+export:'Export CSV (tracker)',futNote:'Open or under-evaluation tenders: no contractor yet. Useful to prepare approaches to bidders.',mapNote:'Approximate positions (section centre or provincial capital).',
+disc:'Data collected from public sources; verify before use.',disc2:'Values in MZN; € at approx. €1 = 70.4 MZN. USD-only contracts are not in the total.',srcs:'Sources',
+sProj:'projects',sVal:'total value (MZN)',sCo:'contractors',sProv:'provinces',all:'All',allProv:'All provinces',allStat:'All statuses',allSec:'All sectors',allCo:'All contractors',
+showing:'Showing',of:'of',proof:'See proof',src:'Source',verified:'✓ verified',notver:'not verified',contacted:'Contacted',replied:'Replied',meeting:'Meeting',
+call:'Call',email:'E-mail',msg:'See message',won:'Projects won',nocontact:'No published contact found',addr:'Address',captured:'Captured',quote:'Quote',fullpage:'Full page',
+anyC:'Any contact',withC:'With contact',withoutC:'Without contact',warm:'EXISTING CLIENT'},
+};
+const PT={sProj:'projectos',sVal:'valor total (MT)',sCo:'empreiteiros',sProv:'províncias',all:'Todos',allProv:'Todas as províncias',allStat:'Todos os estados',allSec:'Todos os sectores',allCo:'Todos os empreiteiros',
+showing:'A mostrar',of:'de',proof:'Ver prova',src:'Fonte',verified:'✓ verificado',notver:'não verificado',contacted:'Contactado',replied:'Respondeu',meeting:'Reunião',
+call:'Ligar',email:'E-mail',msg:'Ver mensagem',won:'Obras ganhas',nocontact:'Nenhum contacto publicado encontrado',addr:'Morada',captured:'Capturado',quote:'Citação',fullpage:'Página inteira',
+anyC:'Qualquer contacto',withC:'Com contacto',withoutC:'Sem contacto',warm:'CLIENTE ACTUAL'};
+let L=localStorage.getItem('kb-lang')||'pt';
+const t=k=>(L==='en'?I18N.en[k]:PT[k])||PT[k]||k;
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nf=new Intl.NumberFormat('pt-PT',{maximumFractionDigits:0,useGrouping:'always'});
+const big=v=>v>=1e9?(v/1e9).toFixed(1).replace('.',',')+(L==='en'?' bn':' mil M'):v>=1e6?(v/1e6).toFixed(1).replace('.',',')+' M':nf.format(v);
+const P=DATA.projects, C=DATA.companies, CO=Object.fromEntries(C.map(c=>[c.key,c]));
+const live=P.filter(p=>!p.tender);
+const statGroup=s=>/^Concurso|Propostas/.test(s)?'Concurso':/^Adjudicado/.test(s)?'Adjudicado':/curso/i.test(s)?'Em curso':'Outro';
+const provs=[...new Set(live.flatMap(p=>p.province.split(/,\s*/)))].filter(x=>x&&!/^Várias|Não indicado/.test(x)).sort();
+function applyLang(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(!e.dataset.pt)e.dataset.pt=e.innerHTML;e.innerHTML=L==='en'&&I18N.en[k]?I18N.en[k]:e.dataset.pt});
+ document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp)==e.dataset.tp?e.placeholder:(L==='en'?I18N.en[e.dataset.tp]:{search:'Pesquisar obra, empresa, província…',searchCo:'Pesquisar empresa…'}[e.dataset.tp]));
+ $('#lpt').classList.toggle('on',L==='pt');$('#len').classList.toggle('on',L==='en');fillSelects();render();}
+function fillSelects(){
+ const keep=id=>$(id).value;
+ const opts=(id,all,arr)=>{const v=keep(id);$(id).innerHTML=`<option value="">${all}</option>`+arr.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')};
+ opts('#fProv',t('allProv'),provs);opts('#fStat',t('allStat'),['Adjudicado','Em curso','Outro']);
+ opts('#fSec',t('allSec'),[...new Set(live.map(p=>p.sector))].sort());
+ const v=keep('#fCo');$('#fCo').innerHTML=`<option value="">${t('allCo')}</option>`+C.filter(c=>c.projects.some(id=>live.find(p=>p.id===id))).sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.key}" ${c.key===v?'selected':''}>${esc(c.name)}</option>`).join('');
+ const w=keep('#fCont');$('#fCont').innerHTML=`<option value="">${t('anyC')}</option><option value="y" ${w==='y'?'selected':''}>${t('withC')}</option><option value="n" ${w==='n'?'selected':''}>${t('withoutC')}</option>`;
+}
+function stats(){const tot=live.reduce((a,p)=>a+(p.value_mt||0),0);const cos=new Set(live.flatMap(p=>p.companies));
+ const pv=new Set(live.flatMap(p=>p.province.split(/,\s*/)).filter(x=>provs.includes(x)));
+ $('#stats').innerHTML=[[live.length,t('sProj')],[big(tot)+' MT',`${t('sVal')} · ≈ €${big(tot/DATA.eur)}`],[cos.size,t('sCo')],[pv.size,t('sProv')]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');}
+function chip(p){if(p.private)return `<span class="chip c-priv">${esc(p.status)} · PRIVADO</span>`;const g=statGroup(p.status);return `<span class="chip ${g==='Adjudicado'?'c-adj':g==='Em curso'?'c-cur':g==='Concurso'?'c-ten':'c-oth'}">${esc(p.status)}</span>`}
+function pcard(p){
+ return `<div class="card"><div class="meta">${chip(p)} <span class="ver ${p.verified==='yes'?'ok':'no'}">${p.verified==='yes'?t('verified'):t('notver')+' ('+esc(p.proof_status)+')'}</span></div>
+ <h3>${esc(p.project)}</h3><div class="meta"><span>📍 ${esc(p.province)}</span><span>🏗 ${esc(p.sector)}</span>${p.km?`<span>📏 ${p.km} km</span>`:''}${p.award_date?`<span>📅 ${esc(p.award_date)}</span>`:''}</div>
+ <div class="meta" style="margin-top:4px"><span>👷 <b style="color:#1b2333">${esc(p.contractor||'—')}</b></span></div>
+ <div class="meta"><span>🏛 ${esc(p.client)}</span></div>
+ <div class="val">${esc(p.value_text)}</div>${p.notes?`<div class="meta" style="margin-top:3px">${esc(p.notes)}</div>`:''}
+ <div class="row">${p.proof_crop?`<button class="btn gold" data-proof="${p.id}">🔍 ${t('proof')}</button>`:''}<a class="btn" href="${esc(p.source_url)}" target="_blank" rel="noopener">${t('src')} ↗</a>${p.companies.length?`<button class="btn" data-goco="${p.companies[0]}">👤 ${L==='en'?'Contact':'Contacto'}</button>`:''}</div></div>`}
+function render(){
+ stats();
+ const q=$('#q').value.toLowerCase(),pv=$('#fProv').value,st=$('#fStat').value,sc=$('#fSec').value,co=$('#fCo').value;
+ const rows=live.filter(p=>(!q||(p.project+' '+p.contractor+' '+p.province+' '+p.client+' '+p.sector).toLowerCase().includes(q))&&(!pv||p.province.split(/,\s*/).includes(pv))&&(!st||statGroup(p.status)===st||(st==='Outro'&&p.private))&&(!sc||p.sector===sc)&&(!co||p.companies.includes(co)))
+  .sort((a,b)=>(b.value_mt||0)-(a.value_mt||0));
+ $('#cProj').textContent=`${t('showing')} ${rows.length} ${t('of')} ${live.length}`;
+ $('#lProj').innerHTML=rows.map(pcard).join('');
+ $('#lFut').innerHTML=P.filter(p=>p.tender).map(pcard).join('');
+ renderComp();
+}
+const TR=JSON.parse(localStorage.getItem('kb-tracker')||'{}');
+function ccard(c){
+ const tr=TR[c.key]||{};
+ const has=c.contacts.length>0;
+ const m=c.msg;
+ const wa=c.contacts.filter(x=>x.whatsapp_digits), em=c.contacts.filter(x=>x.field==='email'), tel=c.contacts.filter(x=>x.field==='phone'||x.field==='mobile');
+ const waBtns=m?wa.map(x=>`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${x.whatsapp_digits}?text=${encodeURIComponent(m.wa)}">WhatsApp ${x.value.slice(-4)}</a>`).join(''):'';
+ const emBtns=m?em.map(x=>`<a class="btn nv" href="mailto:${encodeURIComponent(x.value)}?subject=${encodeURIComponent(m.subj)}&body=${encodeURIComponent(m.em)}">✉ ${t('email')}</a>`).join(''):'';
+ const telBtns=tel.map(x=>`<a class="btn" href="tel:${x.value.replace(/[^+\d]/g,'')}">📞 ${t('call')} ${x.value.slice(-4)}</a>`).join('');
+ const plist=c.projects.map(id=>P.find(p=>p.id===id)).filter(Boolean).sort((a,b)=>(b.value_mt||0)-(a.value_mt||0));
+ return `<div class="card ${c.warm?'warm':''}" id="co-${c.key}">${c.warm?`<span class="chip c-ten">★ ${t('warm')}</span>`:''}
+ <h3>${esc(c.name)}</h3><div class="meta"><span>🌍 ${esc(c.origin)}</span><span>${t('won')}: <b>${plist.length}</b></span>${c.total?`<span>≈ ${big(c.total)} MT</span>`:''}</div>
+ <ul class="plist">${plist.slice(0,4).map(p=>`<li>${esc(p.project.slice(0,90))} <small>(${esc(p.province)})</small> ${p.proof_crop?`<a href="#" data-proof="${p.id}">🔍</a>`:''}</li>`).join('')}${plist.length>4?`<li>+${plist.length-4}…</li>`:''}</ul>
+ ${c.notes?`<div class="meta" style="margin-top:4px">ℹ ${esc(c.notes)}</div>`:''}
+ <ul class="contacts">${c.address?`<li><small>${t('addr')}:</small> ${esc(c.address)} ${c.address_source?`<a class="src" target="_blank" href="${esc(c.address_source)}">${t('src')}</a>`:''}</li>`:''}
+ ${has?c.contacts.map(x=>`<li><small>${x.field==='mobile'?'📱':x.field==='email'?'✉':'☎'}</small> ${esc(x.value)}<span class="conf ${x.confidence}">${x.confidence}</span>${x.whatsapp_status?`<small>· ${L==='en'?'WhatsApp unconfirmed':'WhatsApp não confirmado'}</small>`:''} <a class="src" target="_blank" href="${esc(x.source_url)}">${t('src')}</a>${x.proof_crop?` <a class="src" href="#" data-img="${esc(x.proof_crop)}" data-url="${esc(x.source_url)}">🔍</a>`:''} <small>${esc(x.date_checked)}</small></li>`).join(''):`<li><small>${t('nocontact')}</small></li>`}</ul>
+ <div class="row">${waBtns}${emBtns}${telBtns}</div>
+ ${m?`<details class="msg"><summary>💬 ${t('msg')} (${m.lang.toUpperCase()})</summary><pre>${esc(m.wa)}</pre>${m.wa_alt?`<pre>${esc(m.wa_alt)}</pre>`:''}<button class="btn" data-copy="${c.key}">📋 ${L==='en'?'Copy':'Copiar'}</button></details>`:''}
+ <div class="track">${['contacted','replied','meeting'].map(k=>`<label><input type="checkbox" data-tr="${c.key}" data-k="${k}" ${tr[k]?'checked':''}> ${t(k)}</label>`).join('')}</div></div>`}
+function renderComp(){
+ const q=$('#qc').value.toLowerCase(),f=$('#fCont').value;
+ const rows=C.filter(c=>c.projects.length&&(!q||c.name.toLowerCase().includes(q))&&(!f||(f==='y')===(c.contacts.length>0)));
+ $('#cComp').textContent=`${t('showing')} ${rows.length} ${t('of')} ${C.length}`;
+ $('#lComp').innerHTML=rows.map(ccard).join('');
+}
+function lightbox(img,url,captured,quote){$('#lbimg').src=img;$('#lbcap').innerHTML=`<b>${t('src')}:</b> <a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a><br><b>${t('captured')}:</b> ${esc(captured||'')}${quote?`<br><b>${t('quote')}:</b> “${esc(quote)}”`:''}<br><a href="${esc(img.replace('_crop.png','_full.jpg'))}" target="_blank">${t('fullpage')} ↗</a>`;$('#lb').classList.add('on');}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-proof]');if(b){e.preventDefault();const p=P.find(x=>x.id===b.dataset.proof);lightbox(p.proof_crop,p.source_url,p.captured,p.quote);return}
+ const im=e.target.closest('[data-img]');if(im){e.preventDefault();lightbox(im.dataset.img,im.dataset.url,'','');return}
+ if(e.target.id==='lbx'||e.target.id==='lb'){$('#lb').classList.remove('on');return}
+ const tb=e.target.closest('[data-tab]');if(tb){document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===tb));['proj','comp','fut','map','cli'].forEach(s=>$('#s-'+s).classList.toggle('hide',s!==tb.dataset.tab));if(tb.dataset.tab==='map')initMap();return}
+ const gc=e.target.closest('[data-goco]');if(gc){document.querySelector('[data-tab=comp]').click();$('#qc').value='';$('#fCont').value='';renderComp();setTimeout(()=>{const el=document.getElementById('co-'+gc.dataset.goco);if(el){el.scrollIntoView({block:'center'});el.style.outline='3px solid #d4af37'}},50);return}
+ const cp=e.target.closest('[data-copy]');if(cp){navigator.clipboard&&navigator.clipboard.writeText(CO[cp.dataset.copy].msg.wa);cp.textContent='✓';return}
+ if(e.target.id==='exp'){exportCSV();return}
+ if(e.target.id==='lpt'||e.target.id==='len'){L=e.target.id==='len'?'en':'pt';localStorage.setItem('kb-lang',L);applyLang();}
+});
+document.addEventListener('change',e=>{const c=e.target.dataset.tr;if(c){(TR[c]=TR[c]||{})[e.target.dataset.k]=e.target.checked;localStorage.setItem('kb-tracker',JSON.stringify(TR));return}
+ if(['fProv','fStat','fSec','fCo'].includes(e.target.id))render();if(e.target.id==='fCont')renderComp();});
+document.addEventListener('input',e=>{if(e.target.id==='q')render();if(e.target.id==='qc')renderComp();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on')});
+function exportCSV(){const rows=[['company','projects','phone','mobile','email','contacted','replied','meeting']];
+ C.filter(c=>c.projects.length).forEach(c=>{const g=f=>c.contacts.filter(x=>x.field===f).map(x=>x.value).join(' / ');const tr=TR[c.key]||{};rows.push([c.name,c.projects.length,g('phone'),g('mobile'),g('email'),tr.contacted?'yes':'',tr.replied?'yes':'',tr.meeting?'yes':''])});
+ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='kingbalas-outreach-tracker.csv';a.click();}
+let map;function initMap(){if(map||!window.L)return;map=window.L.map('map').setView([-18.5,35.5],5);window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+ P.filter(p=>p.lat).forEach((p,i)=>{const j=(i%7-3)*0.04;window.L.circleMarker([p.lat+j,p.lon+j*.7],{radius:p.value_mt>1e9?9:6,color:p.tender?'#b26b00':'#0b1a33',fillColor:p.tender?'#f3c46b':'#d4af37',fillOpacity:.85,weight:2})
+  .bindPopup(`<b>${esc(p.project)}</b><br>${esc(p.contractor||'—')}<br>${esc(p.value_text)}<br>${esc(p.status)}`).addTo(map)});}
+$('#lCli').innerHTML=DATA.clients.map(c=>`<div class="card"><h3>${esc(c[0])}</h3><ul class="contacts">${c[1]?`<li>☎ <a href="tel:${c[1].replace(/[^+\d]/g,'')}">${esc(c[1])}</a></li>`:''}${c[2]?`<li>✉ <a href="mailto:${esc(c[2])}">${esc(c[2])}</a></li>`:''}<li><small>${esc(c[3])}</small></li>${c[4]?`<li><a class="src" target="_blank" href="${esc(c[4])}">${esc(c[4])}</a></li>`:''}</ul></div>`).join('');
+const srcs=[...new Set(P.map(p=>p.source_url).concat(C.flatMap(c=>c.contacts.map(x=>x.source_url))))].sort();
+$('#srcList').innerHTML=srcs.map(u=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></li>`).join('');
+$('#gen').textContent=(L==='en'?'Generated ':'Gerado ')+DATA.generated;
+applyLang();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+</body>
+</html>
