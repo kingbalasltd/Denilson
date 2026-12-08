@@ -106,10 +106,10 @@ PT.painel = () => {
   const manPend = db.vmanutencoes.filter(m => m.estado !== 'Concluída').length;
   const docs = db.documentos.map(d => calcT.estadoDoc(d)), nV = docs.filter(e => e === 'Vencido').length, nAV = docs.filter(e => e === 'A vencer').length;
   const meses = ultimosMeses(6);
-  const cats = CATEG_DESP_T.map((c, i) => ({ nome: c, valor: soma(db.vdespesas.filter(d => d.categoria === c && d.data >= meses[0] + '-01'), d => d.valor), cor: '#2d6fbf' })).filter(x => x.valor > 0).sort((a, b) => b.valor - a.valor);
+  const cats = CATEG_DESP_T.map((c, i) => ({ nome: c, valor: soma(db.vdespesas.filter(d => d.categoria === c && d.data >= meses[0] + '-01'), d => d.valor), cor: '#257de0' })).filter(x => x.valor > 0).sort((a, b) => b.valor - a.valor);
   const alertas = calcT.alertas();
-  return cabecalho(`${saud()}, ${esc(u.nome.split(' ')[0])}`, `${esc(nomeNeg('t'))} — resumo da actividade neste mês.`,
-    btn(ic('mais', 15) + 'Nova viagem', 't-nova-viagem') + btn(ic('mais', 15) + 'Novo veículo', 't-novo-veiculo') + btn(ic('mais', 15) + 'Novo motorista', 't-novo-motorista') + btn(ic('mais', 15) + 'Nova despesa', 't-nova-despesa') + btn(ic('mais', 15) + 'Registar combustível', 't-novo-abast') + btn(ic('mais', 15) + 'Nova manutenção', 't-nova-manut'))
+  return cabecalho('Painel', `Este mês · ${fmtMes(mesDe(hoje()))}`,
+    btn(ic('bomba', 15) + 'Combustível', 't-novo-abast') + btn(ic('dinheiro', 15) + 'Despesa', 't-nova-despesa') + btnPri('Nova viagem', 't-nova-viagem'))
     + `<div class="grelha g4">
       ${kpi('Receita do mês', fmtCurto(rec), fmtMT(rec), 'receita', 'verde')}
       ${kpi('Despesas do mês', fmtCurto(desp), fmtMT(desp), 'dinheiro', 'ambar')}
@@ -125,11 +125,11 @@ PT.painel = () => {
       ${kpi('Documentos', nV + nAV, `${nV} vencidos · ${nAV} a vencer`, 'alerta', nV ? 'vermelho' : nAV ? 'ambar' : 'verde')}
     </div>
     <div class="grelha mt" style="grid-template-columns:2fr 1fr">
-      ${painel('Receitas e despesas', 'Últimos 6 meses', grafBarras({ labels: meses.map(fmtMes), series: [{ nome: 'Receitas', cor: '#2d6fbf', valores: meses.map(x => calcT.receitasPeriodo(x + '-01', fimMes(x))) }, { nome: 'Despesas', cor: '#b07a1e', valores: meses.map(x => calcT.despesasPeriodo(x + '-01', fimMes(x))) }] }))}
-      ${painel('Utilização da frota', 'Situação actual dos veículos', grafDonut([['Disponível', '#1a7f4b'], ['Em viagem', '#2d6fbf'], ['Em manutenção', '#b07a1e'], ['Inactivo', '#98a3ad']].map(([e, cor]) => ({ nome: e, valor: est(e), cor })).filter(x => x.valor || x.nome !== 'Inactivo'), db.veiculos.length, 'veículos'))}
+      ${painel('Receitas e despesas', 'Últimos 6 meses', grafBarras({ labels: meses.map(fmtMes), series: [{ nome: 'Receitas', cor: '#257de0', valores: meses.map(x => calcT.receitasPeriodo(x + '-01', fimMes(x))) }, { nome: 'Despesas', cor: '#f47230', valores: meses.map(x => calcT.despesasPeriodo(x + '-01', fimMes(x))) }] }))}
+      ${painel('Utilização da frota', 'Situação actual dos veículos', grafDonut([['Disponível', '#00b894'], ['Em viagem', '#257de0'], ['Em manutenção', '#f47230'], ['Inactivo', '#b4b9bf']].map(([e, cor]) => ({ nome: e, valor: est(e), cor })).filter(x => x.valor || x.nome !== 'Inactivo'), db.veiculos.length, 'veículos'))}
     </div>
     <div class="grelha mt" style="grid-template-columns:2fr 1fr">
-      ${painel('Viagens por mês', 'Volume de serviço', grafBarras({ labels: meses.map(fmtMes), series: [{ nome: 'Viagens', cor: '#2d6fbf', valores: meses.map(x => db.viagens.filter(v => mesDe(v.data) === x && v.estado !== 'Cancelada').length) }], fmt: v => fmtQ(Math.round(v)) }))}
+      ${painel('Viagens por mês', 'Volume de serviço', grafBarras({ labels: meses.map(fmtMes), series: [{ nome: 'Viagens', cor: '#257de0', valores: meses.map(x => db.viagens.filter(v => mesDe(v.data) === x && v.estado !== 'Cancelada').length) }], fmt: v => fmtQ(Math.round(v)) }))}
       ${painel('Alertas', alertas.length ? alertas.length + ' assunto(s) a ver' : 'Tudo em ordem', alertas.slice(0, 9).map(a => `<a class="alerta c-${a.tipo}" href="${a.link}" style="text-decoration:none">${ic(a.tipo === 'azul' ? 'info' : 'alerta', 16)}<span>${esc(a.txt)}</span></a>`).join('') + (alertas.length > 9 ? `<a class="t-suave" href="#/t/documentos">+ ${alertas.length - 9} outros</a>` : '') || `<div class="alerta c-verde">${ic('ok', 16)}Sem alertas.</div>`)}
     </div>
     <div class="grelha mt" style="grid-template-columns:2fr 1fr">
@@ -140,7 +140,7 @@ PT.painel = () => {
 function painelOperadorT() {
   const u = eu(), t = hoje();
   const activas = db.viagens.filter(v => v.estado === 'Em andamento'), plan = db.viagens.filter(v => v.estado === 'Planeada').sort((a, b) => a.data.localeCompare(b.data));
-  return cabecalho(`${saud()}, ${esc(u.nome.split(' ')[0])}`, 'Viagens, combustível e estado da frota.', btnPri('Registar combustível', 't-novo-abast') + btn(ic('rota', 15) + 'Nova viagem', 't-nova-viagem'))
+  return cabecalho('Hoje na frota', 'Viagens, combustível e estado da frota.', btnPri('Registar combustível', 't-novo-abast') + btn(ic('rota', 15) + 'Nova viagem', 't-nova-viagem'))
     + `<div class="grelha g3">${kpi('Em viagem', activas.length, 'camiões na estrada', 'rota', 'azul')}${kpi('Planeadas', plan.length, 'por iniciar', 'relogio', 'ambar')}${kpi('Disponíveis', db.veiculos.filter(v => v.estado === 'Disponível').length, 'prontos para sair', 'camiao', 'verde')}</div>
     <div class="mt">${tabelaDespacho()}</div>`;
 }
@@ -176,7 +176,7 @@ PT.viagem = id => {
     + cabecalho(`${esc(v.numero)} ${etq(v.estado)}`, `${rotaTxt(v)} · ${fmtData(v.data)} · ${esc(nomeCli(v.clienteId))}`, acc)
     + (din ? `<div class="grelha g4">${kpi('Receita', fmtCurto(v.estado === 'Cancelada' ? 0 : v.preco), fmtMT(v.estado === 'Cancelada' ? 0 : v.preco), 'receita', 'verde')}${kpi('Despesas', fmtCurto(tot), desp.length + ' registo(s)', 'dinheiro', 'ambar')}${kpi('Lucro', fmtCurto(lucro), 'Margem ' + fmtPct(v.preco ? lucro / v.preco : 0), 'tendencia', lucro >= 0 ? 'verde' : 'vermelho', lucro >= 0 ? 't-verde' : 't-vermelho')}${kpi('Saldo a receber', fmtCurto(r ? r.valor - pago : 0), 'Recebido ' + fmtMT(pago), 'relogio', r && r.valor - pago > 0.01 ? 'roxo' : 'verde')}</div>` : '')
     + `<div class="grelha g2 mt">${painel('Dados da viagem', '', dados, '', true)}
-      ${painel('Despesas da viagem', 'Combustível, portagens, alimentação e outros custos desta viagem', desp.length ? `<table><thead><tr><th>Data</th><th>Categoria</th><th>Descrição</th>${din ? '<th class="num">Valor</th>' : ''}<th></th></tr></thead><tbody>${desp.map(d => `<tr><td>${fmtData(d.data)}</td><td>${etq(d.categoria)}</td><td>${esc(din || d.origem !== 'COMBUSTIVEL' ? d.descricao : nomeVeic(d.veiculoId) + ' — abastecimento')}</td>${din ? `<td class="num">${fmtMT(d.valor)}</td>` : ''}${d.origem === 'VIAGEM' ? accLinha('vdespesas', d.id) : '<td class="t-suave" style="font-size:11.5px">combustível</td>'}</tr>`).join('')}</tbody>${din ? `<tfoot><tr><td colspan="3">Total</td><td class="num">${fmtMT(tot)}</td><td></td></tr></tfoot>` : ''}</table>`
+      ${painel('Despesas da viagem', 'Combustível, portagens, alimentação e outros custos desta viagem', desp.length ? `<div class="tabela-wrap"><table><thead><tr><th>Data</th><th>Categoria</th><th>Descrição</th>${din ? '<th class="num">Valor</th>' : ''}<th></th></tr></thead><tbody>${desp.map(d => `<tr><td>${fmtData(d.data)}</td><td>${etq(d.categoria)}</td><td>${esc(din || d.origem !== 'COMBUSTIVEL' ? d.descricao : nomeVeic(d.veiculoId) + ' — abastecimento')}</td>${din ? `<td class="num">${fmtMT(d.valor)}</td>` : ''}${d.origem === 'VIAGEM' ? accLinha('vdespesas', d.id) : '<td></td>'}</tr>`).join('')}</tbody>${din ? `<tfoot><tr><td colspan="3">Total</td><td class="num">${fmtMT(tot)}</td><td></td></tr></tfoot>` : ''}</table></div>`
         : `<div class="vazio" style="padding:30px 10px">${ic('caixa', 26)}<p style="margin-top:8px"><b>Sem despesas registadas</b></p><p class="t-suave">Registe combustível, portagens, alimentação e outros custos para saber o lucro real.</p></div>`, btn(ic('mais', 14) + 'Adicionar', 't-desp-viagem', `data-id="${v.id}"`, 'peq pri') + btn(ic('bomba', 14) + 'Combustível', 't-novo-abast', `data-viagem="${v.id}"`, 'peq'), true)}</div>`
     + (din && r ? `<div class="mt">${painel('Recebimentos', `${etq(calcT.estadoReceita(r))} · recebido ${fmtMT(pago)} de ${fmtMT(r.valor)}`, `<table><thead><tr><th>Data</th><th>Método</th><th>Referência</th><th class="num">Valor</th><th></th></tr></thead><tbody>${db.recebimentos.filter(p => p.receitaId === r.id).map(p => `<tr><td>${fmtData(p.data)}</td><td>${esc(p.metodo)}</td><td>${esc(p.ref || '')}</td><td class="num"><b>${fmtMT(p.valor)}</b></td><td class="accoes-linha"><button class="icone-btn" data-acc="apagar" data-t="recebimentos" data-id="${p.id}">${ic('lixo', 15)}</button></td></tr>`).join('') || '<tr><td colspan="5" class="vazio">Ainda sem pagamentos do cliente.</td></tr>'}</tbody></table>`, r.valor - pago > 0.01 ? btn(ic('carteira', 14) + 'Registar pagamento', 't-novo-receb', `data-rec="${r.id}"`, 'peq pri') : '', true)}</div>` : '');
 };
@@ -293,7 +293,7 @@ PT.financeiro = () => {
   return cabecalho('Resumo financeiro', `${per.nome}: ${fmtData(de)} a ${fmtData(ate)}`, `<div class="filtros" style="padding:0;border:0">${per.html}</div>`)
     + `<div class="grelha" style="grid-template-columns:repeat(5,1fr)">${kpi('Receita', fmtCurto(rec), fmtMT(rec), 'receita', 'verde')}${kpi('Recebido', fmtCurto(receb), fmtMT(receb), 'carteira', 'azul')}${kpi('Despesas', fmtCurto(desp), fmtMT(desp), 'dinheiro', 'ambar')}${kpi('Lucro', fmtCurto(lucro), 'Margem ' + fmtPct(rec ? lucro / rec : 0), 'tendencia', lucro >= 0 ? 'verde' : 'vermelho', lucro >= 0 ? 't-verde' : 't-vermelho')}${kpi('A receber', fmtCurto(calcT.porReceber()), 'total em dívida', 'relogio', 'roxo')}</div>
     <div class="grelha mt" style="grid-template-columns:2fr 1fr">
-      ${painel('Receitas, despesas e lucro', 'Últimos 6 meses', grafBarras({ labels: meses.map(fmtMes), series: [{ nome: 'Receitas', cor: '#2d6fbf', valores: meses.map(x => calcT.receitasPeriodo(x + '-01', fimMes(x))) }, { nome: 'Despesas', cor: '#b07a1e', valores: meses.map(x => calcT.despesasPeriodo(x + '-01', fimMes(x))) }, { nome: 'Lucro', cor: '#1a7f4b', valores: meses.map(x => calcT.receitasPeriodo(x + '-01', fimMes(x)) - calcT.despesasPeriodo(x + '-01', fimMes(x))) }] }))}
+      ${painel('Receitas, despesas e lucro', 'Últimos 6 meses', grafBarras({ labels: meses.map(fmtMes), series: [{ nome: 'Receitas', cor: '#257de0', valores: meses.map(x => calcT.receitasPeriodo(x + '-01', fimMes(x))) }, { nome: 'Despesas', cor: '#f47230', valores: meses.map(x => calcT.despesasPeriodo(x + '-01', fimMes(x))) }, { nome: 'Lucro', cor: '#00b894', valores: meses.map(x => calcT.receitasPeriodo(x + '-01', fimMes(x)) - calcT.despesasPeriodo(x + '-01', fimMes(x))) }] }))}
       ${painel('Despesas por categoria', per.nome, barrasLista(cats))}
     </div>
     <div class="mt">${painel('Rentabilidade por veículo', 'Receita das viagens − despesas ligadas ao veículo (combustível, manutenção, portagens…)', `<div class="tabela-wrap"><table><thead><tr><th>Veículo</th><th class="num">Viagens</th><th class="num">Km</th><th class="num">Receita</th><th class="num">Despesas</th><th class="num">Lucro</th><th class="num">Margem</th><th class="num">Receita/km</th></tr></thead><tbody>
@@ -685,7 +685,7 @@ MODULOS.t = {
   rotuloReceita: 'Receita', unidadeCliente: 'viagem(ns)/receita(s)',
   tabelas: ['veiculos', 'motoristas', 'documentos', 'viagens', 'abastecimentos', 'vmanutencoes', 'vdespesas', 'receitas', 'recebimentos'],
   nav: [
-    [null, [['painel', 'Dashboard', 'grid']]],
+    [null, [['painel', 'Painel', 'grid']]],
     ['Frota', [['veiculos', 'Veículos', 'camiao'], ['motoristas', 'Motoristas', 'volante'], ['documentos', 'Documentos', 'documento']]],
     ['Operações', [['viagens', 'Viagens', 'rota'], ['despacho', 'Despacho', 'despacho']]],
     ['Financeiro', [['financeiro', 'Resumo financeiro', 'grafico'], ['receitas', 'Receitas', 'receita'], ['despesas', 'Despesas', 'dinheiro'], ['pagamentos', 'Pagamentos', 'carteira']]],

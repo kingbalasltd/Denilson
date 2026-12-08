@@ -103,6 +103,7 @@ const nomeNeg = m => db.negocios[m]?.nome || MODULOS[m].nomePadrao;
 
 /* ---------- ícones (traço, 24×24) ---------- */
 const IC = {
+  setas: '<path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>', seta: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
   grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   grupo: '<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6M9 10h.01M15 10h.01"/>',
   fabrica: '<path d="M2 20V9l6 4V9l6 4V4h6v16z"/><path d="M6 17h2M11 17h2M16 17h2"/>',
@@ -147,7 +148,7 @@ const IC = {
   bomba: '<path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L18 5"/>',
   ferramenta: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
 };
-const ic = (n, s = 17) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[n] || ''}</svg>`;
+const ic = (n, s = 17) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[n] || ''}</svg>`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = s => document.querySelector(s);
 
@@ -162,6 +163,7 @@ function pode(mod, pag) {
     if (pag === 'utilizadores') return u.papel === 'ADMINISTRADOR';
     if (pag === 'definicoes') return ['ADMINISTRADOR', 'GESTOR'].includes(u.papel);
     if (pag === 'inicio' || pag === 'consolidado') return u.papel !== 'OPERADOR' && modulosDe(u).length > 0;
+    if (pag === 'escolher') return opcoesEntrada(u).length > 1;
     return false;
   }
   const M = MODULOS[mod]; if (!M || !modulosDe(u).includes(mod)) return false;
@@ -169,9 +171,10 @@ function pode(mod, pag) {
   if (['ADMINISTRADOR', 'GESTOR'].includes(u.papel)) return true;
   return (M.acesso[u.papel] || []).includes(M.alias?.[pag] || pag);
 }
+function opcoesEntrada(u) { const mods = modulosDe(u); return [...mods, ...(u.papel !== 'OPERADOR' && mods.length > 1 ? ['g'] : [])]; }
 function rotaInicial(u) {
   const mods = modulosDe(u);
-  if (u.papel !== 'OPERADOR' && mods.length > 1) return '#/g/inicio';
+  if (opcoesEntrada(u).length > 1) return '#/g/escolher';
   return mods.length ? `#/${mods[0]}/painel` : '#/g/semacesso';
 }
 
@@ -206,6 +209,7 @@ function desenhar() {
     raiz.innerHTML = `<div style="padding:40px">Sem acesso. <a href="#" data-acc="sair">Sair</a></div>`; return;
   }
   rota = { mod, pag, arg };
+  if (mod === 'g' && pag === 'escolher') { document.body.className = 'mod-g'; raiz.innerHTML = ecraEscolha(); document.title = `${APP.nome} — ${db.empresa.nome}`; return; }
   document.body.className = 'mod-' + mod;
   const conteudo = paginas[pag](arg);
   if (!$('.aplicacao')) raiz.innerHTML = moldura();
@@ -230,17 +234,15 @@ function moldura() {
 }
 
 function barraLateral() {
-  const u = eu(), mods = modulosDe(u), { mod, pag } = rota;
+  const u = eu(), { mod, pag } = rota;
   const M = MODULOS[mod];
   const activa = M?.alias?.[pag] || pag;
-  let h = `<aside class="lateral"><div class="marca"><div class="marca-icone grupo">${ic('grupo', 18)}</div><div><div class="marca-nome">${esc(APP.nome)}</div><div class="marca-sub">${esc(db.empresa.nome)}</div></div></div>`;
-  // troca de negócio
-  const opc = [];
-  if (pode('g', 'inicio')) opc.push(['g', 'Visão geral do grupo', 'grupo', '#/g/inicio']);
-  for (const m of mods) opc.push([m, nomeNeg(m), MODULOS[m].icone, `#/${m}/painel`]);
-  if (opc.length > 1) h += `<div class="troca"><div class="troca-tit">Negócios</div>${opc.map(([m, nome, icone, href]) => `<a href="${href}" class="${(mod === m && (m !== 'g' || ['inicio', 'consolidado'].includes(pag))) ? 'activo' : ''}"><span class="ponto ${m}">${ic(icone, 13)}</span><span>${esc(nome)}</span></a>`).join('')}</div>`;
+  const varios = opcoesEntrada(u).length > 1;
+  let h = `<aside class="lateral"><a class="marca" href="${varios ? '#/g/escolher' : '#/'}" title="Escolher o negócio"><div class="marca-icone">HD</div><div><div class="marca-nome">${esc(APP.nome)}</div><div class="marca-sub">${esc(db.empresa.nome)}</div></div></a>`;
+  const ctx = M ? [mod, nomeNeg(mod), M.icone] : ['g', 'Visão geral do grupo', 'grupo'];
+  h += `<a class="contexto" href="${varios ? '#/g/escolher' : '#/'}" ${varios ? '' : 'style="pointer-events:none"'}><span class="q ${ctx[0]}">${ic(ctx[2], 14)}</span><span><span class="n">${esc(ctx[1])}</span><small>${varios ? 'Mudar de negócio' : esc(db.empresa.nome)}</small></span>${varios ? `<span class="seta">${ic('setas', 15)}</span>` : ''}</a>`;
   h += '<nav class="nav">';
-  const item = (href, nome, icone, act, sinal = '') => `<a class="item-nav ${act ? 'activo' : ''}" href="${href}">${ic(icone)}<span>${nome}</span>${sinal}</a>`;
+  const item = (href, nome, icone, act, sinal = '') => `<a class="item-nav ${act ? 'activo' : ''}" href="${href}">${ic(icone, 16)}<span>${nome}</span>${sinal}</a>`;
   if (M) {
     for (const [grupo, itens] of M.nav) {
       const vis = itens.filter(i => pode(mod, i[0])); if (!vis.length) continue;
@@ -255,11 +257,18 @@ function barraLateral() {
   }
   const sis = [['utilizadores', 'Utilizadores', 'utilizador'], ['definicoes', 'Definições e backup', 'definicoes']].filter(x => pode('g', x[0]));
   if (sis.length) { h += `<div class="grupo-nav">Sistema</div>`; for (const [id, nome, icone] of sis) h += item(`#/g/${id}`, nome, icone, mod === 'g' && pag === id); }
-  return h + `</nav><div style="padding:10px 16px;font-size:10.5px;color:var(--lateral-sub);border-top:1px solid rgba(255,255,255,.08)">${APP.nome} ${APP.versao} · ${NATIVO ? 'funciona sem internet' : 'modo navegador'}</div></aside>`;
+  return h + `</nav><div class="rodape-lateral"><i></i>${NATIVO ? 'Dados guardados neste computador' : 'Modo de demonstração'}<span style="margin-left:auto">v${APP.versao}</span></div></aside>`;
 }
 
 /* ---------- componentes ---------- */
-function cabecalho(titulo, sub, accoes = '') { return `<div class="cabecalho"><div><h1>${titulo}</h1><div class="sub">${sub}</div></div><div class="accoes">${accoes}</div></div>`; }
+function migalhas() {
+  const { mod, pag } = rota, M = MODULOS[mod];
+  const ctx = M ? `<i style="background:${COR_NEG[mod]}"></i>${esc(nomeNeg(mod))}` : esc(db.empresa.nome);
+  let sec = '';
+  if (M) for (const [grupo, itens] of M.nav) { const it = itens.find(i => i[0] === (M.alias?.[pag] || pag)); if (it) sec = grupo ? `<span>/</span>${esc(grupo)}` : ''; }
+  return `<div class="migalhas">${ctx}${sec}</div>`;
+}
+function cabecalho(titulo, sub, accoes = '') { return `<div class="cabecalho"><div>${db && eu() ? migalhas() : ''}<h1>${titulo}</h1>${sub ? `<div class="sub">${sub}</div>` : ''}</div><div class="accoes">${accoes}</div></div>`; }
 function btn(txt, acc, extra = '', cls = '') { return `<button class="btn ${cls}" data-acc="${acc}" ${extra}>${txt}</button>`; }
 function btnPri(txt, acc, extra = '') { return btn(ic('mais', 16) + txt, acc, extra, 'pri'); }
 function kpi(rotulo, valor, det, icone, cor, cls = '') {
@@ -302,45 +311,58 @@ function periodoSel(P, def = 'd30') {
 }
 
 /* ---------- gráficos SVG ---------- */
-function grafBarras({ labels, series, altura = 250, empilhado = false, fmt = fmtCurto }) {
-  const L = 900, H = altura, pe = 52, pb = 28, pt = 12, pd = 10;
+function grafBarras({ labels, series, altura = 240, empilhado = false, fmt = fmtCurto }) {
+  // barras finas, topo arredondado 4px ancorado na base, 2px de separação, grelha discreta, legenda em cima
+  const L = 900, H = altura, pe = 58, pb = 26, pt = 8, pd = 4;
   const n = labels.length || 1;
-  const tot = labels.map((_, i) => empilhado ? soma(series, s => s.valores[i]) : Math.max(...series.map(s => s.valores[i])));
-  let max = Math.max(1, ...tot);
-  const mag = 10 ** Math.floor(Math.log10(max)); max = Math.ceil(max / mag) * mag; if (max / mag <= 2) max = Math.ceil(max / (mag / 4)) * (mag / 4);
-  const ah = H - pb - pt, aw = L - pe - pd, gw = aw / n;
+  const tot = labels.map((_, i) => empilhado ? soma(series, s => Math.max(0, s.valores[i])) : Math.max(...series.map(s => s.valores[i])));
+  const minV = empilhado ? 0 : Math.min(0, ...series.flatMap(s => s.valores));
+  const bruto = Math.max(1, ...tot);
+  const passoBom = v => { const m = 10 ** Math.floor(Math.log10(v)), f = v / m; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * m; };
+  const st = passoBom(Math.max(bruto, -minV) / 4);
+  const max = Math.ceil(bruto / st) * st, min = minV < 0 ? -Math.ceil(-minV / st) * st : 0;
+  const ah = H - pb - pt, aw = L - pe - pd, gw = aw / n, Y = v => pt + ah * (max - v) / (max - min);
+  const topo = (x, y, w, h, r) => { r = Math.min(r, w / 2, Math.abs(h)); if (h <= 0.5) return ''; return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; };
+  const baixo = (x, y, w, h, r) => { r = Math.min(r, w / 2, h); if (h <= 0.5) return ''; return `M${x},${y}V${y + h - r}Q${x},${y + h} ${x + r},${y + h}H${x + w - r}Q${x + w},${y + h} ${x + w},${y + h - r}V${y}Z`; };
   let g = '';
-  for (let k = 0; k <= 4; k++) { const y = pt + ah - ah * k / 4; g += `<line x1="${pe}" x2="${L - pd}" y1="${y}" y2="${y}" stroke="#e6eaee"/><text x="${pe - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#6c7884">${fmt(max * k / 4)}</text>`; }
+  const passos = Math.round((max - min) / st);
+  for (let k = 0; k <= passos; k++) { const v = min + st * k, y = Y(v); g += `<line x1="${pe}" x2="${L - pd}" y1="${y}" y2="${y}" stroke="${Math.abs(v) < 1e-9 ? '#cfcfca' : '#eeeeeb'}" stroke-width="1"/><text x="${pe - 10}" y="${y + 4}" text-anchor="end" font-size="11" fill="#8a9099">${fmt(v)}</text>`; }
   labels.forEach((lb, i) => {
     const x0 = pe + gw * i;
+    let marcas = '';
     if (empilhado) {
-      let acc = 0; const bw = Math.min(46, gw * 0.62), x = x0 + (gw - bw) / 2;
-      series.forEach(s => { const v = s.valores[i]; const hh = ah * v / max; const y = pt + ah - ah * (acc + v) / max; g += `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(0, hh)}" fill="${s.cor}" rx="2"><title>${esc(s.nome)}: ${fmtQ(v)}</title></rect>`; acc += v; });
+      const bw = Math.min(34, gw * 0.46), x = x0 + (gw - bw) / 2; let acc = 0;
+      const vis = series.map((s, j) => [s, j]).filter(([s]) => s.valores[i] > 0);
+      vis.forEach(([s], k) => { const v = s.valores[i], y1 = Y(acc + v), y0 = Y(acc), ultimo = k === vis.length - 1;
+        marcas += ultimo ? `<path d="${topo(x, y1, bw, y0 - y1, 4)}" fill="${s.cor}"/>` : `<rect x="${x}" y="${y1 + 2}" width="${bw}" height="${Math.max(0, y0 - y1 - 2)}" fill="${s.cor}"/>`; acc += v; });
     } else {
-      const bw = Math.min(30, gw * 0.7 / series.length), tw = bw * series.length + 4 * (series.length - 1), xs = x0 + (gw - tw) / 2;
-      series.forEach((s, j) => { const v = s.valores[i]; const hh = ah * Math.max(0, v) / max; g += `<rect x="${xs + j * (bw + 4)}" y="${pt + ah - hh}" width="${bw}" height="${hh}" fill="${s.cor}" rx="2"><title>${esc(s.nome)}: ${fmtQ(v)}</title></rect>`; });
+      const ns = series.length, bw = Math.min(22, (gw * 0.62 - 2 * (ns - 1)) / ns), tw = bw * ns + 2 * (ns - 1), xs = x0 + (gw - tw) / 2;
+      series.forEach((s, j) => { const v = s.valores[i], x = xs + j * (bw + 2);
+        marcas += v >= 0 ? `<path d="${topo(x, Y(v), bw, Y(0) - Y(v), 4)}" fill="${s.cor}"/>` : `<path d="${baixo(x, Y(0), bw, Y(v) - Y(0), 4)}" fill="${s.cor}"/>`; });
     }
-    const passo = Math.ceil(n / 16);
-    if (i % passo === 0) g += `<text x="${x0 + gw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#6c7884">${esc(lb)}</text>`;
+    const dica = `${esc(lb)} — ${series.map(s => `${esc(s.nome)}: ${fmtQ(Math.round(s.valores[i]))}`).join(' · ')}`;
+    g += `<g class="col"><rect x="${x0}" y="${pt}" width="${gw}" height="${ah}" fill="transparent"><title>${dica}</title></rect>${marcas}</g>`;
+    const salto = Math.ceil(n / 14);
+    if (i % salto === 0) g += `<text x="${x0 + gw / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#8a9099">${esc(lb)}</text>`;
   });
-  g += `<line x1="${pe}" x2="${L - pd}" y1="${pt + ah}" y2="${pt + ah}" stroke="#b9c3cc"/>`;
-  return `<svg class="grafico" viewBox="0 0 ${L} ${H}">${g}</svg><div class="legenda">${series.map(s => `<span><i style="background:${s.cor}"></i>${esc(s.nome)}</span>`).join('')}</div>`;
+  const leg = series.length > 1 ? `<div class="legenda">${series.map(s => `<span><i style="background:${s.cor}"></i>${esc(s.nome)}</span>`).join('')}</div>` : '';
+  return `${leg}<svg class="grafico" viewBox="0 0 ${L} ${H}"><style>.col:hover rect:first-child{fill:rgba(21,24,28,.035)}</style>${g}</svg>`;
 }
 function grafDonut(partes, centro, sub) {
-  const tot = soma(partes, p => p.valor) || 1; let a = -Math.PI / 2, g = '';
-  const R = 70, r = 46, cx = 85, cy = 85;
-  for (const p of partes) {
-    const f = p.valor / tot; if (f <= 0) continue;
-    const a2 = a + f * Math.PI * 2 - (f >= 1 ? 0.0001 : 0), lg = f > 0.5 ? 1 : 0;
-    const P = (rad, ang) => `${cx + rad * Math.cos(ang)},${cy + rad * Math.sin(ang)}`;
-    g += `<path d="M${P(R, a)} A${R},${R} 0 ${lg} 1 ${P(R, a2)} L${P(r, a2)} A${r},${r} 0 ${lg} 0 ${P(r, a)}Z" fill="${p.cor}" stroke="#fff" stroke-width="2"><title>${esc(p.nome)}</title></path>`;
-    a = a2;
+  const vis = partes.filter(p => p.valor > 0), tot = soma(vis, p => p.valor) || 1; let a = -Math.PI / 2, g = '';
+  const R = 74, r = 56, cx = 80, cy = 80, gap = vis.length > 1 ? 0.035 : 0;
+  for (const p of vis) {
+    const f = p.valor / tot, a1 = a + gap / 2, a2 = a + f * Math.PI * 2 - gap / 2 - (f >= 1 ? 0.0001 : 0), lg = a2 - a1 > Math.PI ? 1 : 0;
+    const P = (rad, ang) => `${(cx + rad * Math.cos(ang)).toFixed(2)},${(cy + rad * Math.sin(ang)).toFixed(2)}`;
+    g += `<path d="M${P(R, a1)} A${R},${R} 0 ${lg} 1 ${P(R, a2)} L${P(r, a2)} A${r},${r} 0 ${lg} 0 ${P(r, a1)}Z" fill="${p.cor}"><title>${esc(p.nome)}: ${fmtQ(p.valor)}</title></path>`;
+    a += f * Math.PI * 2;
   }
-  g += `<text x="${cx}" y="${cy + 2}" text-anchor="middle" font-size="20" font-weight="700" fill="#17202a">${centro}</text><text x="${cx}" y="${cy + 19}" text-anchor="middle" font-size="10.5" fill="#6c7884">${sub}</text>`;
-  return `<div class="donut-wrap"><svg width="170" height="170" viewBox="0 0 170 170">${g}</svg><div class="donut-leg">${partes.map(p => `<div><i style="background:${p.cor}"></i>${esc(p.nome)}<b>${fmtQ(p.valor)}</b><span class="t-suave" style="width:52px;text-align:right">${fmtPct(p.valor / tot)}</span></div>`).join('')}</div></div>`;
+  g += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="26" font-weight="600" fill="#15181c" font-family="Inter Display, Inter">${centro}</text><text x="${cx}" y="${cy + 22}" text-anchor="middle" font-size="11" fill="#8a9099">${sub}</text>`;
+  return `<div class="donut-wrap"><svg width="160" height="160" viewBox="0 0 160 160">${g}</svg><div class="donut-leg">${partes.map(p => `<div><i style="background:${p.cor}"></i>${esc(p.nome)}<b>${fmtQ(p.valor)}</b><span class="t-suave" style="width:52px;text-align:right">${fmtPct(p.valor / tot)}</span></div>`).join('')}</div></div>`;
 }
-const CORES = ['#b85a16', '#2c6db0', '#1a7f4b', '#9a6200', '#5b3fa8', '#b3261e', '#48586a', '#0f8a8a', '#8a4b2c', '#98a3ad'];
-const COR_NEG = { f: '#c2601b', t: '#2b68b3' };
+// paleta categórica validada (ordem fixa, segura para daltonismo; ver skill dataviz)
+const CORES = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647', '#b4b9bf'];
+const COR_NEG = { f: '#f47230', t: '#257de0' };
 function barrasLista(itens, fmt = fmtCurto) {
   const max = Math.max(1, ...itens.map(i => i.valor)); const tot = soma(itens, i => i.valor) || 1;
   return `<div class="lista-barras">${itens.map(i => `<div class="linha"><div class="topo-l"><span>${esc(i.nome)}</span><span class="t-suave">${fmt(i.valor)} <span style="margin-left:6px">${fmtPct(i.valor / tot)}</span></span></div><div class="barra-prog"><div style="width:${100 * i.valor / max}%;background:${i.cor || 'var(--pri-600)'}"></div></div></div>`).join('') || '<div class="t-suave">Sem dados.</div>'}</div>`;
@@ -372,7 +394,7 @@ PG.inicio = () => {
       <div class="neg-num"><div><b>${fmtCurto(r.receita)}</b><small>${M.rotuloReceita}</small></div><div><b>${fmtCurto(r.despesas)}</b><small>Despesas</small></div><div><b class="${lucro >= 0 ? 't-verde' : 't-vermelho'}">${fmtCurto(lucro)}</b><small>Lucro · ${fmtPct(r.receita ? lucro / r.receita : 0)}</small></div></div>
       <div class="neg-op">${M.operacional().map(([k, v]) => `<span>${k}: <b>${v}</b></span>`).join('')}<span>A receber: <b>${fmtCurto(r.porReceber)}</b></span></div></div>`;
   }).join('');
-  return cabecalho(`${saud()}, ${esc(u.nome.split(' ')[0])}`, `Visão geral do grupo ${esc(db.empresa.nome)} — ${per.nome.toLowerCase()} (${fmtData(de)} a ${fmtData(ate)})`, `<div class="filtros" style="padding:0;border:0">${per.html}</div>`)
+  return cabecalho('Visão geral do grupo', `${per.nome} (${fmtData(de)} a ${fmtData(ate)})`, `<div class="filtros" style="padding:0;border:0">${per.html}</div>`)
     + `<div class="grelha g4">
       ${kpi('Receita do grupo', fmtCurto(tot.receita), fmtMT(tot.receita), 'receita', 'verde')}
       ${kpi('Despesas do grupo', fmtCurto(tot.despesas), fmtMT(tot.despesas), 'dinheiro', 'ambar')}
@@ -498,18 +520,17 @@ PG.semacesso = () => cabecalho('Sem negócios', 'A sua conta não tem acesso a n
 /* ==================================================================
    ECRÃS INICIAIS — login e assistente de configuração
    ================================================================== */
-const ARTE = `<svg class="tijolos" width="520" height="380" viewBox="0 0 520 380" fill="none" stroke="#fff" stroke-width="3">${Array.from({ length: 7 }, (_, r) => Array.from({ length: 5 }, (_, c) => `<rect x="${c * 110 + (r % 2 ? 55 : 0)}" y="${r * 55}" width="100" height="45" rx="3"/>`).join('')).join('')}</svg>`;
-function ladoArte(titulo, texto, rodape = '') {
-  return `<div class="login-arte"><div style="display:flex;gap:10px;align-items:center"><div class="marca-icone grupo">${ic('grupo', 18)}</div><b style="font-size:16px">${APP.nome}</b></div>
-    <div><h1>${titulo}</h1><p>${texto}</p><div style="display:flex;gap:10px;margin-top:22px">${ORDEM_MOD.map(m => `<div style="display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.08);border-radius:8px;padding:8px 12px;font-size:13px"><span class="ponto ${m}" style="width:24px;height:24px;border-radius:6px;display:grid;place-items:center">${ic(MODULOS[m].icone, 14)}</span>${esc(db ? nomeNeg(m) : MODULOS[m].nomePadrao)}</div>`).join('')}</div></div>
-    <div style="font-size:12.5px;color:#8fa1b3">${rodape}</div>${ARTE}</div>`;
+function ladoArte(titulo, texto) {
+  return `<div class="login-arte"><div style="display:flex;gap:11px;align-items:center"><div class="marca-icone">HD</div><b style="font-size:15px;font-weight:600">${APP.nome}</b></div>
+    <div><h1>${titulo}</h1><p>${texto}</p><div class="negs">${ORDEM_MOD.map(m => `<div><i style="background:${COR_NEG[m]}"></i>${esc(db ? nomeNeg(m) : MODULOS[m].nomePadrao)}</div>`).join('')}</div></div>
+    <div class="rod"><span>${db ? esc(db.empresa.nome) : 'HD Serviços'}</span><span>Versão ${APP.versao} · funciona sem internet</span></div></div>`;
 }
 function ecraLogin() {
-  return `<div class="login">${ladoArte('Gestão do grupo — num só lugar.', 'Fábrica de blocos e pavê, frota de camiões, clientes e finanças. Entre uma vez e escolha o negócio. Funciona sem internet.', esc(db.empresa.nome))}
+  return `<div class="login">${ladoArte('O grupo inteiro.<br><em>Num só sistema.</em>', 'Produção de blocos, frota de camiões, clientes e finanças. Entre uma vez e escolha onde quer trabalhar.')}
     <div class="login-form"><form id="f-login" autocomplete="off"><h2>Entrar</h2><div class="t-suave">${esc(db.empresa.nome)}</div><div id="l-erro"></div>
     <div class="campo"><label>Utilizador</label><input id="l-user" name="u"></div><div class="campo"><label>Palavra-passe</label><input id="l-pass" type="password" name="p"></div>
-    <label style="display:flex;gap:7px;align-items:center;margin-top:12px;font-size:13px"><input type="checkbox" id="l-lembrar"> Manter sessão neste computador</label>
-    <button class="btn pri" type="submit">Entrar</button>${db.demo ? `<div class="dica"><b>Dados de demonstração</b><br>Administrador: <code>admin</code> / <code>admin123</code><br>Gestor da fábrica: <code>ana</code> / <code>gestor123</code><br>Operador: <code>operador</code> / <code>1234</code></div>` : ''}</form></div></div>`;
+    <label style="display:flex;gap:8px;align-items:center;margin-top:14px;font-size:13px;color:var(--tinta-media)"><input type="checkbox" id="l-lembrar"> Manter sessão neste computador</label>
+    <button class="btn pri" type="submit">Entrar</button>${db.demo ? `<div class="dica"><b style="color:var(--tinta-media);font-weight:500">Contas de demonstração</b><br>Administrador <code>admin</code> / <code>admin123</code><br>Gestor da fábrica <code>ana</code> / <code>gestor123</code><br>Operador <code>operador</code> / <code>1234</code></div>` : ''}</form></div></div>`;
 }
 let passoAssist = 1; const dadosAssist = {};
 function ecraAssistente() {
@@ -529,7 +550,7 @@ function ecraAssistente() {
     <div class="campo"><label>Confirmar palavra-passe *</label><input name="senha2" type="password"></div>
     <div class="alerta c-ambar mt">${ic('alerta', 16)}<span><b>Guarde bem esta palavra-passe.</b> O programa funciona sem internet, por isso não há recuperação por email.</span></div>
     <label style="display:flex;gap:7px;align-items:center;margin-top:10px;font-size:13px"><input type="checkbox" name="demo"> Carregar dados de demonstração (para experimentar)</label>`;
-  return `<div class="login">${ladoArte('Bem-vindo.', 'Vamos configurar o sistema do grupo em 2 minutos. Os dados ficam guardados neste computador e o sistema funciona sem internet.')}
+  return `<div class="login">${ladoArte('Bem-vindo.<br><em>Vamos começar.</em>', 'Configure o sistema do grupo em 2 minutos. Os dados ficam guardados neste computador e o sistema funciona sem internet.')}
     <div class="login-form"><form id="f-assistente" autocomplete="off" style="width:min(440px,100%)">${corpo}
     <div style="display:flex;gap:8px;margin-top:20px">${p > 1 ? `<button class="btn" type="button" data-acc="assist-voltar" style="width:auto;margin:0">${ic('voltar', 15)}Voltar</button>` : ''}<button class="btn pri" type="submit" style="margin:0;flex:1">${p < 3 ? 'Continuar' : 'Concluir'}</button></div></form></div></div>`;
 }

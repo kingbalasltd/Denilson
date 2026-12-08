@@ -264,8 +264,8 @@ PF.painel = () => {
   const somaTipo = (d, tipo) => soma(db.producao.filter(p => p.data === d && porId('produtos', p.produtoId)?.tipo === tipo), p => p.qtd);
   const meses = ultimosMeses(5);
   const prods = db.produtos.filter(p => p.activo !== false);
-  return cabecalho(`${saud()}, ${esc(u.nome.split(' ')[0])}`, 'Resumo da fábrica nos últimos 30 dias.',
-    btn(ic('mais', 15) + 'Registar produção', 'nova-producao') + btn(ic('mais', 15) + 'Nova encomenda', 'nova-encomenda') + btn(ic('mais', 15) + 'Nova entrega', 'nova-entrega') + btn(ic('mais', 15) + 'Entrada de matéria-prima', 'nova-entrada') + btn(ic('mais', 15) + 'Nova despesa', 'nova-despesa'))
+  return cabecalho('Painel', 'Últimos 30 dias',
+    btn(ic('camiao', 15) + 'Entrega', 'nova-entrega') + btn(ic('caixa', 15) + 'Encomenda', 'nova-encomenda') + btnPri('Registar produção', 'nova-producao') + btn(ic('mais', 15) + 'Nova despesa', 'nova-despesa'))
     + `<div class="grelha g4">
       ${kpi('Vendas (30 dias)', fmtCurto(vendas), fmtMT(vendas), 'carteira', 'verde')}
       ${kpi('Despesas (30 dias)', fmtCurto(desp), fmtMT(desp), 'dinheiro', 'ambar')}
@@ -281,11 +281,11 @@ PF.painel = () => {
       ${kpi('Máquinas', `${maqOk}/${db.maquinas.length}`, 'operacionais', 'cog', maqOk === db.maquinas.length ? 'verde' : 'ambar')}
     </div>
     <div class="grelha mt" style="grid-template-columns:2fr 1fr">
-      ${painel('Produção diária', 'Últimos 14 dias, em unidades', grafBarras({ labels: dias.map(d => fmtData(d).slice(0, 5)), series: [{ nome: 'Blocos', cor: '#b85a16', valores: dias.map(d => somaTipo(d, 'Bloco')) }, { nome: 'Pavê', cor: '#2c6db0', valores: dias.map(d => somaTipo(d, 'Pavê')) }], empilhado: true }))}
+      ${painel('Produção diária', 'Últimos 14 dias, em unidades', grafBarras({ labels: dias.map(d => fmtData(d).slice(0, 5)), series: [{ nome: 'Blocos', cor: '#f47230', valores: dias.map(d => somaTipo(d, 'Bloco')) }, { nome: 'Pavê', cor: '#257de0', valores: dias.map(d => somaTipo(d, 'Pavê')) }], empilhado: true }))}
       ${painel('Alertas', alertas.length ? alertas.length + ' assunto(s) a ver' : 'Tudo em ordem', alertas.map(a => `<a class="alerta c-${a.tipo}" href="${a.link}" style="text-decoration:none">${ic(a.tipo === 'azul' ? 'info' : 'alerta', 16)}<span>${esc(a.txt)}</span></a>`).join('') || `<div class="alerta c-verde">${ic('ok', 16)}Sem alertas.</div>`)}
     </div>
     <div class="grelha mt" style="grid-template-columns:2fr 1fr">
-      ${painel('Vendas e despesas', 'Últimos 5 meses', grafBarras({ labels: meses.map(fmtMes), series: [{ nome: 'Vendas', cor: '#1a7f4b', valores: meses.map(x => calc.vendasPeriodo(x + '-01', fimMes(x))) }, { nome: 'Despesas', cor: '#c98a2b', valores: meses.map(x => calc.despesasPeriodo(x + '-01', fimMes(x))) }] }))}
+      ${painel('Vendas e despesas', 'Últimos 5 meses', grafBarras({ labels: meses.map(fmtMes), series: [{ nome: 'Vendas', cor: '#00b894', valores: meses.map(x => calc.vendasPeriodo(x + '-01', fimMes(x))) }, { nome: 'Despesas', cor: '#f47230', valores: meses.map(x => calc.despesasPeriodo(x + '-01', fimMes(x))) }] }))}
       ${painel('Produção por produto', 'Últimos 30 dias', grafDonut(prods.map((p, i) => ({ nome: p.nome, valor: calc.producaoPeriodo(ini, t, p.id), cor: CORES_PROD[i % 7] })), fmtCurto(prodMes), 'unidades'))}
     </div>
     <div class="mt">${painel('Últimas encomendas', '', tabelaEncomendas(db.encomendas.slice(-6).reverse(), true), `<a class="btn peq" href="#/f/encomendas">Ver todas</a>`, true)}</div>`;
@@ -295,7 +295,7 @@ function painelOperador() {
   const u = eu(), t = hoje();
   const prods = db.produtos.filter(p => p.activo !== false);
   const pendentes = db.encomendas.filter(e => ['Pendente', 'Pronta', 'Entregue parcial'].includes(calc.estadoEntrega(e)));
-  return cabecalho(`${saud()}, ${esc(u.nome.split(' ')[0])}`, 'O que precisa de registar hoje.',
+  return cabecalho('Hoje na fábrica', 'O que precisa de registar hoje.',
     btnPri('Registar produção', 'nova-producao') + btn(ic('pausa', 15) + 'Registar paragem', 'nova-paragem') + btn(ic('camiao', 15) + 'Registar entrega', 'nova-entrega'))
     + `<div class="grelha g3">${prods.slice(0, 3).map((p, i) => kpi('Hoje · ' + esc(p.nome), fmtQ(calc.producaoPeriodo(t, t, p.id)), 'unidades produzidas', 'tijolo', ['pri', 'azul', 'verde'][i])).join('')}</div>
     <div class="grelha g2 mt">
@@ -346,7 +346,7 @@ PF.maquinas = () => {
     }).join('')}</div>
     <div class="grelha mt" style="grid-template-columns:2fr 1fr">
       ${painel('Paragens', 'Últimos 30 dias', `<div class="tabela-wrap"><table><thead><tr><th>Data</th><th>Máquina</th><th>Motivo</th><th class="num">Tempo</th><th></th></tr></thead><tbody>${par.map(p => `<tr><td>${fmtData(p.data)}<div class="l2">${esc(p.turno || '')}</div></td><td>${esc(nomeMaq(p.maquinaId))}</td><td>${esc(p.motivo)}${p.notas ? `<div class="l2">${esc(p.notas)}</div>` : ''}</td><td class="num">${fmtQ(p.minutos)} min</td>${accLinha('paragens', p.id)}</tr>`).join('') || '<tr><td colspan="5" class="vazio">Sem paragens. 👌</td></tr>'}</tbody></table></div>`, '', true)}
-      ${painel('Tempo parado por motivo', 'Últimos 30 dias (minutos)', barrasLista(Object.entries(motivos).sort((a, b) => b[1] - a[1]).map(([nome, valor]) => ({ nome, valor, cor: '#c98a2b' })), v => fmtQ(v) + ' min'))}
+      ${painel('Tempo parado por motivo', 'Últimos 30 dias (minutos)', barrasLista(Object.entries(motivos).sort((a, b) => b[1] - a[1]).map(([nome, valor]) => ({ nome, valor, cor: '#f47230' })), v => fmtQ(v) + ' min'))}
     </div>
     <div class="mt">${painel('Manutenções', 'Preventivas e correctivas', `<div class="tabela-wrap"><table><thead><tr><th>Data</th><th>Máquina</th><th>Tipo</th><th>Descrição</th><th>Oficina / técnico</th>${din ? '<th class="num">Custo</th>' : ''}<th>Estado</th><th></th></tr></thead><tbody>${mans.map(m => `<tr><td>${fmtData(m.data)}</td><td>${esc(nomeMaq(m.maquinaId))}</td><td>${esc(m.tipo)}</td><td>${esc(m.descricao)}</td><td>${esc(m.fornecedor || '')}</td>${din ? `<td class="num">${fmtMT(m.custo)}</td>` : ''}<td>${etq(m.estado)}</td>${din ? accLinha('manutencoes', m.id, m.estado !== 'Concluída' ? btn('Concluir', 'concluir-manutencao', `data-id="${m.id}"`, 'peq') : '') : '<td></td>'}</tr>`).join('') || '<tr><td colspan="8" class="vazio">Sem manutenções.</td></tr>'}</tbody></table></div>`, '', true)}</div>`;
 };
@@ -458,7 +458,7 @@ PF.financeiro = () => {
   const P = 'financeiro', per = periodoSel(P), { de, ate } = per;
   const vendas = calc.vendasPeriodo(de, ate), rec = calc.recebidoPeriodo(de, ate), desp = calc.despesasPeriodo(de, ate), lucro = vendas - desp;
   const meses = ultimosMeses(5);
-  const cats = CATEG_DESPESA.map((c, i) => ({ nome: c, valor: soma(db.despesas.filter(d => d.categoria === c && d.data >= de && d.data <= ate), d => d.valor), cor: ['#b85a16', '#2c6db0', '#c98a2b', '#5b3fa8', '#1a7f4b', '#48586a', '#0f8a8a', '#8a4b2c', '#b3261e', '#98a3ad'][i] })).filter(x => x.valor > 0).sort((a, b) => b.valor - a.valor);
+  const cats = CATEG_DESPESA.map((c, i) => ({ nome: c, valor: soma(db.despesas.filter(d => d.categoria === c && d.data >= de && d.data <= ate), d => d.valor), cor: CORES[i % CORES.length] })).filter(x => x.valor > 0).sort((a, b) => b.valor - a.valor);
   const prods = db.produtos.map(p => {
     const v = calc.vendidoProduto(p.id, de, ate), cm = calc.custoMateriasUnit(p.id), ct = calc.custoUnit(p.id, mesDe(ate));
     return { p, q: v.q, receita: v.v, cMat: cm * v.q, cInd: (ct - cm) * v.q, lucro: v.v - ct * v.q };
@@ -466,7 +466,7 @@ PF.financeiro = () => {
   return cabecalho('Resumo financeiro', `${per.nome}: ${fmtData(de)} a ${fmtData(ate)}`, `<div class="filtros" style="padding:0;border:0">${per.html}</div>`)
     + `<div class="grelha" style="grid-template-columns:repeat(5,1fr)">${kpi('Vendas', fmtCurto(vendas), fmtMT(vendas), 'carrinho', 'verde')}${kpi('Recebido', fmtCurto(rec), fmtMT(rec), 'carteira', 'azul')}${kpi('Despesas', fmtCurto(desp), fmtMT(desp), 'dinheiro', 'ambar')}${kpi('Lucro', fmtCurto(lucro), 'Margem ' + fmtPct(vendas ? lucro / vendas : 0), 'tendencia', lucro >= 0 ? 'verde' : 'vermelho', lucro >= 0 ? 't-verde' : 't-vermelho')}${kpi('A receber', fmtCurto(calc.porReceber()), 'total em dívida', 'relogio', 'roxo')}</div>
     <div class="grelha mt" style="grid-template-columns:2fr 1fr">
-      ${painel('Vendas, despesas e lucro', 'Últimos 5 meses', grafBarras({ labels: meses.map(fmtMes), series: [{ nome: 'Vendas', cor: '#1a7f4b', valores: meses.map(x => calc.vendasPeriodo(x + '-01', fimMes(x))) }, { nome: 'Despesas', cor: '#c98a2b', valores: meses.map(x => calc.despesasPeriodo(x + '-01', fimMes(x))) }, { nome: 'Lucro', cor: '#2c6db0', valores: meses.map(x => calc.vendasPeriodo(x + '-01', fimMes(x)) - calc.despesasPeriodo(x + '-01', fimMes(x))) }] }))}
+      ${painel('Vendas, despesas e lucro', 'Últimos 5 meses', grafBarras({ labels: meses.map(fmtMes), series: [{ nome: 'Vendas', cor: '#00b894', valores: meses.map(x => calc.vendasPeriodo(x + '-01', fimMes(x))) }, { nome: 'Despesas', cor: '#f47230', valores: meses.map(x => calc.despesasPeriodo(x + '-01', fimMes(x))) }, { nome: 'Lucro', cor: '#257de0', valores: meses.map(x => calc.vendasPeriodo(x + '-01', fimMes(x)) - calc.despesasPeriodo(x + '-01', fimMes(x))) }] }))}
       ${painel('Despesas por categoria', per.nome, barrasLista(cats))}
     </div>
     <div class="mt">${painel('Lucro por produto', 'Unidades vendidas no período × (preço − custo por unidade)', `<div class="tabela-wrap"><table><thead><tr><th>Produto</th><th class="num">Unidades vendidas</th><th class="num">Receita</th><th class="num">Custo matérias</th><th class="num">Custos indirectos</th><th class="num">Lucro</th><th class="num">Margem</th></tr></thead><tbody>
