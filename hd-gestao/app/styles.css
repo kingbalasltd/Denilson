@@ -256,8 +256,8 @@ a.alerta:hover span{text-decoration:underline;text-decoration-color:var(--linha-
 .porta h2{font:600 28px/1.1 var(--num);letter-spacing:-.03em;margin-top:14px;max-width:320px}
 .porta .desc{color:var(--tinta-suave);margin-top:8px;font-size:13.5px;max-width:330px}
 .porta .ilu{flex:1;display:grid;place-items:center;margin:8px -26px;min-height:150px}
-.porta .ilu svg{width:100%;max-width:340px;height:auto;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
-.porta:hover .ilu svg{transform:scale(1.035)}
+.porta .ilu svg,.porta .ilu img{width:100%;max-width:340px;height:auto;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.porta:hover .ilu svg,.porta:hover .ilu img{transform:scale(1.035)}
 .porta .nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha-suave);padding-top:16px}
 .porta .nums div{padding-right:10px}
 .porta .nums b{display:block;font:600 21px/1.15 var(--num);letter-spacing:-.02em;font-variant-numeric:tabular-nums}

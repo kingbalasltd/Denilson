@@ -788,7 +788,7 @@ MODULOS.f = {
     const t = hoje(), ini = somarDias(t, -29);
     const pend = db.encomendas.filter(e => !['Entregue', 'Cancelada'].includes(calc.estadoEntrega(e))).length;
     const maqOk = db.maquinas.filter(x => x.estado === 'Operacional').length;
-    return [['Produção (30 dias)', fmtQ(calc.producaoPeriodo(ini, t)) + ' un'], ['Encomendas por entregar', pend], ['Máquinas a trabalhar', `${maqOk}/${db.maquinas.length}`]];
+    return [['Produção (30 dias)', fmtQ(calc.producaoPeriodo(ini, t)) + ' un'], ['Encomendas abertas', pend], ['Máquinas a trabalhar', `${maqOk}/${db.maquinas.length}`]];
   },
   alertas: () => calc.alertas(),
   cliente(id, de, ate) {
