@@ -527,7 +527,7 @@ function ladoArte(titulo, texto) {
 }
 function ecraLogin() {
   return `<div class="login">${ladoArte('O grupo inteiro.<br><em>Num só sistema.</em>', 'Produção de blocos, frota de camiões, clientes e finanças. Entre uma vez e escolha onde quer trabalhar.')}
-    <div class="login-form"><form id="f-login" autocomplete="off"><h2>Entrar</h2><div class="t-suave">${esc(db.empresa.nome)}</div><div id="l-erro"></div>
+    <div class="login-form"><form id="f-login" autocomplete="off"><img class="logo-movel" src="img/logo-cor.png" alt="HD Serviços"><h2>Entrar</h2><div class="t-suave">${esc(db.empresa.nome)}</div><div id="l-erro"></div>
     <div class="campo"><label>Utilizador</label><input id="l-user" name="u"></div><div class="campo"><label>Palavra-passe</label><input id="l-pass" type="password" name="p"></div>
     <label style="display:flex;gap:8px;align-items:center;margin-top:14px;font-size:13px;color:var(--tinta-media)"><input type="checkbox" id="l-lembrar"> Manter sessão neste computador</label>
     <button class="btn pri" type="submit">Entrar</button>${db.demo ? `<div class="dica"><b style="color:var(--tinta-media);font-weight:500">Contas de demonstração</b><br>Administrador <code>admin</code> / <code>admin123</code><br>Gestor da fábrica <code>ana</code> / <code>gestor123</code><br>Operador <code>operador</code> / <code>1234</code></div>` : ''}</form></div></div>`;

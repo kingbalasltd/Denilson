@@ -1,12 +1,12 @@
 /* HD Gestão — sistema visual v2
    Tipografia Inter (incluída, funciona offline). Superfícies neutras, linhas finas,
    cor reservada para identidade do negócio, dados e estado. */
-@font-face{font-family:"Inter";src:url(fonts/Inter-Regular.otf);font-weight:400}
-@font-face{font-family:"Inter";src:url(fonts/Inter-Medium.otf);font-weight:500}
-@font-face{font-family:"Inter";src:url(fonts/Inter-SemiBold.otf);font-weight:600}
-@font-face{font-family:"Inter";src:url(fonts/Inter-Bold.otf);font-weight:700}
-@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-SemiBold.otf);font-weight:600}
-@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-Bold.otf);font-weight:700}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Regular.woff2) format('woff2');font-weight:400}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Medium.woff2) format('woff2');font-weight:500}
+@font-face{font-family:"Inter";src:url(fonts/Inter-SemiBold.woff2) format('woff2');font-weight:600}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Bold.woff2) format('woff2');font-weight:700}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-SemiBold.woff2) format('woff2');font-weight:600}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-Bold.woff2) format('woff2');font-weight:700}
 
 :root{
   /* tinta e superfícies */
@@ -223,6 +223,7 @@ a.alerta:hover span{text-decoration:underline;text-decoration-color:var(--linha-
 .login-arte{background:#0f1114;color:#fff;padding:44px 56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
 .login-arte::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 60%,#000 10%,transparent 70%)}
 .login-arte > *{position:relative}
+.logo-movel{display:none}
 .login-logo{display:flex;align-items:center;gap:16px}
 .login-logo img{height:76px;width:auto;display:block}
 .login-logo span{font-size:13px;color:#9aa0a8;font-weight:500;padding-left:16px;border-left:1px solid rgba(255,255,255,.14);line-height:1.3}
@@ -317,7 +318,7 @@ input[type=checkbox]{accent-color:var(--tinta)}
   .conteudo{padding:18px 14px 40px}
   .utilizador .nome,.utilizador .papel{display:none}
   .form{grid-template-columns:1fr}
-  .login{grid-template-columns:1fr}.login-arte{display:none}
+  .login{grid-template-columns:1fr}.login-arte{display:none}.logo-movel{display:block;height:84px;width:auto;margin:0 0 28px}
   .filtros input[type=search]{min-width:0;flex:1}
 }
 @media print{
