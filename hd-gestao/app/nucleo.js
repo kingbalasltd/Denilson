@@ -238,7 +238,7 @@ function barraLateral() {
   const M = MODULOS[mod];
   const activa = M?.alias?.[pag] || pag;
   const varios = opcoesEntrada(u).length > 1;
-  let h = `<aside class="lateral"><a class="marca" href="${varios ? '#/g/escolher' : '#/'}" title="Escolher o negócio"><div class="marca-icone">HD</div><div><div class="marca-nome">${esc(APP.nome)}</div><div class="marca-sub">${esc(db.empresa.nome)}</div></div></a>`;
+  let h = `<aside class="lateral"><a class="marca" href="${varios ? '#/g/escolher' : '#/'}" title="Escolher o negócio"><div class="marca-icone"><img src="img/marca.png" alt="HD Serviços"></div><div><div class="marca-nome">${esc(APP.nome)}</div><div class="marca-sub">${esc(db.empresa.nome)}</div></div></a>`;
   const ctx = M ? [mod, nomeNeg(mod), M.icone] : ['g', 'Visão geral do grupo', 'grupo'];
   h += `<a class="contexto" href="${varios ? '#/g/escolher' : '#/'}" ${varios ? '' : 'style="pointer-events:none"'}><span class="q ${ctx[0]}">${ic(ctx[2], 14)}</span><span><span class="n">${esc(ctx[1])}</span><small>${varios ? 'Mudar de negócio' : esc(db.empresa.nome)}</small></span>${varios ? `<span class="seta">${ic('setas', 15)}</span>` : ''}</a>`;
   h += '<nav class="nav">';
@@ -521,7 +521,7 @@ PG.semacesso = () => cabecalho('Sem negócios', 'A sua conta não tem acesso a n
    ECRÃS INICIAIS — login e assistente de configuração
    ================================================================== */
 function ladoArte(titulo, texto) {
-  return `<div class="login-arte"><div style="display:flex;gap:11px;align-items:center"><div class="marca-icone">HD</div><b style="font-size:15px;font-weight:600">${APP.nome}</b></div>
+  return `<div class="login-arte"><div class="login-logo"><img src="img/logo-branco.png" alt="HD Serviços"><span>${APP.nome}</span></div>
     <div><h1>${titulo}</h1><p>${texto}</p><div class="negs">${ORDEM_MOD.map(m => `<div><i style="background:${COR_NEG[m]}"></i>${esc(db ? nomeNeg(m) : MODULOS[m].nomePadrao)}</div>`).join('')}</div></div>
     <div class="rod"><span>${db ? esc(db.empresa.nome) : 'HD Serviços'}</span><span>Versão ${APP.versao} · funciona sem internet</span></div></div>`;
 }

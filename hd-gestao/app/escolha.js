@@ -27,7 +27,7 @@ function ecraEscolha() {
       const { tot } = resumoGrupo(d30, t);
       const nAl = modulosDe(u).reduce((n, x) => n + MODULOS[x].alertas().length, 0);
       titulo = 'Visão geral do grupo'; desc = 'Os negócios lado a lado: lucro, contas a receber, alertas e relatório consolidado.';
-      ilu = iluGrupo(); cor = '#15181c'; href = '#/g/inicio';
+      ilu = iluGrupo(); cor = '#183a5d'; href = '#/g/inicio';
       nums = [[fmtCurto(tot.lucro), 'lucro, 30 dias'], [fmtCurto(tot.porReceber), 'a receber'], [nAl, 'alertas']];
     } else {
       const M = MODULOS[m], op = M.operacional();
@@ -43,7 +43,7 @@ function ecraEscolha() {
       <div class="nums">${nums.map(([v, l]) => `<div><b>${esc(String(v))}</b><small>${esc(l)}</small></div>`).join('')}</div></a>`;
   }).join('');
   return `<div class="escolha">
-    <div class="escolha-topo"><div class="marca-icone">HD</div><div><div class="marca-nome">${esc(APP.nome)}</div><div class="marca-sub">${esc(db.empresa.nome)}</div></div>
+    <div class="escolha-topo"><div class="marca-icone"><img src="img/marca.png" alt="HD Serviços"></div><div><div class="marca-nome">${esc(APP.nome)}</div><div class="marca-sub">${esc(db.empresa.nome)}</div></div>
       <div class="utilizador"><div><div class="nome">${esc(u.nome)}</div><div class="papel">${PAPEIS[u.papel]}</div></div><div class="avatar">${esc(ini2)}</div><button class="icone-btn" title="Sair" data-acc="sair">${ic('sair', 18)}</button></div></div>
     <div class="escolha-corpo"><div class="data">${esc(dataTxt.charAt(0).toUpperCase() + dataTxt.slice(1))}</div><h1>${saud()}, ${esc(u.nome.split(' ')[0])}.<br><span>Onde vamos trabalhar hoje?</span></h1>
       <div class="portas" style="--n:${ops.length}">${portas}</div></div>
