@@ -183,10 +183,13 @@ IC.actualizar = IC.actualizar || '<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9
   const _desenhar = desenhar;
   desenhar = function () { if (!db && document.getElementById('f-ligar')) return; _desenhar(); sinc.pintar(); };
   const _criar = criarGrupo;
-  criarGrupo = async function (o) { await _criar(o); if (sinc.pendente) { db._sinc = sinc.novoEstado(sinc.pendente, sinc.pendente.nome); sinc.pendente = null; guardarDB(); } };
+  criarGrupo = async function (o) { if (sinc.pendente) o = Object.assign({}, o, { demo: false }); await _criar(o); if (sinc.pendente) { db._sinc = sinc.novoEstado(sinc.pendente, sinc.pendente.nome); sinc.pendente = null; guardarDB(); } };
   const _assist = ecraAssistente;
   ecraAssistente = function () {
-    const h = _assist(); if (passoAssist !== 1) return h;
+    let h = _assist();
+    // computador ligado à empresa: sem dados de demonstração (iriam para todos os computadores)
+    if (sinc.pendente) h = h.replace(/<label[^>]*><input type="checkbox" name="demo">[^<]*<\/label>/, '');
+    if (passoAssist !== 1) return h;
     const caixa = sinc.pendente
       ? `<div class="alerta c-verde mt">${ic('ok', 16)}<span>Ligado à empresa <b>${esc(sinc.pendente.grupo)}</b>. Este é o primeiro computador: configure o sistema. Os outros computadores recebem tudo ao ligar.</span></div>`
       : `<div class="ligar-caixa"><b>Já tem a empresa noutro computador?</b><span class="t-suave">Ou recebeu um código da empresa para ligar este computador?</span><button class="btn" type="button" data-acc="sinc-ecra-ligar">${ic('ligar', 15)}Ligar com o código da empresa</button></div>`;

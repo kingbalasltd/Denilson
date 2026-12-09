@@ -1,52 +1,86 @@
 ﻿===============================================================
-  HD Gestão 1.0.0
-  Gestão do grupo HD Serviços — funciona sem internet
+  HD Gestão 1.1.0
+  Gestão do grupo HD Serviços
   Fábrica de blocos e pavê  +  Transportes e frota
+  Funciona sem internet — e sincroniza entre computadores
 ===============================================================
 
 UM SÓ PROGRAMA PARA O GRUPO
 
-  Entra uma vez e escolhe o negócio no menu da esquerda:
-    - Visão geral do grupo (lucro, receitas e despesas dos
-      dois negócios juntos, alertas, melhores clientes)
+  Entra uma vez e escolhe o negócio:
+    - Visão geral do grupo
     - Fábrica de blocos e pavê
     - Transportes e frota
-  Os clientes são os mesmos nos dois negócios.
+  Pessoal (trabalhadores, descontos e salários) em cada
+  negócio. Os clientes são os mesmos nos dois negócios.
 
 
-COMO INSTALAR (2 minutos)
+VÁRIOS COMPUTADORES, OS MESMOS DADOS
 
-  1. Copie esta pasta inteira para o computador novo
-     (pen USB, disco externo ou rede).
+  Cada computador tem uma cópia completa dos dados e trabalha
+  SEM internet. Quando há internet, o programa envia o que foi
+  feito nesse computador e recebe o que foi feito nos outros
+  (sozinho, a cada 30 segundos).
 
-  2. Abra a pasta "Instalador" e faça duplo clique em
-     HDGestao_Setup_1.0.0.exe
+  No canto de cima aparece o estado:
+    • Sincronizado         — todos têm os mesmos dados
+    • Sem internet · 3 por enviar
+                           — pode continuar a trabalhar; envia
+                             quando a internet voltar
 
-  3. Se o Windows mostrar "O Windows protegeu o seu PC":
+  Para ligar os computadores precisa do CÓDIGO DA EMPRESA
+  (12 letras e números, ex.: ABCD-EFGH-JKLM). O código é
+  enviado em separado. NÃO o partilhe em grupos: quem tiver o
+  código e o programa pode receber os dados da empresa.
+
+
+COMO INSTALAR (2 minutos por computador)
+
+  1. Abra a pasta "Instalador" e faça duplo clique em
+     HDGestao_Setup_1.1.0.exe
+
+  2. Se o Windows mostrar "O Windows protegeu o seu PC":
      clique em "Mais informações" e depois em
      "Executar mesmo assim".
-     (Acontece porque o instalador ainda não tem assinatura
-     digital. O ficheiro é seguro.)
+     (O instalador ainda não tem assinatura digital.
+     O ficheiro é seguro.)
 
-  4. Siga o instalador e clique em "Instalar".
-
-  5. No fim fica no ambiente de trabalho o ícone
-     HD Gestão (letras HD brancas sobre fundo azul).
+  3. Siga o instalador e clique em "Instalar".
+     Fica no ambiente de trabalho o ícone HD Gestão.
 
 
-PRIMEIRA VEZ QUE ABRE
+PRIMEIRO COMPUTADOR (o do Denilson / escritório)
 
-  Aparece um assistente de 3 passos: dados do grupo,
-  negócios a gerir (fábrica e/ou transportes) e conta de
-  administrador.
+  1. Abra o HD Gestão (com internet).
+  2. Clique em "Ligar com o código da empresa".
+  3. Escreva o código da empresa e o nome do computador
+     (ex.: Escritório) e clique em Ligar.
+  4. Aparece "Ligado à empresa HD Serviços, Lda".
+     Preencha os 3 passos: dados da empresa, negócios e a
+     SUA conta de administrador (utilizador e palavra-passe).
+     >>> GUARDE BEM ESTA PALAVRA-PASSE.
+  5. Em Utilizadores, crie as contas da equipa. Cada conta
+     pode ver só a fábrica, só os transportes ou os dois.
+     O operador não vê valores em dinheiro.
 
-  >>> GUARDE BEM A PALAVRA-PASSE DO ADMINISTRADOR.
-      Como o programa funciona offline, não há recuperação
-      por email.
 
-  Depois crie as contas da equipa em Utilizadores. Cada
-  conta pode ver só a fábrica, só os transportes ou os dois.
-  O operador não vê valores em dinheiro.
+OUTROS COMPUTADORES
+
+  1. Instale e abra o HD Gestão (com internet).
+  2. "Ligar com o código da empresa" -> mesmo código ->
+     nome do computador (ex.: Fábrica, Transportes).
+  3. Recebe todos os dados e mostra o ecrã de entrada.
+     Cada pessoa entra com a conta que o administrador criou.
+
+  NÃO faça o assistente de 3 passos nos outros computadores —
+  esse é só para o primeiro.
+
+
+COMPUTADOR PERDIDO OU QUE JÁ NÃO É USADO
+
+  Definições e backup -> Vários computadores ->
+  Computadores ligados -> Desligar.
+  Esse computador deixa de receber e enviar dados.
 
 
 SE O INSTALADOR FOR BLOQUEADO PELO ANTIVÍRUS
@@ -59,25 +93,19 @@ SE O INSTALADOR FOR BLOQUEADO PELO ANTIVÍRUS
 REQUISITOS
 
   Windows 10 ou 11, 64 bits — 400 MB de disco — 4 GB de RAM
-  Não é necessária internet. Não é preciso ser administrador
-  do computador.
+  Internet só para ligar o computador a primeira vez e para
+  sincronizar. Não é preciso ser administrador do computador.
 
 
-BACKUPS — IMPORTANTE
+BACKUPS
 
-  Os dados ficam só neste computador. O programa guarda
-  sozinho uma cópia por dia (últimos 30 dias), mas no mesmo
-  disco. Faça um backup para uma pen pelo menos uma vez por
-  semana:
+  Os dados ficam em cada computador e no servidor da empresa.
+  O programa guarda também uma cópia por dia (últimos 30 dias).
+  Recomendado: um backup para uma pen uma vez por semana:
   Definições e backup -> Criar backup...
 
   Os dados ficam em %APPDATA%\HD Gestão
   (desinstalar o programa NÃO apaga os dados).
-
-
-GUIA COMPLETO, COM IMAGENS
-
-  Documentos\Guia-Instalacao-HD-Gestao.pdf
 
 
 SUPORTE

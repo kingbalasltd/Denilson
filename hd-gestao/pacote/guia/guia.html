@@ -3,151 +3,186 @@
 @page { size: A4; margin: 16mm 15mm 18mm; }
 body { font-family: "Segoe UI", Inter, Arial, sans-serif; color: #1d2633; font-size: 10.6pt; line-height: 1.5; margin: 0; }
 h1 { font-size: 24pt; margin: 0; color: #16304f; }
-h2 { font-size: 14pt; color: #16304f; border-bottom: 2px solid #d9a62e; padding-bottom: 4px; margin: 22px 0 10px; break-after: avoid; }
+h2 { font-size: 14pt; color: #16304f; border-bottom: 2px solid #1b4f86; padding-bottom: 4px; margin: 22px 0 10px; break-after: avoid; }
 h3 { font-size: 11.5pt; margin: 14px 0 6px; color: #16304f; break-after: avoid; }
-.capa { display: flex; align-items: center; gap: 18px; padding: 10px 0 18px; border-bottom: 1px solid #dde3ea; }
-.capa img { width: 74px; height: 74px; }
+.capa { display: flex; align-items: center; gap: 22px; padding: 10px 0 18px; border-bottom: 1px solid #dde3ea; }
+.capa img { height: 78px; }
 .sub { color: #5b6878; font-size: 11pt; }
 table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 10pt; break-inside: avoid; }
 th { text-align: left; background: #eef2f7; color: #16304f; padding: 6px 8px; font-weight: 600; }
 td { padding: 6px 8px; border-bottom: 1px solid #e4e8ee; vertical-align: top; }
 td:first-child { white-space: nowrap; }
+table.prob td:first-child { white-space: normal; width: 36%; font-weight: 600; }
 code { font-family: Consolas, monospace; background: #f1f3f6; padding: 1px 5px; border-radius: 3px; font-size: 9.5pt; }
 figure { margin: 10px 0 16px; break-inside: avoid; text-align: center; }
 figure img { width: 100%; border: 1px solid #d5dbe3; border-radius: 6px; }
+figure.peq img { width: 100%; border-radius: 4px; }
 figcaption { font-size: 9pt; color: #5b6878; margin-top: 4px; }
 .aviso { background: #fff5e0; border-left: 4px solid #d9a62e; padding: 9px 12px; margin: 10px 0; break-inside: avoid; }
+.info { background: #eaf2fb; border-left: 4px solid #1b4f86; padding: 9px 12px; margin: 10px 0; break-inside: avoid; }
 .perigo { background: #fdecea; border-left: 4px solid #b3261e; padding: 9px 12px; margin: 10px 0; break-inside: avoid; }
 ol, ul { padding-left: 20px; margin: 6px 0; } li { margin: 3px 0; }
 .quebra { break-before: page; }
 .lado { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .lado figure { margin: 4px 0 10px; }
+.passos { counter-reset: p; list-style: none; padding: 0; }
+.passos > li { counter-increment: p; position: relative; padding-left: 34px; margin: 8px 0; }
+.passos > li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: #16304f; color: #fff; font-weight: 700; font-size: 9.5pt; text-align: center; line-height: 22px; }
+.codigo { font-family: Consolas, monospace; font-size: 13pt; letter-spacing: .12em; background: #f1f3f6; padding: 2px 8px; border-radius: 4px; }
 </style></head><body>
 
-<div class="capa"><img src="../../build/icon.png"><div><h1>HD Gestão</h1><div class="sub">Guia de instalação e utilização · versão 1.0.0</div><div class="sub">Grupo HD Serviços — fábrica de blocos e pavê + transportes e frota</div></div></div>
-<p>Um só programa para gerir o grupo. Entra uma vez e escolhe o negócio: <b>Fábrica de blocos e pavê</b>, <b>Transportes e frota</b>, ou a <b>Visão geral do grupo</b>, com os dois negócios juntos. Funciona sem internet: todos os dados ficam guardados neste computador.</p>
+<div class="capa"><img src="../../app/img/logo-cor.png"><div><h1>HD Gestão</h1><div class="sub">Guia de instalação e utilização · versão 1.1.0</div><div class="sub">Grupo HD Serviços — fábrica de blocos e pavê + transportes e frota</div></div></div>
+<p>Um só programa para gerir o grupo. Entra uma vez e escolhe o negócio: <b>Fábrica de blocos e pavê</b>, <b>Transportes e frota</b>, ou a <b>Visão geral do grupo</b>, com os dois negócios juntos.</p>
+<p><b>Funciona sem internet e em vários computadores.</b> Cada computador tem uma cópia completa dos dados e trabalha normalmente sem internet. Quando há internet, o programa envia o que foi feito nesse computador e recebe o que foi feito nos outros — sozinho, a cada 30 segundos. Todos os computadores ficam com os mesmos dados.</p>
 
-<h2>1. O que vem nesta pasta</h2>
-<table><tr><th>Pasta / ficheiro</th><th>Para que serve</th></tr>
-<tr><td><code>Instalador\HDGestao_Setup_1.0.0.exe</code></td><td>Instalador. É o único ficheiro necessário para instalar</td></tr>
-<tr><td><code>Instalador\HDGestao-portatil.zip</code></td><td>Versão sem instalação, para o caso de o instalador ser bloqueado</td></tr>
-<tr><td><code>Documentos\Guia-Instalacao-HD-Gestao.pdf</code></td><td>Este guia</td></tr>
-<tr><td><code>LEIA-ME.txt</code></td><td>Resumo rápido dos passos</td></tr></table>
-<p>Não é preciso descarregar mais nada nem ter internet.</p>
+<h2>1. O que precisa</h2>
+<table><tr><th>O quê</th><th>Para que serve</th></tr>
+<tr><td><code>HDGestao_Setup_1.1.0.exe</code></td><td>O instalador. É o único ficheiro necessário para instalar</td></tr>
+<tr><td><code>HDGestao-portatil.zip</code></td><td>Versão sem instalação, para o caso de o instalador ser bloqueado</td></tr>
+<tr><td>Código da empresa</td><td>12 letras e números, por exemplo <span class="codigo">ABCD-EFGH-JKLM</span>. Liga cada computador à empresa. É enviado em separado</td></tr>
+<tr><td>Internet</td><td>Só no momento de ligar cada computador e depois para sincronizar. Pode ser o hotspot do telemóvel</td></tr></table>
+<div class="perigo"><b>O código da empresa é como uma chave.</b> Quem tiver o código e o programa pode receber os dados da empresa. Não o envie em grupos nem o deixe escrito à vista. Se o código for perdido ou partilhado por engano, peça um novo ao suporte: os computadores já ligados continuam a funcionar.</div>
 
 <h2>2. Requisitos do computador</h2>
 <table><tr><td>Sistema</td><td>Windows 10 ou Windows 11, 64 bits</td></tr>
-<tr><td>Espaço em disco</td><td>400 MB para a aplicação, mais espaço para os dados (normalmente poucos MB por ano)</td></tr>
+<tr><td>Espaço em disco</td><td>400 MB para o programa, mais espaço para os dados (normalmente poucos MB por ano)</td></tr>
 <tr><td>Memória</td><td>4 GB de RAM ou mais</td></tr>
-<tr><td>Internet</td><td>Não é necessária, nem para instalar nem para trabalhar</td></tr>
 <tr><td>Permissões</td><td>Não é preciso ser administrador do computador</td></tr></table>
 
-<h2>3. Instalar</h2>
-<ol>
-<li>Copie a pasta <b>HD Gestão - Instalação</b> para o computador (por pen USB, por exemplo).</li>
-<li>Abra a pasta <b>Instalador</b> e faça duplo clique em <code>HDGestao_Setup_1.0.0.exe</code>.</li>
-<li><b>Aviso do Windows:</b> como o instalador ainda não tem assinatura digital, o Windows pode mostrar "O Windows protegeu o seu PC". Carregue em <b>Mais informações</b> e depois em <b>Executar mesmo assim</b>.</li>
-<li>Carregue em <b>Seguinte</b>, confirme a pasta de instalação (a sugerida serve) e carregue em <b>Instalar</b>.</li>
-<li>No fim aparece no ambiente de trabalho o ícone <b>HD Gestão</b> (letras HD brancas sobre fundo azul). O mesmo atalho fica também no menu Iniciar.</li>
+<h2 class="quebra">3. Instalar (em cada computador)</h2>
+<ol class="passos">
+<li>Faça duplo clique em <code>HDGestao_Setup_1.1.0.exe</code>.</li>
+<li><b>Aviso do Windows:</b> como o instalador ainda não tem assinatura digital, o Windows pode mostrar "O Windows protegeu o seu PC". Carregue em <b>Mais informações</b> e depois em <b>Executar mesmo assim</b>. O ficheiro é seguro.</li>
+<li>Carregue em <b>Seguinte</b>, confirme a pasta (a sugerida serve) e carregue em <b>Instalar</b>.</li>
+<li>No fim aparece no ambiente de trabalho o ícone <b>HD Gestão</b>. O atalho fica também no menu Iniciar.</li>
 </ol>
-<p>A aplicação instala-se para o utilizador actual do Windows. Se outra pessoa usar o mesmo computador com outra conta do Windows, deve instalar também na conta dela.</p>
 <h3>Alternativa sem instalação</h3>
-<p>Se o instalador for bloqueado (por exemplo por um antivírus), use a versão portátil: extraia <code>HDGestao-portatil.zip</code> para uma pasta (por exemplo <code>C:\HD Gestao</code>) e abra <code>HD Gestao.exe</code>. Para ter o ícone no ambiente de trabalho: botão direito em <code>HD Gestao.exe</code> → Mostrar mais opções → Enviar para → Ambiente de trabalho (criar atalho).</p>
+<p>Se o instalador for bloqueado (por exemplo por um antivírus), extraia <code>HDGestao-portatil.zip</code> para uma pasta (por exemplo <code>C:\HD Gestao</code>) e abra <code>HD Gestao.exe</code>. Funciona igual. Para ter o ícone no ambiente de trabalho: botão direito em <code>HD Gestao.exe</code> → Mostrar mais opções → Enviar para → Ambiente de trabalho (criar atalho).</p>
 
-<h2>4. Primeira utilização</h2>
-<p>Ao abrir a aplicação pela primeira vez, aparece um assistente de 3 passos (menos de 2 minutos):</p>
-<ol>
-<li><b>Dados do grupo</b> — nome (HD Serviços, Lda), NUIT, telefone, cidade e província. Aparecem nos relatórios, guias e fichas impressas.</li>
-<li><b>Negócios do grupo</b> — marque os negócios a gerir (fábrica de blocos, transportes, ou os dois) e o nome de cada um.</li>
-<li><b>Conta de administrador</b> — o seu nome, nome de acesso e palavra-passe.</li>
+<h2 class="quebra">4. Primeiro computador — ligar e configurar</h2>
+<p>Faça isto <b>só uma vez</b>, no primeiro computador (normalmente o do administrador). Precisa de internet e do código da empresa.</p>
+<ol class="passos">
+<li>Abra o HD Gestão. Aparece o ecrã <b>Dados do grupo</b>. Por baixo, carregue em <b>Ligar com o código da empresa</b>.</li>
+<li>Escreva o <b>código da empresa</b> e o <b>nome deste computador</b> (por exemplo <i>Escritório</i> ou <i>Portátil Denilson</i>) e carregue em <b>Ligar</b>.</li>
+<li>Aparece <b>"Ligado à empresa HD Serviços, Lda"</b>. Este é o primeiro computador, por isso o programa pede para configurar o sistema.</li>
+<li>Preencha os 3 passos: <b>dados do grupo</b> (nome, NUIT, telefone, cidade), <b>negócios</b> (fábrica e transportes) e <b>a sua conta de administrador</b> (nome, utilizador e palavra-passe). Carregue em <b>Concluir</b>.</li>
+<li>No canto de cima aparece <b>Sincronizado</b>. Está pronto a usar.</li>
 </ol>
-<div class="lado"><figure><img src="img/assistente2.png"><figcaption>Passo 2 — negócios do grupo</figcaption></figure><figure><img src="img/assistente3.png"><figcaption>Passo 3 — conta de administrador</figcaption></figure></div>
-<div class="aviso"><b>Guarde bem esta palavra-passe.</b> Como a aplicação funciona offline, não há recuperação por email. Recomenda-se criar depois uma segunda conta de administrador.</div>
-<h3>Dados de demonstração</h3>
-<p>Se marcar <b>Criar dados de demonstração</b> no passo 3, a aplicação cria produtos, máquinas, encomendas, camiões, motoristas, viagens, abastecimentos e despesas de exemplo, para experimentar ou mostrar a outras pessoas. Para começar a trabalhar com os dados reais: <b>Definições e backup → Apagar todos os dados</b> e o assistente aparece de novo.</p>
+<div class="lado"><figure><img src="img/ligar1.png"><figcaption>1 — Ligar com o código da empresa</figcaption></figure><figure><img src="img/ligar2.png"><figcaption>2 — Código e nome do computador</figcaption></figure></div>
+<div class="lado"><figure><img src="img/ligar3.png"><figcaption>3 — Ligado. Configure o sistema</figcaption></figure><figure><img src="img/ligar4.png"><figcaption>4 — Conta do administrador</figcaption></figure></div>
+<div class="aviso"><b>Guarde bem a palavra-passe do administrador.</b> Não há recuperação por email. Recomenda-se criar depois uma segunda conta de administrador, para o caso de esquecer a primeira.</div>
 
-<h2>5. Como está organizado</h2>
-<p>No menu da esquerda, em <b>Negócios</b>, escolhe onde quer trabalhar. O menu por baixo muda conforme o negócio escolhido.</p>
+<h3>Sem internet no momento da instalação?</h3>
+<p>Pode começar a trabalhar na mesma: faça os 3 passos <b>sem</b> carregar em "Ligar com o código da empresa". Mais tarde, com internet, vá a <b>Definições e backup → Vários computadores</b>, escreva o código, o nome do computador e carregue em <b>Ligar este computador</b>. Tudo o que já registou é enviado para a empresa.</p>
+
+<h2>5. Outros computadores</h2>
+<ol class="passos">
+<li>Instale o HD Gestão (secção 3) e abra-o com internet.</li>
+<li>Carregue em <b>Ligar com o código da empresa</b>, escreva o <b>mesmo código</b> e o nome do computador (por exemplo <i>Fábrica</i>, <i>Transportes</i>).</li>
+<li>O programa recebe todos os dados da empresa e mostra o ecrã de entrada. Cada pessoa entra com a conta que o administrador criou (secção 11).</li>
+</ol>
+<figure style="width:58%;margin-left:auto;margin-right:auto"><img src="img/ligar-outro.png"><figcaption>Num computador novo, depois de ligar: os dados chegam e aparece o ecrã de entrada</figcaption></figure>
+<div class="perigo"><b>Nos outros computadores NÃO faça o assistente de 3 passos.</b> Use sempre "Ligar com o código da empresa". O assistente é só para o primeiro computador.</div>
+
+<h2 class="quebra">6. Vários computadores — como funciona</h2>
+<p>No canto de cima de todos os ecrãs aparece o estado da sincronização:</p>
+<figure class="peq"><img src="img/sinc-topo.png"><figcaption><b>Sincronizado · 10:30</b> — este computador tem os mesmos dados que os outros</figcaption></figure>
+<figure class="peq"><img src="img/sinc-topo-off.png"><figcaption><b>Sem internet · 2 por enviar</b> — pode continuar a trabalhar; as alterações são enviadas quando a internet voltar</figcaption></figure>
+<ul>
+<li><b>Sem internet, tudo funciona.</b> Pode registar produção, encomendas, viagens, despesas, etc. Mesmo que feche o programa ou desligue o computador, as alterações ficam guardadas e são enviadas quando houver internet.</li>
+<li><b>Com internet, é automático.</b> A cada 30 segundos o programa envia e recebe as alterações. Os ecrãs actualizam-se sozinhos. Se estiver a preencher um formulário, o programa espera que termine.</li>
+<li><b>Duas pessoas alteram o mesmo registo?</b> Fica a alteração mais recente.</li>
+<li><b>Números de documentos:</b> se dois computadores sem internet criarem uma encomenda com o mesmo número, ao sincronizar a mais recente recebe o número seguinte. Fica registado no Registo de actividade.</li>
+</ul>
+<h3>Definições e backup → Vários computadores</h3>
+<figure style="width:88%;margin-left:auto;margin-right:auto"><img src="img/sinc-painel.png"><figcaption>Empresa, nome deste computador, última sincronização e alterações por enviar</figcaption></figure>
+<ul>
+<li><b>Sincronizar agora</b> — envia e recebe já, sem esperar os 30 segundos.</li>
+<li><b>Computadores ligados</b> — lista dos computadores da empresa e quando sincronizaram pela última vez.</li>
+<li><b>Desligar este computador</b> — o computador deixa de enviar e receber (os dados ficam nele).</li>
+</ul>
+<figure style="width:56%;margin-left:auto;margin-right:auto"><img src="img/sinc-pcs.png"><figcaption>Computadores ligados. Desligue um computador perdido, roubado ou que já não é usado</figcaption></figure>
+
+<h2 class="quebra">7. Como está organizado</h2>
+<p>Depois de entrar, escolhe o negócio. No menu da esquerda pode mudar de negócio a qualquer momento.</p>
 <figure><img src="img/grupo.png"><figcaption>Visão geral do grupo — receitas, despesas e lucro dos dois negócios, com alertas de ambos</figcaption></figure>
 <table><tr><th>Área</th><th>O que tem</th></tr>
-<tr><td>Visão geral do grupo</td><td>Lucro do grupo e de cada negócio, receita por negócio mês a mês, contas a receber, alertas, melhores clientes. <b>Relatório consolidado</b> para imprimir, PDF ou Excel.</td></tr>
-<tr><td>Fábrica de blocos e pavê</td><td>Produção por turno, paragens, máquinas, matéria-prima e stock, produtos e custo por unidade, encomendas, entregas com guia de remessa, recebimentos, despesas e relatórios.</td></tr>
-<tr><td>Transportes e frota</td><td>Veículos, motoristas, documentos com aviso de validade, viagens com o lucro de cada uma, despacho, combustível e consumo, manutenções, receitas, despesas, pagamentos e relatórios.</td></tr>
+<tr><td>Visão geral do grupo</td><td>Lucro do grupo e de cada negócio, receita mês a mês, contas a receber, alertas, melhores clientes. <b>Relatório consolidado</b> para imprimir, PDF ou Excel.</td></tr>
+<tr><td>Fábrica de blocos e pavê</td><td>Produção por turno, paragens, máquinas, matéria-prima e stock, produtos e custo por unidade, encomendas, entregas com guia de remessa, recebimentos, despesas, pessoal e relatórios.</td></tr>
+<tr><td>Transportes e frota</td><td>Veículos, motoristas, documentos com aviso de validade, viagens com o lucro de cada uma, despacho, combustível e consumo, manutenções, receitas, despesas, pagamentos, pessoal e relatórios.</td></tr>
 <tr><td>Clientes</td><td>Os mesmos clientes nos dois negócios. Na ficha do cliente vê o que comprou na fábrica e o que transportou.</td></tr></table>
-<p>A barra de pesquisa no topo procura em tudo: clientes, encomendas, viagens, matrículas, motoristas.</p>
+<p>A barra de pesquisa no topo procura em tudo: clientes, encomendas, viagens, matrículas, motoristas, trabalhadores.</p>
 
-<h2>6. Fábrica de blocos e pavê — por onde começar</h2>
+<h2>8. Fábrica de blocos e pavê — por onde começar</h2>
 <ol>
-<li><b>Gestão → Produtos:</b> registe os blocos e pavês, com preço de venda e a receita (cimento, areia, pó de pedra por unidade).</li>
-<li><b>Produção → Matérias-primas:</b> registe o cimento, a areia e os outros materiais, com o stock actual e o stock mínimo.</li>
+<li><b>Produção → Produtos e stock:</b> registe os blocos e pavês, com preço de venda, a receita (cimento, areia, pó de pedra por unidade) e o <b>stock actual</b>.</li>
+<li><b>Produção → Matéria-prima:</b> registe o cimento, a areia e os outros materiais, com o stock actual e o stock mínimo.</li>
 <li><b>Produção → Máquinas:</b> registe as máquinas de blocos e a betoneira.</li>
-<li><b>Produção:</b> todos os dias, registe o que cada turno fabricou e as paragens. O stock de produto aumenta e o de matéria-prima desce sozinhos.</li>
-<li><b>Vendas → Encomendas e Entregas:</b> registe as encomendas dos clientes, as entregas (com guia de remessa para imprimir) e os pagamentos.</li>
+<li><b>Produção diária:</b> todos os dias, registe o que cada turno fabricou e as paragens. O stock de produto sobe e o de matéria-prima desce sozinhos.</li>
+<li><b>Vendas → Encomendas e Entregas:</b> registe as encomendas, as entregas (com guia de remessa para imprimir) e os pagamentos.</li>
 </ol>
 <figure><img src="img/fabrica.png"><figcaption>Painel da fábrica</figcaption></figure>
-<p>Se o grupo também tem os transportes activos, ao registar uma entrega pode escolher o camião e o motorista da frota.</p>
 
-<h2 class="quebra">7. Transportes e frota — por onde começar</h2>
+<h2 class="quebra">9. Transportes e frota — por onde começar</h2>
 <ol>
 <li><b>Frota → Veículos:</b> registe os camiões (matrícula, marca, capacidade, quilometragem).</li>
 <li><b>Frota → Motoristas:</b> registe os motoristas e a validade da carta de condução.</li>
-<li><b>Frota → Documentos:</b> registe seguros, inspecções, licenças e livretes com a data de validade — a aplicação avisa 30 dias antes de vencerem.</li>
-<li><b>Operações → Viagens → Nova viagem:</b> cliente, rota, camião, motorista e preço do frete. A receita do cliente é criada sozinha. Durante a viagem registe as despesas (portagens, alimentação…) e o combustível. Ao concluir, a aplicação mostra o lucro da viagem e o custo por km.</li>
-<li><b>Manutenção → Combustível:</b> registe cada abastecimento com o odómetro; a aplicação calcula o consumo de cada camião (litros por 100 km).</li>
-<li><b>Operações → Despacho:</b> veja onde está cada camião neste momento e as viagens planeadas.</li>
+<li><b>Frota → Documentos:</b> seguros, inspecções, licenças e livretes com a data de validade — o programa avisa 30 dias antes de vencerem.</li>
+<li><b>Operações → Viagens → Nova viagem:</b> cliente, rota, camião, motorista e preço do frete. Durante a viagem registe as despesas e o combustível. Ao concluir, o programa mostra o lucro da viagem e o custo por km.</li>
+<li><b>Manutenção → Combustível:</b> cada abastecimento com o odómetro; o programa calcula o consumo de cada camião.</li>
+<li><b>Operações → Despacho:</b> onde está cada camião e as viagens planeadas.</li>
 </ol>
 <figure><img src="img/viagem.png"><figcaption>Ficha de uma viagem, com o lucro calculado</figcaption></figure>
-<figure><img src="img/despacho.png"><figcaption>Quadro de despacho</figcaption></figure>
 
-<h2 class="quebra">8. Utilizadores e permissões</h2>
-<p>O administrador cria contas em <b>Sistema → Utilizadores → Novo utilizador</b>. Cada conta tem um perfil e os negócios a que tem acesso (só a fábrica, só os transportes, ou os dois):</p>
+<h2 class="quebra">10. Pessoal — trabalhadores, descontos e salários</h2>
+<p>Em cada negócio, no menu <b>Pessoal</b>:</p>
+<ul>
+<li><b>Trabalhadores:</b> nome, função, salário, contacto e data de admissão. Nos transportes, os motoristas aparecem também.</li>
+<li><b>Descontos:</b> alimentação, faltas, vales / adiantamentos, dívidas / empréstimos, danos e outros.
+  <ul><li><b>Faltas:</b> indique os dias; o valor é calculado sozinho (salário ÷ 26 × dias), mas pode escrever outro valor.</li>
+  <li><b>Dívidas e empréstimos:</b> podem ser divididos em prestações por vários meses (ex.: 9 000 em 3 meses = 3 000 por mês).</li>
+  <li><b>Dinheiro entregue:</b> num vale ou empréstimo, marque esta opção para registar também a saída de dinheiro nas despesas.</li></ul></li>
+<li><b>Salários:</b> a folha do mês com o salário base, cada tipo de desconto e o líquido a pagar. Pode pagar um trabalhador ou <b>Pagar todos</b> — o pagamento fica nas despesas (Salários). Imprima a folha, exporte para Excel e imprima o <b>recibo</b> de cada trabalhador para assinar.</li>
+</ul>
+<div class="info">Depois de pagar o salário de um mês, os descontos desse mês ficam fechados. Para corrigir, use <b>Anular</b> no pagamento e volte a pagar.</div>
+<div class="lado" style="align-items:start"><figure><img src="img/salarios.png"><figcaption>Folha de salários do mês</figcaption></figure><figure><img src="img/recibo.png"><figcaption>Recibo de salário para imprimir e assinar</figcaption></figure></div>
+
+<h2 class="quebra">11. Utilizadores e permissões</h2>
+<p>O administrador cria as contas da equipa em <b>Utilizadores → Novo utilizador</b>. As contas passam sozinhas para todos os computadores. Cada conta tem um perfil e os negócios a que tem acesso (só a fábrica, só os transportes, ou os dois):</p>
 <table><tr><th>Perfil</th><th>Pode usar</th></tr>
-<tr><td>Administrador</td><td>Tudo, em todos os negócios, incluindo utilizadores, definições e backup</td></tr>
+<tr><td>Administrador</td><td>Tudo, em todos os negócios, incluindo utilizadores, definições, backups e computadores ligados</td></tr>
 <tr><td>Gestor</td><td>Tudo nos negócios a que tem acesso, excepto gerir utilizadores</td></tr>
-<tr><td>Financeiro</td><td>Vendas e receitas, despesas, pagamentos, resumo financeiro, clientes e relatórios</td></tr>
+<tr><td>Financeiro</td><td>Vendas e receitas, despesas, pagamentos, pessoal e salários, clientes e relatórios</td></tr>
 <tr><td>Operador</td><td>O dia-a-dia: produção, máquinas, entregas, viagens, despacho, combustível, manutenção. <b>Não vê preços, custos, vendas nem lucros.</b></td></tr></table>
 <figure><img src="img/utilizadores.png"><figcaption>Utilizadores, com o perfil e os negócios de cada um</figcaption></figure>
 
-<h2 class="quebra">9. Backups — muito importante</h2>
-<p>Como os dados estão só neste computador, se o computador avariar ou for roubado, os dados perdem-se — a não ser que tenha um backup noutro sítio.</p>
+<h2>12. Backups</h2>
+<p>Com os computadores ligados, os dados ficam em <b>cada computador</b> e no <b>servidor da empresa</b>. Se um computador avariar ou for roubado: instale noutro, ligue com o código da empresa, e os dados voltam todos. (E desligue o computador perdido — secção 6.)</p>
 <ul>
-<li><b>Backup automático:</b> todos os dias a aplicação guarda sozinha uma cópia (guarda os últimos 30 dias). Isto protege contra erros, mas não contra avaria do computador.</li>
-<li><b>Backup manual:</b> em <b>Definições e backup → Criar backup…</b> escolha uma pen USB ou disco externo. É criado um ficheiro <code>.hdbackup</code> com todos os dados dos dois negócios.</li>
+<li><b>Backup automático:</b> todos os dias o programa guarda uma cópia em cada computador (últimos 30 dias).</li>
+<li><b>Backup manual:</b> <b>Definições e backup → Criar backup…</b> para uma pen USB. Recomendado uma vez por semana, por segurança extra.</li>
 </ul>
-<div class="aviso"><b>Recomendação:</b> faça um backup manual para uma pen pelo menos uma vez por semana e guarde a pen fora do escritório. A aplicação avisa na Visão geral quando o último backup tem mais de 7 dias.</div>
-<figure><img src="img/backup.png"><figcaption>Definições e backup</figcaption></figure>
-<h3>Restaurar</h3>
-<p><b>Definições e backup → Restaurar backup…</b> e escolha o ficheiro. A aplicação mostra de que empresa é o backup e pede confirmação. Antes de substituir, guarda automaticamente uma cópia dos dados actuais na pasta de backups.</p>
-<h3>Passar os dados para outro computador</h3>
-<ol>
-<li>No computador antigo: <b>Criar backup…</b> para uma pen.</li>
-<li>No computador novo: instale o HD Gestão e conclua o assistente (pode usar dados provisórios).</li>
-<li><b>Restaurar backup…</b> e escolha o ficheiro da pen.</li>
-<li>Entre com o utilizador e a palavra-passe do computador antigo.</li>
-</ol>
+<div class="aviso"><b>Restaurar um backup</b> num computador ligado substitui os dados em <b>todos</b> os computadores da empresa. O programa avisa antes. Use só se for mesmo necessário — em caso de dúvida, fale com o suporte.</div>
 
-<h2>10. Onde ficam os dados</h2>
-<p><code>%APPDATA%\HD Gestão\dados\</code></p>
-<table><tr><th>Ficheiro / pasta</th><th>Conteúdo</th></tr>
-<tr><td><code>hd-gestao.json</code></td><td>Os dados do grupo (os dois negócios)</td></tr>
-<tr><td><code>hd-gestao.json.anterior</code></td><td>A versão anterior, usada se o ficheiro principal se estragar (por exemplo, falta de luz)</td></tr>
-<tr><td><code>backups\</code></td><td>Backups automáticos diários e cópias de segurança antes de restaurar ou apagar</td></tr></table>
-<p>Pode abrir esta pasta em <b>Definições e backup → Abrir pasta dos dados</b>.</p>
+<h2>13. Onde ficam os dados</h2>
+<p><code>%APPDATA%\HD Gestão\dados\</code> — o ficheiro <code>hd-gestao.json</code> (os dados), a cópia anterior e a pasta <code>backups\</code>. Pode abrir esta pasta em <b>Definições e backup → Abrir pasta dos dados</b>.</p>
 
-<h2>11. Actualizar para uma versão nova</h2>
-<p>Feche o programa e execute o instalador da versão nova no mesmo computador. Os dados mantêm-se. Por precaução, faça um backup manual antes.</p>
+<h2>14. Actualizar e desinstalar</h2>
+<p><b>Versão nova:</b> feche o programa e execute o instalador novo no mesmo computador. Os dados e a ligação à empresa mantêm-se.</p>
+<p><b>Desinstalar:</b> Definições do Windows → Aplicações → HD Gestão → Desinstalar. A desinstalação <b>não apaga os dados</b>. Se o computador já não vai ser usado, desligue-o antes em <b>Computadores ligados</b>.</p>
 
-<h2>12. Desinstalar</h2>
-<p>Definições do Windows → Aplicações → HD Gestão → Desinstalar. A desinstalação <b>não apaga os dados</b> (a pasta acima mantém-se), para que uma reinstalação os recupere. Para apagar tudo, faça primeiro um backup e depois apague a pasta <code>%APPDATA%\HD Gestão</code>.</p>
-
-<h2>13. Problemas frequentes</h2>
-<table><tr><th>Problema</th><th>Solução</th></tr>
-<tr><td>"O Windows protegeu o seu PC"</td><td>Mais informações → Executar mesmo assim (ver secção 3)</td></tr>
-<tr><td>O antivírus bloqueia o instalador</td><td>Use a versão portátil (secção 3) ou peça ao responsável de informática para autorizar o ficheiro</td></tr>
+<h2 class="quebra">15. Problemas frequentes</h2>
+<table class="prob"><tr><th>Problema</th><th>Solução</th></tr>
+<tr><td>"O Windows protegeu o seu PC"</td><td>Mais informações → Executar mesmo assim (secção 3)</td></tr>
+<tr><td>O antivírus bloqueia o instalador</td><td>Use a versão portátil (secção 3)</td></tr>
+<tr><td>"Código errado"</td><td>Confira letra a letra. O código não tem a letra O nem o número 0, nem as letras I e L nem o número 1. Os tracinhos e as maiúsculas não importam</td></tr>
+<tr><td>"Sem ligação à internet" ao ligar</td><td>Ligue-se à internet (pode ser o hotspot do telemóvel) e tente de novo. Ou comece sem ligar (secção 4) e ligue depois</td></tr>
+<tr><td>"Sem internet · N por enviar" durante muito tempo</td><td>Verifique a internet. As alterações não se perdem: são enviadas quando houver ligação. Pode carregar em <b>Sincronizar agora</b></td></tr>
+<tr><td>"Computador desligado"</td><td>O administrador desligou este computador. Para voltar a ligá-lo, fale com o administrador</td></tr>
+<tr><td>Fiz o assistente de 3 passos num computador que devia ser ligado</td><td>Definições e backup → Vários computadores → escreva o código → Ligar este computador → confirme substituir os dados deste computador pelos da empresa</td></tr>
+<tr><td>Um dado não aparece no outro computador</td><td>Veja se os dois mostram <b>Sincronizado</b> em cima. Carregue em <b>Sincronizar agora</b> nos dois</td></tr>
 <tr><td>Esqueci a palavra-passe</td><td>Outro administrador pode definir uma nova em Utilizadores → Editar. Se for o único administrador, contacte o suporte</td></tr>
-<tr><td>Não vejo o ícone</td><td>Procure HD Gestão no menu Iniciar e arraste-o para o ambiente de trabalho</td></tr>
 <tr><td>Um funcionário não vê um negócio</td><td>Utilizadores → Editar → marque o negócio</td></tr>
-<tr><td>O PDF não abre</td><td>Precisa de um leitor de PDF (o Microsoft Edge serve)</td></tr>
-<tr><td>O Excel mostra acentos errados</td><td>Abra o ficheiro .csv com duplo clique (não pelo "Importar texto"). O ficheiro já vem preparado para o Excel</td></tr></table>
+<tr><td>O Excel mostra acentos errados</td><td>Abra o ficheiro .csv com duplo clique (não pelo "Importar texto")</td></tr></table>
 <p style="margin-top:18px"><b>Suporte:</b> KingBalas Ltd, Beira — WhatsApp +258 83 108 5097</p>
 </body></html>
