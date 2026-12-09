@@ -663,8 +663,8 @@ function formEncomenda(reg) {
         for (const i of reg.itens) if (calc.entregueItem(reg, i.produtoId) > (itens.find(x => x.produtoId === i.produtoId)?.qtd || 0)) return erroModal(`${nomeProd(i.produtoId)}: já foram entregues ${fmtQ(calc.entregueItem(reg, i.produtoId))} unidades.`);
         actualizar('encomendas', reg.id, v); auditar('Editou encomenda', reg.numero);
       } else {
-        const ano = v.data.slice(0, 4), n = db.encomendas.filter(x => x.numero.startsWith('EN' + ano)).length + 1;
-        const e2 = inserir('encomendas', Object.assign(v, { numero: `EN${ano}-${String(n).padStart(4, '0')}`, estado: 'Confirmada' }));
+        const ano = v.data.slice(0, 4);
+        const e2 = inserir('encomendas', Object.assign(v, { numero: proximoNumero('encomendas', `EN${ano}-`), estado: 'Confirmada' }));
         const ad = +f.adiant.value || 0;
         if (ad > calc.totalEncomenda(e2) + 0.01) { remover('encomendas', e2.id); return erroModal('O adiantamento é maior do que o total.'); }
         if (ad > 0) inserir('pagamentos', { data: v.data, encomendaId: e2.id, valor: ad, metodo: f.metodo.value, ref: 'Adiantamento' });
@@ -703,7 +703,7 @@ function formEntrega(encId) {
         if (i.qtd > falta) return erroModal(`${nomeProd(i.produtoId)}: só faltam ${fmtQ(falta)} unidades.`);
         if (i.qtd > calc.stockProduto(i.produtoId)) return erroModal(`${nomeProd(i.produtoId)}: só há ${fmtQ(calc.stockProduto(i.produtoId))} unidades em stock.`);
       }
-      const x = inserir('entregas', { numero: `GE-${String(db.entregas.length + 1).padStart(4, '0')}`, data: f.data.value, encomendaId: e.id, itens: itens.filter(i => i.qtd > 0), viatura: f.viatura.value, motorista: f.motorista.value, recebidoPor: f.recebidoPor.value, local: f.local.value, notas: f.notas.value });
+      const x = inserir('entregas', { numero: proximoNumero('entregas', 'GE-'), data: f.data.value, encomendaId: e.id, itens: itens.filter(i => i.qtd > 0), viatura: f.viatura.value, motorista: f.motorista.value, recebidoPor: f.recebidoPor.value, local: f.local.value, notas: f.notas.value });
       auditar('Entrega', `${x.numero} — ${e.numero}`);
       guardarDB(); fecharModal(); redesenhar(); toast(`Entrega ${x.numero} registada — stock actualizado`);
     } });

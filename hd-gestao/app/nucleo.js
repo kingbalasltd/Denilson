@@ -2,7 +2,7 @@
    Um só sistema para os negócios do grupo (fábrica de blocos e transportes). Funciona sem internet. */
 'use strict';
 
-const APP = { nome: 'HD Gestão', versao: '1.0.0', autor: 'KingBalas Ltd' };
+const APP = { nome: 'HD Gestão', versao: '1.1.0', autor: 'KingBalas Ltd' };
 const NATIVO = typeof window !== 'undefined' && !!window.hd;   // dentro do programa Windows (Electron)
 const CHAVE_DB = 'hd-gestao-db-v1';
 const CHAVE_SESSAO = 'hd-gestao-sessao';
@@ -83,10 +83,15 @@ async function carregarDB() {
   return db;
 }
 function guardarDB() {
+  const ligado = db?._sinc && typeof sinc !== 'undefined';
+  if (ligado) sinc.detectar();   // marca o que mudou, para enviar aos outros computadores
   const s = JSON.stringify(db);
   if (NATIVO) hd.guardar(s); else localStorage.setItem(CHAVE_DB, s);
+  if (ligado) sinc.agendar();
 }
-function novoId(t) { db.seq[t] = (db.seq[t] || 0) + 1; return db.seq[t]; }
+function novoId(t) { if (db._sinc?.disp && typeof sinc !== 'undefined') return sinc.novoId(); db.seq[t] = (db.seq[t] || 0) + 1; return db.seq[t]; }
+// próximo número de documento (ex.: EN2026-0007): o maior que já existe + 1
+function proximoNumero(t, prefixo, dig = 4) { const n = db[t].filter(x => x.numero?.startsWith(prefixo)).map(x => +x.numero.slice(prefixo.length) || 0).reduce((a, b) => Math.max(a, b), 0) + 1; return prefixo + String(n).padStart(dig, '0'); }
 function inserir(t, reg) { reg.id = novoId(t); reg.criado = reg.criado || new Date().toISOString(); db[t].push(reg); return reg; }
 function porId(t, id) { id = +id; return db[t].find(r => r.id === id); }
 function actualizar(t, id, campos) { const r = porId(t, id); Object.assign(r, campos); return r; }
@@ -231,7 +236,7 @@ function moldura() {
     <header class="topo">
       <button class="icone-btn menu-btn" data-acc="menu">${ic('menu', 20)}</button>
       <div class="pesquisa">${ic('pesquisa', 15)}<input id="pesquisa-global" placeholder="Pesquisar clientes, encomendas, viagens, veículos…" autocomplete="off"><div class="resultados" hidden></div></div>
-      <div class="utilizador"><div><div class="nome">${esc(u.nome)}</div><div class="papel">${PAPEIS[u.papel]}</div></div><div class="avatar">${esc(ini)}</div>
+      <div id="sinc-estado"></div><div class="utilizador"><div><div class="nome">${esc(u.nome)}</div><div class="papel">${PAPEIS[u.papel]}</div></div><div class="avatar">${esc(ini)}</div>
       <button class="icone-btn" title="Sair" data-acc="sair">${ic('sair', 18)}</button></div>
     </header><main class="conteudo"></main></div></div>`;
 }
@@ -260,7 +265,7 @@ function barraLateral() {
   }
   const sis = [['utilizadores', 'Utilizadores', 'utilizador'], ['definicoes', 'Definições e backup', 'definicoes']].filter(x => pode('g', x[0]));
   if (sis.length) { h += `<div class="grupo-nav">Sistema</div>`; for (const [id, nome, icone] of sis) h += item(`#/g/${id}`, nome, icone, mod === 'g' && pag === id); }
-  return h + `</nav><div class="rodape-lateral"><i></i>${NATIVO ? 'Dados guardados neste computador' : 'Modo de demonstração'}<span style="margin-left:auto">v${APP.versao}</span></div></aside>`;
+  return h + `</nav><div class="rodape-lateral"><i></i>${db.demo ? 'Modo de demonstração' : db._sinc ? 'Ligado: ' + esc(db._sinc.grupo) : NATIVO ? 'Dados guardados neste computador' : 'Dados guardados neste navegador'}<span style="margin-left:auto">v${APP.versao}</span></div></aside>`;
 }
 
 /* ---------- componentes ---------- */
@@ -742,7 +747,7 @@ Object.assign(ACC, {
   },
   backup: async () => {
     const nome = `backup-hd-gestao-${hoje()}.hdbackup`;
-    const r = await guardarFicheiro(JSON.stringify(db), nome, 'application/json');
+    const r = await guardarFicheiro(JSON.stringify(db, (k, v) => k === '_sinc' ? undefined : v), nome, 'application/json');
     if (r) { db.ultimoBackup = hoje(); auditar('Criou backup', r); guardarDB(); redesenhar(); }
   },
   restaurar: async () => { const txt = await hd.abrirBackup(); if (txt) restaurarTexto(txt); },
@@ -756,8 +761,8 @@ Object.assign(ACC, {
 function restaurarTexto(txt) {
   try {
     const x = JSON.parse(txt); if (!x.users || !x.empresa || !x.clientes) throw 0;
-    if (!confirm(`Substituir todos os dados pelos do backup de "${x.empresa.nome}"?`)) return;
-    db = x; completarDB(); guardarDB(); sessionStorage.clear(); localStorage.removeItem(CHAVE_SESSAO); location.hash = ''; location.reload();
+    if (!confirm(`Substituir todos os dados pelos do backup de "${x.empresa.nome}"?` + (db?._sinc ? '\n\nEste computador está ligado aos outros: os dados do backup vão substituir os dados em TODOS os computadores da empresa.' : ''))) return;
+    const ligacao = db?._sinc; db = x; delete db._sinc; if (ligacao) db._sinc = ligacao; completarDB(); guardarDB(); sessionStorage.clear(); localStorage.removeItem(CHAVE_SESSAO); location.hash = ''; location.reload();
   } catch { alert('Ficheiro de backup inválido.'); }
 }
 

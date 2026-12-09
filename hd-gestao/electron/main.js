@@ -1,5 +1,6 @@
 'use strict';
-// HD Gestão — processo principal (Electron). Guarda tudo num ficheiro JSON local; sem internet.
+// HD Gestão — processo principal (Electron). Guarda tudo num ficheiro JSON local; funciona sem internet
+// e, se o computador estiver ligado à empresa, sincroniza pela internet (ver app/sinc.js).
 const { app, BrowserWindow, ipcMain, dialog, shell, Menu } = require('electron');
 const path = require('path');
 const fs = require('fs');

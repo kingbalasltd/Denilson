@@ -5,7 +5,7 @@ SetCompressor /SOLID lzma
 !include "x64.nsh"
 
 !define NOME "HD Gestão"
-!define VERSAO "1.0.0"
+!define VERSAO "1.1.0"
 !define EMPRESA "KingBalas Ltd"
 !define EXE "HD Gestao.exe"
 !define CHAVE_UNINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\HDGestao"
