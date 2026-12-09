@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#16304f">
+<title>HD Gestão — Missão Instalação</title>
+<style>
+:root{--navy:#16304f;--blue:#1b4f86;--ok:#1f8a4c;--bad:#c0392b;--gold:#e0a526;--ink:#1d2633;--soft:#5b6878;--line:#dde3ea;--bg:#0e1d31}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);overscroll-behavior:none}
+button{font:inherit;cursor:pointer}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px 6px;color:#fff}
+.top .lvl{font-weight:700;font-size:14px;white-space:nowrap}
+.bar{flex:1;height:8px;background:#ffffff22;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#4fa3ff,#7fd3a0);width:0;transition:width .4s}
+.pts{font-weight:800;font-size:15px;color:var(--gold);min-width:56px;text-align:right}
+.lang{background:#ffffff1a;border:0;color:#fff;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:700}
+/* screen */
+.mon{margin:4px 10px 0;background:#2a3543;border-radius:14px 14px 6px 6px;padding:8px 8px 0;flex:1;min-height:0;display:flex;flex-direction:column;box-shadow:0 10px 30px #0007}
+.scr{flex:1;min-height:0;background:#cfd8e3;border-radius:6px 6px 0 0;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.task{height:30px;background:#1c2633;display:flex;align-items:center;gap:8px;padding:0 10px;flex:none}
+.task .w{width:14px;height:14px;display:grid;grid-template-columns:1fr 1fr;gap:1px}.task .w i{background:#58a6ff}
+.task .ap{width:18px;height:18px;border-radius:4px;background:#ffffff22}.task .ap.on{background:#ffffff;box-shadow:inset 0 -3px 0 #58a6ff}
+.task .h{margin-left:auto;color:#fff;font-size:11px}
+.base{height:10px;background:#3a4656;margin:0 -8px;border-radius:0 0 10px 10px}
+/* mission card */
+.card{background:#fff;margin:10px;border-radius:16px;padding:14px 16px 12px;box-shadow:0 6px 20px #0005;position:relative}
+.card .q{font-weight:800;font-size:17px;line-height:1.3;color:var(--navy)}
+.card .d{color:var(--soft);font-size:14px;margin-top:4px;line-height:1.4}
+.card .act{display:flex;gap:8px;margin-top:10px;align-items:center}
+.hint{border:1px solid var(--line);background:#f6f8fb;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--blue)}
+.mist{margin-left:auto;font-size:13px;color:var(--soft)}
+/* feedback toast */
+.toast{position:absolute;left:10px;right:10px;bottom:calc(100% + 8px);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;color:#fff;transform:translateY(10px);opacity:0;transition:.25s;pointer-events:none;line-height:1.35}
+.toast.show{transform:none;opacity:1}
+.toast.bad{background:var(--bad)}.toast.ok{background:var(--ok)}.toast.info{background:var(--blue)}
+/* generic window bits */
+.win{background:#fff;border-radius:6px;box-shadow:0 6px 24px #0004;overflow:hidden;font-size:12px}
+.wt{background:#eef1f5;padding:6px 9px;font-size:11px;display:flex;align-items:center;gap:6px;color:#333;border-bottom:1px solid #dde}
+.wt b{font-weight:600}.wt .x{margin-left:auto;color:#888}
+.btn{border:1px solid #b9c2cd;background:#f3f5f8;border-radius:4px;padding:6px 12px;font-size:12px;color:#222}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.lnk{background:none;border:0;padding:0;color:#fff;text-decoration:underline;font-size:12px}
+.tap{position:relative}
+.glow{animation:glow 1s infinite;z-index:3}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 #ffbf2f00}50%{box-shadow:0 0 0 6px #ffbf2fcc}}
+.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.pop{animation:pop .3s}
+@keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:none;opacity:1}}
+/* browser */
+.brw{display:flex;flex-direction:column;height:100%;background:#fff}
+.url{background:#eef1f5;padding:6px 8px;display:flex;gap:6px;align-items:center}
+.url span{flex:1;background:#fff;border-radius:12px;padding:4px 10px;font-size:10px;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg{flex:1;overflow:auto;background:#f3f5f8;padding:10px}
+.pg h4{margin:0 0 2px;font-size:14px}.pg .s{font-size:10px;color:#667;margin-bottom:8px}
+.dc{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 8px;margin-bottom:6px}
+.dc div{flex:1;min-width:0}.dc b{font-size:11px;display:block}.dc small{font-size:9px;color:#778}
+.dc .btn{font-size:10px;padding:5px 8px}
+.dl{position:absolute;right:8px;top:38px;width:78%;background:#fff;border-radius:8px;box-shadow:0 8px 28px #0005;padding:10px;font-size:11px}
+.dl .f{display:flex;gap:8px;align-items:center;border-radius:6px;padding:6px}
+.ico{width:26px;height:26px;border-radius:5px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:10px;flex:none}
+/* smartscreen */
+.ss{position:absolute;inset:0;background:#0b5cad;color:#fff;padding:16px 14px;display:flex;flex-direction:column;font-size:12px}
+.ss h3{font-weight:400;font-size:19px;margin:0 0 10px}
+.ss p{margin:0 0 10px;line-height:1.4}
+.ss .foot{margin-top:auto;display:flex;gap:8px;justify-content:flex-end}
+.ss .b{background:transparent;border:2px solid #fff;color:#fff;padding:6px 12px;font-size:12px}
+/* installer */
+.ins{position:absolute;left:6%;right:6%;top:8%;bottom:8%;display:flex;flex-direction:column}
+.ins .bd{flex:1;display:flex;min-height:0}
+.ins .side{width:30%;background:linear-gradient(180deg,var(--navy),var(--blue));display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.ins .mn{flex:1;padding:10px;font-size:11px;line-height:1.4;overflow:hidden}
+.ins .mn h5{margin:0 0 6px;font-size:13px}
+.ins .ft{border-top:1px solid #dde;padding:7px;display:flex;gap:6px;justify-content:flex-end;background:#f5f6f8}
+.path{border:1px solid #bbc;padding:5px;font-size:10px;margin:6px 0;background:#fff;word-break:break-all}
+.prog{height:12px;border:1px solid #9ab;background:#eee;margin:8px 0}.prog i{display:block;height:100%;width:0;background:#2e9b4e;transition:width .2s}
+/* app */
+.appw{position:absolute;inset:0;background:#f3f5f8;display:flex;flex-direction:column;font-size:11px}
+.ah{background:var(--navy);color:#fff;padding:7px 9px;display:flex;align-items:center;gap:7px}
+.ah b{font-size:12px}
+.pill{margin-left:auto;border-radius:12px;padding:3px 9px;font-size:10px;font-weight:700;border:0}
+.pill.a{background:#ffffff26;color:#fff}.pill.ok{background:#d7f2e1;color:#1f6d3e}
+.ab{flex:1;overflow:auto;padding:10px}
+.box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px}
+.box h6{margin:0 0 6px;font-size:12px;color:var(--navy)}
+.fld{margin-bottom:5px}.fld label{display:block;font-size:9px;color:#667}.fld div{border:1px solid #ccd;border-radius:4px;padding:4px 6px;background:#fff;min-height:22px;font-size:11px}
+.steps{display:flex;gap:4px;margin-bottom:6px}.steps i{flex:1;height:4px;border-radius:3px;background:#dde}.steps i.f{background:var(--blue)}
+.lig{border:1.5px dashed var(--blue);background:#eaf2fb;border-radius:8px;padding:8px;display:flex;align-items:center;gap:8px}
+.lig div{flex:1;font-size:10px;color:#345}
+.ban{background:#d7f2e1;color:#1f6d3e;border-radius:6px;padding:6px 8px;font-weight:600;margin-bottom:8px}
+.chk{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:7px;margin-bottom:5px;background:#fff}
+.chk .cb{width:16px;height:16px;border:2px solid var(--blue);border-radius:3px;flex:none;display:grid;place-items:center;color:#fff;font-size:11px}
+.chk.on .cb{background:var(--blue)}
+.warn{background:#fff5e0;border-left:3px solid #d9a62e;padding:5px 7px;font-size:10px;margin-top:6px}
+.tile{display:inline-block;border-radius:6px;padding:5px 7px;margin:3px 2px;border:1px solid #ccd;background:#fff;font-size:11px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:6px}.kpi div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:7px}.kpi b{display:block;font-size:13px;color:var(--navy)}
+/* code puzzle */
+.note{background:#fff59d;color:#4b3b00;transform:rotate(-2deg);padding:8px 10px;border-radius:2px;box-shadow:0 3px 8px #0003;font-family:"Segoe Print","Comic Sans MS",cursive;font-size:12px;width:max-content;margin:0 auto 10px}
+.note b{display:block;font-size:15px;letter-spacing:.08em;font-family:Consolas,monospace}
+.slots{display:flex;gap:4px;justify-content:center;align-items:center;margin:6px 0}
+.slot{width:56px;height:26px;border:1.5px dashed #9ab;border-radius:5px;display:grid;place-items:center;font-family:Consolas,monospace;font-weight:700;font-size:12px;background:#fff}
+.slot.f{border-style:solid;border-color:var(--ok);background:#eaf7ef}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
+.chip{font-family:Consolas,monospace;font-weight:700;font-size:13px;border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:6px;padding:6px 9px}
+.chip.used{opacity:.25;pointer-events:none}
+/* quiz + overlays */
+.full{position:absolute;inset:0;background:linear-gradient(180deg,#16304f,#0e1d31);color:#fff;display:flex;flex-direction:column;padding:16px;overflow:auto}
+.full h2{margin:0 0 6px;font-size:20px}
+.opt{display:block;width:100%;text-align:left;background:#ffffff12;border:1.5px solid #ffffff30;color:#fff;border-radius:12px;padding:12px 14px;margin-top:9px;font-size:14px;line-height:1.35}
+.opt.right{background:#1f8a4c;border-color:#1f8a4c}.opt.wrong{background:#c0392b;border-color:#c0392b}
+.big{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:800;background:var(--gold);color:#1a1200;margin-top:14px}
+.big.sec{background:#ffffff1c;color:#fff;font-weight:700;font-size:15px}
+.stars{font-size:44px;letter-spacing:6px;text-align:center;margin:6px 0}
+.stars .off{opacity:.2}
+.stat{display:flex;justify-content:space-around;text-align:center;margin:8px 0 4px}
+.stat b{display:block;font-size:22px;color:var(--gold)}.stat span{font-size:12px;opacity:.8}
+.cheat{background:#ffffff10;border-radius:12px;padding:10px 14px 8px;margin-top:12px;font-size:13px;line-height:1.5}
+.cheat ol{margin:4px 0 0;padding-left:20px}
+.logo{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#4fa3ff,#1b4f86);display:grid;place-items:center;font-weight:900;font-size:26px;margin:10px auto 8px;box-shadow:0 8px 24px #0006}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.conf i{position:absolute;width:8px;height:12px;top:-20px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.spin{width:22px;height:22px;border:3px solid #cdd;border-top-color:var(--blue);border-radius:50%;animation:rot .8s linear infinite;margin:0 auto}
+@keyframes rot{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+// ---------- textos PT / EN ----------
+const TX = {
+pt:{
+ title:"Missão Instalação", sub:"Instale o HD Gestão num portátil — sem estragar nada. Toque no sítio certo do ecrã em cada passo.",
+ start:"Começar", howto:"Como jogar", how1:"Leia a missão no cartão branco.", how2:"Toque no botão certo dentro do ecrã do portátil.", how3:"Erros custam pontos. A dica também — mas ajuda!",
+ step:"Passo", hint:"💡 Dica", mist:n=>`Erros: ${n}`, langBtn:"EN",
+ m1:"Descarregue o instalador", d1:"Abriu o link de instalação no portátil. Qual destes ficheiros instala o programa?",
+ m2:"Abra o ficheiro descarregado", d2:"O download terminou. Abra o instalador.",
+ m3:"O Windows bloqueou o instalador!", d3:"É normal: o instalador ainda não tem assinatura digital. Como se continua?",
+ m4:"Agora execute o instalador", d4:"Apareceu mais uma opção.",
+ m5:"Comece a instalação", d5:"O assistente de instalação abriu.",
+ m6:"Escolha a pasta e instale", d6:"O instalador sugere uma pasta.",
+ m7:"A instalar…", d7:"Espere que a barra encha. Não cancele!",
+ m8:"Termine a instalação", d8:"Deixe o programa abrir no fim.",
+ m9:"Ligue este portátil à empresa", d9:"O HD Gestão abriu pela primeira vez. Antes de preencher, ligue-o à empresa.",
+ m10:"Escreva o código da empresa", d10:"Toque nos 3 blocos pela ordem certa, copiando o papel amarelo. Cuidado com os parecidos!",
+ m10b:"Agora carregue em Ligar", d10b:"O código está certo e o nome do computador já está escrito.",
+ m11:"Ligado! Configure o grupo — passo 1", d11:"Os dados do grupo já estão preenchidos. Confira e avance.",
+ m12:"Passo 2 — Negócios do grupo", d12:"O grupo tem a fábrica E os transportes. Os dois têm de ficar activos.",
+ m13:"Passo 3 — Conta do administrador", d13:"Escolha a palavra-passe mais segura e conclua.",
+ m14:"Está tudo sincronizado?", d14:"Olhe para o canto de cima e toque no estado quando ficar verde.",
+ qTitle:"Ronda final", qSub:"4 perguntas rápidas sobre o dia-a-dia.",
+ ok:["Boa!","Certo!","Exacto!","Isso mesmo!","Perfeito!"],
+ e:{
+  zip:"Esse é o pacote completo (211 MB). Não é preciso — o instalador chega.",
+  code:"O código vai ser preciso, mas mais tarde. Primeiro o instalador.",
+  guide:"O guia é útil para ler, mas não instala nada.",
+  noRun:"«Não executar» cancela tudo. O ficheiro é seguro — procure outra opção.",
+  cancel:"Cancelar pára a instalação!",
+  back:"Voltar não ajuda aqui.",
+  browse:"Não é preciso mudar — a pasta sugerida serve.",
+  wait:"Calma! Ainda está a instalar.",
+  linkFirst:"Primeiro ligue com o código da empresa. Sem isso, os dados não chegam aos outros computadores.",
+  codeWrong:"Bloco errado! Compare letra a letra com o papel.",
+  bothBiz:"Os dois negócios têm de estar activos: fábrica e transportes.",
+  pwWeak:"Palavra-passe fraca — qualquer um adivinha.",
+  pwFirst:"Escolha primeiro a palavra-passe.",
+  syncWait:"Ainda está a sincronizar… espere ficar verde.",
+  nothing:"Aí não. Leia a missão outra vez."
+ },
+ Q:[
+  ["Amanhã vai instalar no computador da fábrica. Depois de instalar, o que faz?",
+   ["Faz o assistente de 3 passos outra vez","Carrega em «Ligar com o código da empresa» e escreve o mesmo código","Copia a pasta do portátil com uma pen"],1,
+   "O assistente de 3 passos é só no primeiro computador. Os outros ligam-se com o código e recebem tudo."],
+  ["A internet cai a meio do dia. O que acontece?",
+   ["Perde o que registou","Continua a trabalhar normalmente; envia tudo quando a internet voltar","Tem de reinstalar o programa"],1,
+   "Funciona sem internet. O estado mostra «Sem internet · X por enviar» e sincroniza sozinho depois."],
+  ["Um portátil da empresa foi roubado. O que faz?",
+   ["Nada, não faz mal","Apaga a empresa toda","Definições → Vários computadores → Computadores ligados → Desligar esse computador"],2,
+   "Desligar o computador corta-lhe o acesso. Os outros continuam a funcionar."],
+  ["Alguém pede o código da empresa num grupo de WhatsApp.",
+   ["Envia no grupo, é rápido","Não envia. O código é uma chave — só em privado, a quem vai instalar","Envia só metade"],1,
+   "Quem tem o código e o programa recebe os dados da empresa. Guarde-o como uma chave."]
+ ],
+ endT:"Missão cumprida!", endS:"O HD Gestão está instalado, ligado e sincronizado.",
+ pts:"pontos", time:"tempo", errs:"erros",
+ cert:["Estagiário de instalação","Instalador de confiança","Instalador certificado HD"],
+ again:"Jogar outra vez", cheatT:"Resumo para levar",
+ cheat:["Abrir o link → descarregar o <b>instalador (.exe)</b>","Windows avisa → <b>Mais informações</b> → <b>Executar mesmo assim</b>","<b>Seguinte</b> → <b>Instalar</b> → <b>Concluir</b>","Primeiro computador: <b>Ligar com o código da empresa</b> → 3 passos → Concluir","Outros computadores: só <b>Ligar com o código</b> (sem os 3 passos)","Confirmar <b>Sincronizado</b> no canto de cima"],
+ connecting:"A ligar…", installing:"A instalar ficheiros…"
+},
+en:{
+ title:"Install Mission", sub:"Install HD Gestão on a laptop without breaking anything. Tap the right spot on the screen at each step.",
+ start:"Start", howto:"How to play", how1:"Read the mission on the white card.", how2:"Tap the right button inside the laptop screen.", how3:"Mistakes cost points. So does a hint — but it helps!",
+ step:"Step", hint:"💡 Hint", mist:n=>`Mistakes: ${n}`, langBtn:"PT",
+ m1:"Download the installer", d1:"You opened the install link on the laptop. Which of these files installs the program?",
+ m2:"Open the downloaded file", d2:"The download finished. Open the installer.",
+ m3:"Windows blocked the installer!", d3:"That's normal: the installer isn't digitally signed yet. How do you continue?",
+ m4:"Now run the installer", d4:"Another option appeared.",
+ m5:"Start the installation", d5:"The setup wizard is open.",
+ m6:"Pick the folder and install", d6:"The installer suggests a folder.",
+ m7:"Installing…", d7:"Wait for the bar to fill. Don't cancel!",
+ m8:"Finish the installation", d8:"Let the program open at the end.",
+ m9:"Link this laptop to the company", d9:"HD Gestão opened for the first time. Before filling anything in, link it to the company.",
+ m10:"Type the company code", d10:"Tap the 3 blocks in the right order, copying the yellow note. Watch out for look-alikes!",
+ m10b:"Now press Ligar (Connect)", d10b:"The code is right and the computer name is filled in.",
+ m11:"Linked! Set up the group — step 1", d11:"The group details are already filled in. Check and continue.",
+ m12:"Step 2 — Group businesses", d12:"The group has the factory AND transport. Both must stay active.",
+ m13:"Step 3 — Admin account", d13:"Pick the safest password and finish.",
+ m14:"Is everything synced?", d14:"Look at the top corner and tap the status once it turns green.",
+ qTitle:"Final round", qSub:"4 quick everyday questions.",
+ ok:["Nice!","Right!","Exactly!","That's it!","Perfect!"],
+ e:{
+  zip:"That's the full package (211 MB). Not needed — the installer is enough.",
+  code:"You'll need the code, but later. Installer first.",
+  guide:"The guide is good reading, but it doesn't install anything.",
+  noRun:"\"Don't run\" cancels everything. The file is safe — look for another option.",
+  cancel:"Cancel stops the installation!",
+  back:"Going back doesn't help here.",
+  browse:"No need to change it — the suggested folder is fine.",
+  wait:"Easy! It's still installing.",
+  linkFirst:"Link with the company code first. Otherwise the data never reaches the other computers.",
+  codeWrong:"Wrong block! Compare it letter by letter with the note.",
+  bothBiz:"Both businesses must be active: factory and transport.",
+  pwWeak:"Weak password — anyone could guess it.",
+  pwFirst:"Pick the password first.",
+  syncWait:"Still syncing… wait for it to turn green.",
+  nothing:"Not there. Read the mission again."
+ },
+ Q:[
+  ["Tomorrow you install it on the factory computer. After installing, what do you do?",
+   ["Run the 3-step setup again","Press \"Ligar com o código da empresa\" and type the same code","Copy the laptop's folder with a USB stick"],1,
+   "The 3-step setup is only for the first computer. Others link with the code and receive everything."],
+  ["The internet drops mid-day. What happens?",
+   ["You lose what you entered","Keep working normally; it sends everything when the internet is back","You must reinstall the program"],1,
+   "It works offline. The status shows \"Sem internet · X por enviar\" and syncs by itself later."],
+  ["A company laptop was stolen. What do you do?",
+   ["Nothing, it's fine","Delete the whole company","Settings → Vários computadores → Computadores ligados → disconnect that computer"],2,
+   "Disconnecting the computer cuts its access. The others keep working."],
+  ["Someone asks for the company code in a WhatsApp group.",
+   ["Post it in the group, it's quick","Don't. The code is a key — only privately, to whoever is installing","Send just half"],1,
+   "Anyone with the code and the program gets the company's data. Treat it like a key."]
+ ],
+ endT:"Mission complete!", endS:"HD Gestão is installed, linked and synced.",
+ pts:"points", time:"time", errs:"mistakes",
+ cert:["Install trainee","Trusted installer","Certified HD installer"],
+ again:"Play again", cheatT:"Cheat sheet",
+ cheat:["Open the link → download the <b>installer (.exe)</b>","Windows warns → <b>Mais informações</b> → <b>Executar mesmo assim</b>","<b>Seguinte</b> → <b>Instalar</b> → <b>Concluir</b>","First computer: <b>Ligar com o código da empresa</b> → 3 steps → Concluir","Other computers: only <b>Ligar com o código</b> (no 3 steps)","Check <b>Sincronizado</b> in the top corner"],
+ connecting:"Connecting…", installing:"Installing files…"
+}};
+let L = (localStorage.getItem('hdj-lang') || (navigator.language||'pt').slice(0,2)) === 'en' ? 'en' : 'pt';
+const t = () => TX[L];
+
+// ---------- estado ----------
+const G = { step:0, pts:0, err:0, hints:0, t0:0, sub:{} };
+const NSTEPS = 15; // 14 ecrãs + quiz
+const $ = s => document.querySelector(s);
+const app = $('#app');
+
+// ---------- som e vibração ----------
+let AC;
+function beep(ok){
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain(); o.connect(g); g.connect(AC.destination);
+    const n = AC.currentTime;
+    if(ok){ o.frequency.setValueAtTime(660,n); o.frequency.setValueAtTime(990,n+.08); }
+    else { o.type='square'; o.frequency.setValueAtTime(180,n); o.frequency.setValueAtTime(140,n+.1); }
+    g.gain.setValueAtTime(.08,n); g.gain.exponentialRampToValueAtTime(.001,n+.22);
+    o.start(n); o.stop(n+.23);
+  }catch(e){}
+  if(!ok && navigator.vibrate) navigator.vibrate(120);
+}
+
+// ---------- ecrãs do portátil ----------
+const clock = () => { const d=new Date(); return d.toTimeString().slice(0,5); };
+const taskbar = (on) => `<div class="task"><div class="w"><i></i><i></i><i></i><i></i></div><div class="ap ${on==='b'?'on':''}"></div><div class="ap ${on==='i'?'on':''}"></div><div class="ap ${on==='h'?'on':''}"></div><span class="h">${clock()}</span></div>`;
+const LINK = 'hd-gestao-entrega.apps-mz.workers.dev/d/…';
+const CODE = ['HDSV','7K2M','Q9PX']; // código de treino (não é o verdadeiro)
+
+const browser = (extra='') => `<div class="brw"><div class="url">◀ ▶ ⟳<span>🔒 ${LINK}</span></div>
+ <div class="pg"><h4>HD Gestão 1.1.0</h4><div class="s">HD Serviços, Lda · ficheiros de instalação</div>
+ <div class="dc"><span class="ico">EXE</span><div><b>1. Instalador do programa</b><small>HDGestao_Setup_1.1.0.exe · 80.9 MB</small></div><button class="btn pri" data-t="ok">Descarregar</button></div>
+ <div class="dc"><span class="ico">TXT</span><div><b>2. Código da empresa</b><small>Codigo-da-Empresa-HD.txt · 1 KB</small></div><button class="btn pri" data-t="i:code">Descarregar</button></div>
+ <div class="dc"><span class="ico">PDF</span><div><b>3. Guia de instalação</b><small>Guia-Instalacao-HD-Gestao.pdf · 3.1 MB</small></div><button class="btn pri" data-t="i:guide">Descarregar</button></div>
+ <div class="dc"><span class="ico">ZIP</span><div><b>4. Pacote completo</b><small>HD-Gestao-1.1.0-Entrega-Completa.zip · 210.7 MB</small></div><button class="btn pri" data-t="x:zip">Descarregar</button></div>
+ </div>${extra}</div>`;
+
+const instWin = (title, body, foot) => `<div class="win ins pop"><div class="wt"><span class="ico" style="width:14px;height:14px;font-size:7px">HD</span><b>${title}</b><span class="x">✕</span></div><div class="bd">${body}</div><div class="ft">${foot}</div></div>`;
+
+const appHead = (pill) => `<div class="ah"><span class="ico" style="background:#ffffff26;width:20px;height:20px">HD</span><b>HD Gestão</b>${pill||''}</div>`;
+
+const fld = (l,v) => `<div class="fld"><label>${l}</label><div>${v}</div></div>`;
+
+const STEPS = [
+ // 1 — página de downloads
+ { m:'m1', d:'d1', scr:()=> browser()+taskbar('b') },
+ // 2 — abrir ficheiro
+ { m:'m2', d:'d2', scr:()=> browser(`<div class="dl pop"><b style="font-size:12px">Transferências</b>
+   <div class="f tap" data-t="ok" style="background:#eef4ff;margin-top:6px"><span class="ico">EXE</span><div style="flex:1"><b>HDGestao_Setup_1.1.0.exe</b><br><small style="color:#2a7">80.9 MB · Concluído</small></div><span style="color:var(--blue);font-weight:700">Abrir</span></div></div>`).replace(/data-t="(ok|i:code|i:guide|x:zip)"/g,'data-t="x:nothing"').replace('class="f tap" data-t="x:nothing"','class="f tap" data-t="ok"')+taskbar('b') },
+ // 3 — SmartScreen
+ { m:'m3', d:'d3', scr:()=> `<div style="flex:1;position:relative"><div class="ss pop"><h3>O Windows protegeu o seu PC</h3>
+   <p>O Microsoft Defender SmartScreen impediu o arranque de uma aplicação não reconhecida. Executar esta aplicação pode colocar o PC em risco.</p>
+   <p><button class="lnk tap" data-t="ok">Mais informações</button></p>
+   <div class="foot"><button class="b tap" data-t="x:noRun">Não executar</button></div></div></div>`+taskbar('b') },
+ // 4 — SmartScreen aberto
+ { m:'m4', d:'d4', scr:()=> `<div style="flex:1;position:relative"><div class="ss"><h3>O Windows protegeu o seu PC</h3>
+   <p>O Microsoft Defender SmartScreen impediu o arranque de uma aplicação não reconhecida.</p>
+   <p>Aplicação: HDGestao_Setup_1.1.0.exe<br>Editor: Editor desconhecido</p>
+   <div class="foot"><button class="b tap" data-t="ok">Executar mesmo assim</button><button class="b tap" data-t="x:noRun">Não executar</button></div></div></div>`+taskbar('b') },
+ // 5 — boas-vindas
+ { m:'m5', d:'d5', scr:()=> `<div style="flex:1;position:relative;background:#3b6ea5">`+instWin('Instalação do HD Gestão 1.1.0',
+   `<div class="side">HD</div><div class="mn"><h5>Bem-vindo à instalação do HD Gestão 1.1.0</h5>Este assistente vai instalar o HD Gestão neste computador.<br><br>Clique em Seguinte para continuar.</div>`,
+   `<button class="btn tap" data-t="ok" style="background:var(--blue);color:#fff;border-color:var(--blue)">Seguinte &gt;</button><button class="btn tap" data-t="x:cancel">Cancelar</button>`)+`</div>`+taskbar('i') },
+ // 6 — pasta
+ { m:'m6', d:'d6', scr:()=> `<div style="flex:1;position:relative;background:#3b6ea5">`+instWin('Instalação do HD Gestão 1.1.0',
+   `<div class="mn"><h5>Escolha a pasta de instalação</h5>O HD Gestão será instalado na seguinte pasta:<div class="path">C:\\Users\\Denilson\\AppData\\Local\\Programs\\HD Gestão</div><button class="btn tap" data-t="i:browse">Procurar…</button><br><br><small>Espaço necessário: 400 MB</small></div>`,
+   `<button class="btn tap" data-t="x:back">&lt; Voltar</button><button class="btn tap" data-t="ok" style="background:var(--blue);color:#fff;border-color:var(--blue)">Instalar</button><button class="btn tap" data-t="x:cancel">Cancelar</button>`)+`</div>`+taskbar('i') },
+ // 7 — progresso (automático)
+ { m:'m7', d:'d7', auto:true, scr:()=> `<div style="flex:1;position:relative;background:#3b6ea5">`+instWin('Instalação do HD Gestão 1.1.0',
+   `<div class="mn" style="width:100%"><h5>${t().installing}</h5><div class="prog"><i id="pb"></i></div><small id="pf">…</small></div>`,
+   `<button class="btn" disabled>Seguinte &gt;</button><button class="btn tap" data-t="x:cancel">Cancelar</button>`)+`</div>`+taskbar('i'),
+   run(){ const files=['resources\\app.asar','HD Gestao.exe','locales\\pt-PT.pak','ffmpeg.dll','icudtl.dat','Atalho no ambiente de trabalho']; let p=0;
+     const iv=setInterval(()=>{ p+=4+Math.random()*7; const b=$('#pb'),f=$('#pf'); if(!b){clearInterval(iv);return;}
+       b.style.width=Math.min(p,100)+'%'; f.textContent=files[Math.min(files.length-1,Math.floor(p/17))];
+       if(p>=100){ clearInterval(iv); setTimeout(()=>next(true),350);} },160); G.sub.iv=iv; } },
+ // 8 — concluir
+ { m:'m8', d:'d8', scr:()=> `<div style="flex:1;position:relative;background:#3b6ea5">`+instWin('Instalação do HD Gestão 1.1.0',
+   `<div class="side">✓</div><div class="mn"><h5>Instalação concluída</h5>O HD Gestão foi instalado. O atalho está no ambiente de trabalho e no menu Iniciar.<br><br><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked style="margin:0"> Executar HD Gestão</label></div>`,
+   `<button class="btn tap" data-t="ok" style="background:var(--blue);color:#fff;border-color:var(--blue)">Concluir</button>`)+`</div>`+taskbar('i') },
+ // 9 — assistente: ligar
+ { m:'m9', d:'d9', scr:()=> `<div style="flex:1;position:relative"><div class="appw pop">${appHead()}<div class="ab">
+   <div class="box"><div class="steps"><i class="f"></i><i></i><i></i></div><h6>Dados do grupo</h6>
+   ${fld('Nome do grupo / empresa *','HD Serviços, Lda')}${fld('NUIT','')}${fld('Cidade','Beira')}
+   <div style="text-align:right"><button class="btn pri tap" data-t="x:linkFirst">Seguinte</button></div></div>
+   <div class="lig tap" data-t="ok"><span class="ico">🔗</span><div><b>Ligar com o código da empresa</b><br>Tem um código? Ligue este computador à empresa.</div></div>
+   </div></div></div>`+taskbar('h') },
+ // 10 — código
+ { m:'m10', d:'d10', custom:true, scr:()=> {
+     const got=G.sub.code||0, done=got>=3;
+     const pool=G.sub.pool||(G.sub.pool=shuffle(['HDSV','7K2M','Q9PX','HDSU','7KZM','Q9PK']));
+     return `<div style="flex:1;position:relative"><div class="appw">${appHead()}<div class="ab">
+     <div class="note">Código da empresa<b>${CODE.join('-')}</b></div>
+     <div class="box"><h6>Ligar com o código da empresa</h6>
+     <label style="font-size:9px;color:#667">Código da empresa</label>
+     <div class="slots">${CODE.map((c,i)=>`<div class="slot ${i<got?'f':''}">${i<got?c:''}</div>${i<2?'–':''}`).join('')}</div>
+     ${done?'':`<div class="chips">${pool.map(c=>`<button class="chip ${CODE.indexOf(c)>-1&&CODE.indexOf(c)<got?'used':''}" data-c="${c}">${c}</button>`).join('')}</div>`}
+     ${fld('Nome deste computador','Portátil Denilson')}
+     <div style="text-align:right"><button class="btn pri tap ${done?'':''}" data-lig="1" ${done?'':'style="opacity:.45"'}>Ligar</button></div></div>
+     </div></div></div>`+taskbar('h'); },
+   onTap(el){
+     if(el.dataset.c){ const want=CODE[G.sub.code||0];
+       if(el.dataset.c===want){ G.sub.code=(G.sub.code||0)+1; beep(true); paint(); if(G.sub.code>=3) setMission('m10b','d10b'); }
+       else mistake('codeWrong', el); return true; }
+     if(el.dataset.lig){ if((G.sub.code||0)<3){ mistake('nothing',el); return true; }
+       $('.scr').insertAdjacentHTML('beforeend',`<div class="appw" style="background:#f3f5f8ee;display:grid;place-items:center;z-index:5"><div><div class="spin"></div><div style="margin-top:8px;font-weight:600">${t().connecting}</div></div></div>`);
+       G.lock=true; setTimeout(()=>{G.lock=false;next(true);},1200); return true; }
+     return false; },
+   hintSel(){ return (G.sub.code||0)>=3 ? '[data-lig]' : `[data-c="${CODE[G.sub.code||0]}"]`; } },
+ // 11 — passo 1
+ { m:'m11', d:'d11', scr:()=> `<div style="flex:1;position:relative"><div class="appw">${appHead()}<div class="ab">
+   <div class="ban">✓ Ligado à empresa HD Serviços, Lda</div>
+   <div class="box"><div class="steps"><i class="f"></i><i></i><i></i></div><h6>Dados do grupo</h6>
+   ${fld('Nome do grupo / empresa *','HD Serviços, Lda')}${fld('NUIT','400 123 456')}${fld('Telefone','84 000 0000')}${fld('Cidade','Beira')}
+   <div style="text-align:right"><button class="btn pri tap" data-t="ok">Seguinte</button></div></div></div></div></div>`+taskbar('h') },
+ // 12 — negócios
+ { m:'m12', d:'d12', custom:true, scr:()=> { const s=G.sub.biz||(G.sub.biz={f:true,t:false});
+   return `<div style="flex:1;position:relative"><div class="appw">${appHead()}<div class="ab">
+   <div class="box"><div class="steps"><i class="f"></i><i class="f"></i><i></i></div><h6>Negócios do grupo</h6>
+   <div style="font-size:10px;color:#667;margin-bottom:6px">Escolha os negócios que vai gerir. Pode mudar depois nas Definições.</div>
+   <div class="chk ${s.f?'on':''}" data-biz="f"><span class="cb">${s.f?'✓':''}</span><div><b>Fábrica de blocos e pavê</b><br><small>Produção, stock, encomendas, entregas</small></div></div>
+   <div class="chk ${s.t?'on':''}" data-biz="t"><span class="cb">${s.t?'✓':''}</span><div><b>Transportes e frota</b><br><small>Viaturas, motoristas, viagens, combustível</small></div></div>
+   <div style="text-align:right"><button class="btn pri tap" data-seg="1">Seguinte</button></div></div></div></div></div>`+taskbar('h'); },
+   onTap(el){
+     if(el.dataset.biz){ G.sub.biz[el.dataset.biz]=!G.sub.biz[el.dataset.biz]; beep(true); paint(); return true; }
+     if(el.dataset.seg){ if(G.sub.biz.f&&G.sub.biz.t) next(); else mistake('bothBiz',el); return true; }
+     return false; },
+   hintSel(){ return !G.sub.biz.t ? '[data-biz="t"]' : !G.sub.biz.f ? '[data-biz="f"]' : '[data-seg]'; } },
+ // 13 — administrador
+ { m:'m13', d:'d13', custom:true, scr:()=> { const pw=G.sub.pw;
+   return `<div style="flex:1;position:relative"><div class="appw">${appHead()}<div class="ab">
+   <div class="box"><div class="steps"><i class="f"></i><i class="f"></i><i class="f"></i></div><h6>Conta do administrador</h6>
+   ${fld('O seu nome *','Denilson Mesquita')}${fld('Utilizador *','denilson')}
+   <div class="fld"><label>Palavra-passe *</label><div>${pw?'•'.repeat(pw.length):'<span style="color:#aab">escolha abaixo ↓</span>'}</div></div>
+   <div>${['123456','denilson','Pave#Beira2026'].map(p=>`<button class="tile" data-pw="${p}" style="${pw===p?'border-color:var(--ok);background:#eaf7ef':''}">${p}</button>`).join('')}</div>
+   <div class="warn">⚠ Guarde bem esta palavra-passe. Não há recuperação por email.</div>
+   <div style="text-align:right;margin-top:6px"><button class="btn pri tap" data-fim="1">Concluir</button></div></div></div></div></div>`+taskbar('h'); },
+   onTap(el){
+     if(el.dataset.pw){ if(el.dataset.pw==='Pave#Beira2026'){ G.sub.pw=el.dataset.pw; beep(true); paint(); } else mistake('pwWeak',el); return true; }
+     if(el.dataset.fim){ if(G.sub.pw) next(); else mistake('pwFirst',el); return true; }
+     return false; },
+   hintSel(){ return G.sub.pw ? '[data-fim]' : '[data-pw="Pave#Beira2026"]'; } },
+ // 14 — sincronizado
+ { m:'m14', d:'d14', custom:true, scr:()=> { const ok=G.sub.sync;
+   return `<div style="flex:1;position:relative"><div class="appw">${appHead(`<button class="pill ${ok?'ok':'a'}" data-sync="1">${ok?'✓ Sincronizado · '+clock():'⟳ A sincronizar…'}</button>`)}<div class="ab">
+   <div class="box"><h6>Bem-vindo, Denilson</h6><div style="color:#667">Escolha o negócio</div></div>
+   <div class="kpi"><div>🏭<b>Fábrica</b><small>blocos e pavê</small></div><div>🚚<b>Transportes</b><small>frota e viagens</small></div></div>
+   <div class="box" style="margin-top:8px"><h6>Visão geral do grupo</h6><small>Receitas, despesas e lucro dos dois negócios</small></div>
+   </div></div></div>`+taskbar('h'); },
+   enter(){ G.sub.sync=false; G.sub.st=setTimeout(()=>{ G.sub.sync=true; paint(); },1800); },
+   onTap(el){ if(el.dataset.sync){ if(G.sub.sync) next(); else info('syncWait'); return true; } return false; },
+   hintSel(){ return '[data-sync]'; } }
+];
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+// ---------- motor ----------
+function shell(){
+  app.innerHTML = `<div class="top"><span class="lvl" id="lvl"></span><div class="bar"><i id="bar"></i></div><span class="pts" id="pts">0</span><button class="lang" id="lang"></button></div>
+  <div class="mon"><div class="scr" id="scr"></div><div class="base"></div></div>
+  <div class="card" id="card"><div class="toast" id="toast"></div><div class="q" id="mq"></div><div class="d" id="md"></div>
+  <div class="act"><button class="hint" id="hint"></button><span class="mist" id="mist"></span></div></div>`;
+  $('#hint').onclick = hint;
+  $('#lang').onclick = toggleLang;
+  $('#scr').addEventListener('click', onScreen);
+}
+function hud(){
+  $('#lvl').textContent = `${t().step} ${Math.min(G.step+1,NSTEPS)}/${NSTEPS}`;
+  $('#bar').style.width = (G.step/NSTEPS*100)+'%';
+  $('#pts').textContent = G.pts;
+  $('#lang').textContent = t().langBtn;
+  $('#hint').textContent = t().hint;
+  $('#mist').textContent = t().mist(G.err);
+}
+function setMission(m,d){ G.sub.m=m; G.sub.d=d; $('#mq').textContent=t()[m]; $('#md').textContent=t()[d]; }
+function paint(){ const s=STEPS[G.step]; $('#scr').innerHTML = s.scr(); }
+function show(){
+  const s=STEPS[G.step];
+  if(!s){ return quiz(0); }
+  G.sub={}; G.tries=0;
+  hud(); setMission(s.m,s.d); paint();
+  if(s.enter) s.enter();
+  if(s.run) s.run();
+  clearTimeout(G.autoHint); G.autoHint=setTimeout(()=>{ const el=hintEl(); if(el) el.classList.add('glow'); }, 14000);
+}
+function next(silent){
+  clearTimeout(G.autoHint); clearTimeout(G.sub.st); clearInterval(G.sub.iv);
+  G.pts += STEPS[G.step]&&STEPS[G.step].auto ? 50 : 100;
+  if(!silent){ beep(true); toast('ok', t().ok[Math.floor(Math.random()*t().ok.length)]); }
+  G.step++; hud();
+  setTimeout(show, silent?0:450);
+}
+function mistake(key, el){
+  G.err++; G.pts=Math.max(0,G.pts-30); beep(false); hud();
+  toast('bad', t().e[key]||t().e.nothing);
+  if(el){ el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+  G.tries++; if(G.tries>=2){ const h=hintEl(); if(h) h.classList.add('glow'); }
+}
+function info(key){ toast('info', t().e[key]); }
+function hintEl(){ const s=STEPS[G.step]; if(!s) return null; return $('#scr').querySelector(s.hintSel ? s.hintSel() : '[data-t="ok"]'); }
+function hint(){
+  const el=hintEl(); if(!el){ return; }
+  if(!el.classList.contains('glow')){ G.pts=Math.max(0,G.pts-20); G.hints++; hud(); }
+  el.classList.add('glow');
+}
+let toastT;
+function toast(kind,msg){ const e=$('#toast'); e.className='toast '+kind; e.textContent=msg; void e.offsetWidth; e.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>e.classList.remove('show'), kind==='ok'?900:2600); }
+function onScreen(ev){
+  if(G.lock) return;
+  const s=STEPS[G.step]; if(!s) return;
+  const el=ev.target.closest('[data-t],[data-c],[data-lig],[data-biz],[data-seg],[data-pw],[data-fim],[data-sync]');
+  if(s.custom && el && s.onTap(el)) return;
+  if(!el || !el.dataset.t){ if(s.auto){ info('wait'); return; } return mistakeSoft(); }
+  const [k,why]=el.dataset.t.split(':');
+  if(k==='ok') next(); else if(k==='i') info(why); else mistake(why, el);
+}
+function mistakeSoft(){ toast('info', t().e.nothing); }
+
+// ---------- quiz ----------
+function quiz(i){
+  G.step = 14; hud(); $('#bar').style.width = (14+i/4)/NSTEPS*100+'%';
+  $('#mq').textContent=t().qTitle+` · ${i+1}/4`; $('#md').textContent=t().qSub;
+  const [q,opts,right,why]=t().Q[i];
+  $('#scr').innerHTML = `<div class="full pop"><h2 style="font-size:17px;line-height:1.35">${q}</h2>${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}<div id="why" style="margin-top:12px;font-size:14px;line-height:1.4"></div></div>`;
+  $('#hint').onclick = () => { const b=$(`.opt[data-k="${right}"]`); if(!b.classList.contains('glow')){G.pts=Math.max(0,G.pts-20);G.hints++;hud();} b.classList.add('glow'); };
+  let done=false;
+  $('#scr').querySelectorAll('.opt').forEach(b=>b.onclick=(ev)=>{
+    ev.stopPropagation(); if(done) return;
+    const k=+b.dataset.k;
+    if(k===right){ done=true; b.classList.add('right'); beep(true); G.pts+=100; hud();
+      $('#why').innerHTML = '✓ '+why; setTimeout(()=> i<3 ? quiz(i+1) : end(), 2200);
+    } else { b.classList.add('wrong','shake'); mistake(null); toast('bad', why); }
+  });
+}
+
+// ---------- fim ----------
+function end(){
+  $('#hint').onclick = hint;
+  const secs=Math.round((Date.now()-G.t0)/1000), mm=Math.floor(secs/60), ss=String(secs%60).padStart(2,'0');
+  const stars = G.err<=1&&G.hints===0 ? 3 : G.err<=4 ? 2 : 1;
+  const best = Math.max(G.pts, +localStorage.getItem('hdj-best')||0); localStorage.setItem('hdj-best', best);
+  app.innerHTML = `<div class="full" style="position:relative;flex:1;border-radius:0">
+   <div class="logo">HD</div>
+   <h2 style="text-align:center">${t().endT}</h2><div style="text-align:center;opacity:.85">${t().endS}</div>
+   <div class="stars">${[1,2,3].map(n=>`<span class="${n<=stars?'':'off'}">★</span>`).join('')}</div>
+   <div style="text-align:center;font-weight:800;color:var(--gold);font-size:16px">🏅 ${t().cert[stars-1]}</div>
+   <div class="stat"><div><b>${G.pts}</b><span>${t().pts}</span></div><div><b>${mm}:${ss}</b><span>${t().time}</span></div><div><b>${G.err}</b><span>${t().errs}</span></div></div>
+   <div class="cheat"><b>📋 ${t().cheatT}</b><ol>${t().cheat.map(c=>`<li>${c}</li>`).join('')}</ol></div>
+   <button class="big" id="again">${t().again}</button>
+   <button class="lang" id="lang2" style="margin:12px auto 0">${t().langBtn}</button></div>`;
+  $('#again').onclick = start;
+  $('#lang2').onclick = () => { toggleLang(true); end(); };
+  confetti();
+}
+function confetti(){
+  const c=document.createElement('div'); c.className='conf'; const cols=['#e0a526','#4fa3ff','#7fd3a0','#fff','#ff7b6b'];
+  for(let i=0;i<70;i++){ const p=document.createElement('i'); p.style.left=Math.random()*100+'vw'; p.style.background=cols[i%5]; p.style.animationDuration=(1.8+Math.random()*1.8)+'s'; p.style.animationDelay=(Math.random()*.6)+'s'; c.appendChild(p); }
+  document.body.appendChild(c); setTimeout(()=>c.remove(),4500);
+}
+
+// ---------- início ----------
+function intro(){
+  app.innerHTML = `<div class="full" style="position:relative;flex:1;justify-content:center">
+   <div class="logo">HD</div>
+   <h2 style="text-align:center;font-size:26px">${t().title}</h2>
+   <div style="text-align:center;opacity:.85;line-height:1.45;margin:0 8px">${t().sub}</div>
+   <div class="cheat"><b>🎮 ${t().howto}</b><ol><li>${t().how1}</li><li>${t().how2}</li><li>${t().how3}</li></ol></div>
+   ${+localStorage.getItem('hdj-best') ? `<div style="text-align:center;margin-top:10px;opacity:.8">🏆 ${localStorage.getItem('hdj-best')} ${t().pts}</div>`:''}
+   <button class="big" id="go">${t().start} ▶</button>
+   <button class="lang" id="lang2" style="margin:14px auto 0">${t().langBtn}</button></div>`;
+  $('#go').onclick = start;
+  $('#lang2').onclick = () => { toggleLang(true); intro(); };
+}
+function toggleLang(noRepaint){
+  L = L==='pt' ? 'en' : 'pt'; localStorage.setItem('hdj-lang', L); document.documentElement.lang=L;
+  if(noRepaint===true) return;
+  hud();
+  if(G.step>=14 && $('.opt')) { const n=+($('#mq').textContent.match(/(\d)\/4/)||[0,1])[1]-1; quiz(n); return; }
+  if(G.sub.m) setMission(G.sub.m, G.sub.d);
+  if(STEPS[G.step] && !STEPS[G.step].auto) paint();
+}
+function start(){
+  Object.assign(G,{step:0,pts:0,err:0,hints:0,t0:Date.now(),sub:{},lock:false});
+  try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); AC.resume(); }catch(e){}
+  shell(); show();
+}
+document.documentElement.lang=L;
+intro();
+</script>
+</body>
+</html>
