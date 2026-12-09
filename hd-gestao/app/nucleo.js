@@ -16,6 +16,7 @@ const ORDEM_MOD = ['f', 't'];
 const PG = {};      // páginas do grupo
 const ACC = {};     // acções dos botões (data-acc)
 const FORMS = {};   // formulários por tabela (data-t)
+const MIGRACOES = [];  // funções que actualizam dados antigos; devolvem true se mudaram algo
 const REGRAS_APAGAR = {}; // tabela -> função(reg) que devolve mensagem de bloqueio ou faz limpeza
 
 let db = null;
@@ -70,13 +71,15 @@ function completarDB() { // garante tabelas novas em dados antigos
   for (const t of todasTabelas()) if (!Array.isArray(db[t])) db[t] = [];
   db.seq = db.seq || {}; db.negocios = db.negocios || {}; db.definicoes = db.definicoes || { moeda: 'MZN', custoIndirecto: true };
   for (const m of ORDEM_MOD) if (!db.negocios[m]) db.negocios[m] = { activo: true, nome: MODULOS[m].nomePadrao };
+  let mudou = false; for (const f of MIGRACOES) mudou = f() || mudou;
+  return mudou;
 }
 async function carregarDB() {
   try {
     const txt = NATIVO ? await hd.carregar() : localStorage.getItem(CHAVE_DB);
     db = txt ? JSON.parse(txt) : null;
   } catch { db = null; }
-  if (db) completarDB();
+  if (db && completarDB()) guardarDB();
   return db;
 }
 function guardarDB() {
@@ -564,7 +567,7 @@ async function criarGrupo({ empresa, negocios, admin, demo }) {
   inserir('users', { nome: admin.nome, username: admin.username, papel: 'ADMINISTRADOR', activo: true, negocios: [...ORDEM_MOD], sal, hash: await hashSenha(admin.senha, sal) });
   for (const m of ORDEM_MOD) MODULOS[m].base?.();
   if (demo) await gerarDemoGrupo();
-  guardarDB();
+  completarDB(); guardarDB();
 }
 async function gerarDemoGrupo() {
   db.demo = true;
@@ -693,7 +696,7 @@ function exportarCSV() {
   const linhas = [];
   for (const t of rel.querySelectorAll('table')) {
     const h3 = t.previousElementSibling?.textContent; if (h3) linhas.push([h3]);
-    for (const tr of t.querySelectorAll('tr')) linhas.push([...tr.children].map(td => td.innerText.replace(/\s+/g, ' ').trim()));
+    for (const tr of t.querySelectorAll('tr')) linhas.push([...tr.children].filter(td => !td.classList.contains('nao-imprimir')).map(td => td.innerText.replace(/\s+/g, ' ').trim()));
     linhas.push([]);
   }
   const csv = '﻿' + linhas.map(l => l.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n');

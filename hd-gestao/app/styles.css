@@ -272,6 +272,7 @@ a.alerta:hover span{text-decoration:underline;text-decoration-color:var(--linha-
 
 /* ---------- relatório ---------- */
 .relatorio{max-width:920px;margin:0 auto;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:40px 46px}
+.relatorio.largo{max-width:none;padding:34px 32px}.relatorio.largo td.num,.relatorio.largo th.num,.relatorio.largo td b{white-space:nowrap}.relatorio.largo th,.relatorio.largo td{padding-left:7px;padding-right:7px}.relatorio.largo .accoes-linha{white-space:nowrap}.relatorio.largo .accoes-linha .btn{margin-left:4px}
 .relatorio .rel-cab{display:flex;justify-content:space-between;border-bottom:2px solid var(--tinta);padding-bottom:16px;margin-bottom:22px}
 .relatorio h2{font:600 22px/1.2 var(--num);letter-spacing:-.02em}
 .relatorio h3{font-size:14px;margin:24px 0 8px}
