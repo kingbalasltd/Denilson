@@ -1,0 +1,1 @@
+{"main_module":"worker.mjs","compatibility_date":"2025-01-01","bindings":[{"type":"durable_object_namespace","name":"DEMO","class_name":"Demo"}]}
