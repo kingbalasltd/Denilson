@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Proposta — Sistema de Gestão de Obras · KingBalas Ltd</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, "Segoe UI", Arial, sans-serif; color: #1a1a1a; font-size: 9.6pt; line-height: 1.4; background: #777; }
+  .pag { width: 210mm; height: 297mm; background: #fff; margin: 0 auto 10mm; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  @media print { body { background: #fff; } .pag { margin: 0; page-break-after: always; } }
+  :root { --ouro: #c9a55a; --ouro-esc: #a8843c; --preto: #0d0d0d; --cinza: #6b6b6b; --linha: #e6e0d2; --creme: #faf6ec; }
+
+  /* cabeçalho */
+  .cab { background: var(--preto); color: #fff; height: 32mm; flex-shrink: 0; display: flex; align-items: center; padding: 0 16mm; position: relative; }
+  .cab::after { content: ""; position: absolute; right: 0; top: 0; width: 62mm; height: 100%; background: var(--ouro); clip-path: polygon(38% 0, 100% 0, 100% 100%, 82% 100%); }
+  .cab::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.2mm; background: var(--ouro); }
+  .marca { display: flex; align-items: center; gap: 4mm; }
+  .marca .nome { font-size: 19pt; letter-spacing: 3.5pt; color: var(--ouro); font-weight: 300; }
+  .marca .nome b { font-weight: 700; }
+  .marca .ltd { font-size: 6.5pt; letter-spacing: 4pt; color: var(--ouro); text-align: center; border-top: 1px solid rgba(201,165,90,.5); margin-top: 1mm; padding-top: .8mm; }
+  .cab .tit { margin-left: auto; text-align: right; z-index: 1; margin-right: 40mm; }
+  .cab .tit h1 { margin: 0; color: var(--ouro); font-size: 20pt; letter-spacing: 2pt; }
+  .cab .tit div { font-size: 8.5pt; color: #ddd; }
+
+  .corpo { padding: 6.5mm 15mm 0; flex: 1; min-height: 0; }
+  h2 { font-size: 13pt; margin: 0 0 3mm; }
+  h3 { font-size: 10.5pt; margin: 0 0 1.5mm; }
+  .sub { color: var(--cinza); }
+  .ouro { color: var(--ouro-esc); }
+  .caixas { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-bottom: 4.5mm; }
+  .caixa { border: 1px solid var(--linha); border-radius: 3mm; padding: 3.5mm 5mm; }
+  .caixa .rot { font-size: 7.5pt; letter-spacing: 1.5pt; color: var(--ouro-esc); font-weight: 700; margin-bottom: 1.5mm; }
+  .campo { display: inline-block; min-width: 55mm; border-bottom: 1px dotted #999; color: #999; }
+
+  .hero { background: var(--creme); border-left: 3px solid var(--ouro); padding: 3mm 5mm; border-radius: 0 3mm 3mm 0; margin-bottom: 4.5mm; }
+  .hero h2 { margin-bottom: 1.5mm; }
+  .problemas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-bottom: 4.5mm; }
+  .problemas div { border: 1px solid var(--linha); border-radius: 3mm; padding: 2.5mm 3.5mm; font-size: 8.6pt; }
+  .problemas b { display: block; margin-bottom: 1mm; }
+
+  .modulos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6mm; }
+  .mod { display: flex; gap: 3mm; padding: 1.5mm 0; border-bottom: 1px solid #f0ebdf; }
+  .mod .n { flex-shrink: 0; width: 7mm; height: 7mm; border-radius: 50%; background: var(--preto); color: var(--ouro); font-size: 8pt; font-weight: 700; display: grid; place-items: center; }
+  .mod h3 { margin: 0 0 .3mm; font-size: 9.4pt; }
+  .mod p { margin: 0; font-size: 8.2pt; color: #444; line-height: 1.32; }
+  .mod.extra .n { background: var(--ouro); color: #000; }
+
+  .selos { display: flex; gap: 2.5mm; flex-wrap: wrap; margin: 3mm 0 0; }
+  .selos span { background: var(--creme); border: 1px solid var(--linha); border-radius: 2mm; padding: 1.5mm 3mm; font-size: 8.2pt; font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; }
+  thead th { background: var(--preto); color: #fff; font-size: 8pt; letter-spacing: 1pt; text-align: left; padding: 2.6mm 3.5mm; }
+  thead th:last-child { text-align: right; }
+  tbody td { padding: 1.9mm 3.5mm; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  tbody td:last-child { text-align: right; white-space: nowrap; }
+  td ul { margin: 1mm 0 0; padding-left: 4.5mm; columns: 3; column-gap: 6mm; font-size: 8.3pt; color: #444; }
+  td ul li { margin-bottom: .6mm; break-inside: avoid; }
+  .total { display: flex; justify-content: flex-end; align-items: center; gap: 6mm; margin-top: 3mm; }
+  .total .rot { font-weight: 700; font-size: 10.5pt; }
+  .total .val { background: var(--ouro); padding: 2.8mm 7mm; font-weight: 800; font-size: 15pt; }
+
+  .condicoes { display: grid; grid-template-columns: 1.15fr 1fr; gap: 5mm; margin-top: 3.5mm; }
+  .cond { border: 1px solid var(--linha); border-radius: 3mm; padding: 4mm 5mm; }
+  .cond ol, .cond ul { margin: 0; padding-left: 5mm; font-size: 8.8pt; }
+  .cond li { margin-bottom: 1.2mm; }
+  .pag-emola { background: var(--preto); color: #fff; border-radius: 3mm; padding: 4mm 5mm; }
+  .pag-emola .num { color: var(--ouro); font-size: 20pt; font-weight: 800; letter-spacing: 1pt; margin: 1mm 0; }
+  .pag-emola small { color: #aaa; font-size: 8.3pt; }
+  .rot2 { font-size: 7.5pt; letter-spacing: 1.5pt; color: var(--ouro-esc); font-weight: 700; margin-bottom: 2mm; }
+  .pag-emola .rot2 { color: var(--ouro); }
+  .assin { display: flex; justify-content: space-between; margin-top: 7mm; }
+  .assin div { width: 70mm; border-top: 1px solid #333; padding-top: 1.5mm; font-size: 8.6pt; text-align: center; color: #444; }
+
+  .rod { flex-shrink: 0; background: var(--preto); color: #bbb; font-size: 7.8pt; padding: 3.5mm 16mm; display: flex; justify-content: space-between; }
+  .rod b { color: var(--ouro); }
+  .fases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 2mm; }
+  .fases div { border-top: 3px solid var(--ouro); background: var(--creme); padding: 2.5mm 3mm; font-size: 8.6pt; }
+  .fases b { display: block; font-size: 9pt; }
+
+  .tag{display:inline-block;background:var(--ouro);color:#000;font-weight:800;font-size:7.5pt;letter-spacing:1pt;padding:1mm 2.5mm;border-radius:1.5mm;margin-bottom:1.5mm}
+  .etapas{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:4mm 0}
+  .etapa{border:1px solid var(--linha);border-radius:3mm;padding:4mm 5mm}
+  .etapa.a{border:2px solid var(--ouro);background:var(--creme)}
+  .etapa h3{font-size:11pt;margin-bottom:1mm}
+  .etapa ul{margin:1.5mm 0 0;padding-left:4.5mm;font-size:8.6pt}
+  .etapa li{margin-bottom:.8mm}
+  .roi{background:var(--preto);color:#eee;border-radius:3mm;padding:4mm 6mm;display:flex;gap:6mm;align-items:center;margin-top:4mm}
+  .roi .n{color:var(--ouro);font-size:22pt;font-weight:800;white-space:nowrap}
+  .roi p{margin:0;font-size:8.8pt}
+  .sec{font-size:8pt;letter-spacing:1.5pt;color:var(--ouro-esc);font-weight:800;margin:4.5mm 0 1.5mm}
+  .tot2{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--ouro);border-radius:3mm;padding:2.5mm 5mm;margin-top:2.5mm;background:var(--creme)}
+  .tot2 .val{font-size:15pt;font-weight:800}
+  .pend{background:#fff3a8;padding:0 1.5mm;border-radius:1mm}
+  .cond2{display:grid;grid-template-columns:1.25fr 1fr;gap:5mm;margin-top:4mm}
+  .cond2 ol,.cond2 ul{margin:0;padding-left:4.5mm;font-size:8.5pt}.cond2 li{margin-bottom:1mm}
+.p2 .caixas{margin-bottom:2mm}.p2 .caixa{padding:2.5mm 4mm;font-size:8.6pt}.p2 tbody td{padding:1.4mm 3.5mm}.p2 .sec{margin:3mm 0 1.2mm}.p2 .assin{margin-top:5mm}.p2 .cond2{margin-top:3mm}.p2 .cond2 li{margin-bottom:.6mm}
+</style></head><body><section class="pag"><header class="cab"><div class="marca"><svg width="52" height="44" viewBox="0 0 52 44" fill="none" stroke="#c9a55a" stroke-width="2.2" stroke-linejoin="round"><path d="M4 12l10 10 12-18 12 18 10-10-4 26H8z"/><path d="M8 38h36"/><path d="M26 18l-6 9h12z"/><circle cx="4" cy="12" r="2" fill="#c9a55a"/><circle cx="26" cy="4" r="2" fill="#c9a55a"/><circle cx="48" cy="12" r="2" fill="#c9a55a"/></svg><div><div class="nome"><b>KING</b>BALAS</div><div class="ltd">L T D</div></div></div><div class="tit"><h1>PROPOSTA</h1><div>JJR Gestão de Obras · Nº KB-2026-JJR-01</div><div>Data: 10/12/2026 · Válida por 30 dias</div></div></header><div class="corpo"><div class="caixas"><div class="caixa"><div class="rot">CLIENTE</div><b>Construções J.J.R. &amp; Filhos Moçambique, S.A.</b><br><span class="sub">NUIT 400 296 121 · Av. Armando Tivane n.º 189, Torre Azul, 2.º andar, Maputo<br>A/C: Eng. Gilberto Luís — Direcção Técnica e Produção</span></div>
+<div class="caixa"><div class="rot">FORNECEDOR</div><b>KingBalas Ltd</b> — Websites e Software<br><span class="sub">Beira, Moçambique · NUIT <span class="pend">[a preencher]</span><br>Bilal Adamo · bilaladamo007@gmail.com · +258 83 108 5097</span></div></div>
+<div class="hero"><h2>JJR Gestão de Obras — a obra controlada do estaleiro ao escritório</h2><div>Um sistema com a marca da JJR, preparado para as vossas frentes — <b>Estrada Chicungue, Central de Beluluane, Pedreira de Moamba, Centro de Tete, Pedreira de Mafilipa e Songo</b>. O encarregado regista no telemóvel, mesmo sem rede; a direcção vê tudo no mesmo dia.</div></div>
+<div class="modulos">
+<div class="mod"><div class="n">1</div><div><h3>Diário de obra no telemóvel</h3><p>Pessoal, máquinas, trabalhos, fotos e ocorrências; relatório diário em PDF, validado pelo director de obra.</p></div></div>
+<div class="mod"><div class="n">2</div><div><h3>Máquinas e combustível</h3><p>Horas, abastecimentos, consumo L/h por máquina, alertas de consumo anormal e de revisões.</p></div></div>
+<div class="mod"><div class="n">3</div><div><h3>Medições e autos</h3><p>Mapa de quantidades do contrato, autos com valores calculados, acumulado, aprovação e facturação.</p></div></div>
+<div class="mod"><div class="n">4</div><div><h3>Painel da direcção</h3><p>Avanço real × previsto por frente, por facturar, recebido × gasto, alertas do dia.</p></div></div>
+<div class="mod"><div class="n">5</div><div><h3>Armazém e requisições</h3><p>Stock por artigo e mínimos; o encarregado pede material no telemóvel, o armazém aprova e dá saída.</p></div></div>
+<div class="mod"><div class="n">6</div><div><h3>Presenças e salários</h3><p>Presenças por frente (incl. leitor biométrico), folha calculada a partir das presenças, horas extra e adiantamentos.</p></div></div>
+</div>
+<div class="selos"><span>✓ Telemóvel, tablet e computador</span><span>✓ Funciona sem rede no estaleiro</span><span>✓ Sincronização e cópias de segurança</span><span>✓ Utilizadores ilimitados</span><span>✓ Marca e cores da JJR</span></div>
+<div class="etapas">
+<div class="etapa a"><span class="tag">ETAPA 1 · AGORA</span><h3>Piloto de 30 dias — uma frente</h3><div class="sub">Proposta: Estrada Chicungue</div><ul><li>Configuração da frente: máquinas, equipa, mapa de quantidades</li><li>Formação do encarregado e do director de obra</li><li>Acompanhamento semanal e suporte por WhatsApp</li><li>Relatório final do piloto: consumos, avanço, autos</li></ul></div>
+<div class="etapa"><span class="tag" style="background:#0d0d0d;color:#c9a55a">ETAPA 2 · SE APROVAREM</span><h3>Todas as frentes</h3><div class="sub">Implementação e mensalidade</div><ul><li>Configuração das 6 frentes e do armazém central</li><li>Importação de máquinas, trabalhadores e mapas</li><li>Formação das equipas e dos encarregados</li><li>Novas versões incluídas, sem custo adicional</li></ul></div></div>
+<div class="roi"><div class="n">≈ 1,5%</div><p><b style="color:#c9a55a">A mensalidade paga-se com o gasóleo.</b> Exemplo ilustrativo: 14 máquinas × 150 L/dia × 26 dias × 88 MT/L ≈ 4,8 M MT/mês em gasóleo. Uma poupança de apenas 1,5% cobre a mensalidade — sem contar com facturação mais rápida dos autos e menos material sem registo.</p></div>
+</div><footer class="rod"><span><b>KingBalas Ltd</b> · Ideias · Código · Resultados</span><span>Beira, Moçambique · +258 83 108 5097 · +258 87 471 8527 · @kingbalasltd</span></footer></section><section class="pag p2"><header class="cab"><div class="marca"><svg width="52" height="44" viewBox="0 0 52 44" fill="none" stroke="#c9a55a" stroke-width="2.2" stroke-linejoin="round"><path d="M4 12l10 10 12-18 12 18 10-10-4 26H8z"/><path d="M8 38h36"/><path d="M26 18l-6 9h12z"/><circle cx="4" cy="12" r="2" fill="#c9a55a"/><circle cx="26" cy="4" r="2" fill="#c9a55a"/><circle cx="48" cy="12" r="2" fill="#c9a55a"/></svg><div><div class="nome"><b>KING</b>BALAS</div><div class="ltd">L T D</div></div></div><div class="tit"><h1>COTAÇÃO</h1><div>Nº KB-2026-JJR-01</div><div>Data: 10/12/2026 · Válida por 30 dias</div></div></header><div class="corpo"><div class="caixas"><div class="caixa"><div class="rot">CLIENTE</div><b>Construções J.J.R. &amp; Filhos Moçambique, S.A.</b><br><span class="sub">NUIT 400 296 121 · Av. Armando Tivane n.º 189, Torre Azul, 2.º andar, Maputo<br>A/C: Eng. Gilberto Luís — Direcção Técnica e Produção</span></div>
+<div class="caixa"><div class="rot">FORNECEDOR</div><b>KingBalas Ltd</b> — Websites e Software<br><span class="sub">Beira, Moçambique · NUIT <span class="pend">[a preencher]</span><br>Bilal Adamo · bilaladamo007@gmail.com · +258 83 108 5097</span></div></div>
+<div class="sec">ETAPA 1 — PILOTO (30 DIAS, 1 FRENTE)</div>
+<table><thead><tr><th style="width:9mm">Nº</th><th>DESCRIÇÃO</th><th>VALOR</th></tr></thead><tbody>
+<tr><td>01</td><td><b>Piloto JJR Gestão de Obras — 30 dias, uma frente (Estrada Chicungue)</b><br><span class="sub" style="font-size:8.6pt">Configuração, formação no terreno, alojamento, sincronização, cópias de segurança e suporte durante o piloto. Utilizadores ilimitados.</span></td><td>25.000,00 MT</td></tr>
+</tbody></table>
+<div class="tot2"><span class="rot" style="margin:0">TOTAL ETAPA 1</span><span class="val">25.000,00 MT</span></div>
+<p class="sub" style="font-size:8.4pt;margin:1.5mm 0 0">Se a JJR avançar para a Etapa 2 até 30 dias após o fim do piloto, <b>os 25.000,00 MT são descontados na implementação</b>.</p>
+<div class="sec">ETAPA 2 — TODAS AS FRENTES (VALORES GARANTIDOS POR 90 DIAS)</div>
+<table><thead><tr><th style="width:9mm">Nº</th><th>DESCRIÇÃO</th><th>VALOR</th></tr></thead><tbody>
+<tr><td>02</td><td><b>Implementação</b> — configuração das 6 frentes e armazém, importação de dados, ligação aos leitores biométricos, formação das equipas<br><span class="sub" style="font-size:8.4pt">pagamento único · com o desconto do piloto: 95.000,00 MT</span></td><td>120.000,00 MT</td></tr>
+<tr><td>03</td><td><b>Mensalidade — Plano Empresa</b> — até 6 frentes, utilizadores ilimitados, alojamento, sincronização, cópias de segurança diárias, suporte e actualizações</td><td>60.000,00 MT/mês</td></tr>
+<tr><td>04</td><td><b>Pagamento anual antecipado</b> — 12 meses pelo preço de 10</td><td>600.000,00 MT/ano</td></tr>
+<tr><td>05</td><td><b>Frente adicional</b> (acima de 6)</td><td>7.500,00 MT/mês</td></tr>
+<tr><td>06</td><td><b>Desenvolvimentos à medida</b> — relatórios ou funcionalidades específicas da JJR, com orçamento prévio</td><td>3.500,00 MT/hora</td></tr>
+</tbody></table>
+<div class="cond2"><div class="cond"><div class="rot2">CONDIÇÕES</div><ol>
+<li><b>Piloto:</b> 50% (12.500,00 MT) no arranque e 50% (12.500,00 MT) no fim dos 30 dias.</li>
+<li><b>Implementação:</b> 50% na adjudicação e 50% na entrega; <b>mensalidade</b> paga no início de cada mês.</li>
+<li>Arranque do piloto até 5 dias úteis após a adjudicação.</li>
+<li>Os dados são propriedade da JJR; no fim, a JJR recebe todos os registos e relatórios em Excel e PDF.</li>
+<li>Deslocações para formação fora de Maputo/Beira: <span class="pend">[a confirmar]</span>.</li>
+<li>Valores <span class="pend">[sem IVA / IVA incluído — a confirmar]</span>.</li></ol></div>
+<div class="pag-emola"><div class="rot2">PAGAMENTO</div><div style="font-size:9pt">Transferência bancária:</div><div class="num" style="font-size:12pt"><span class="pend" style="color:#000">[Banco · NIB]</span></div><div>Titular: <b>KingBalas Ltd</b></div><small>Factura emitida a cada pagamento. Comprovativo para bilaladamo007@gmail.com ou WhatsApp +258 83 108 5097.</small></div></div>
+<div class="assin"><div>KingBalas Ltd<br>Bilal Adamo</div><div>Construções J.J.R. &amp; Filhos Moçambique, S.A.</div></div>
+</div><footer class="rod"><span><b>KingBalas Ltd</b> · Ideias · Código · Resultados</span><span>Beira, Moçambique · +258 83 108 5097 · +258 87 471 8527 · @kingbalasltd</span></footer></section></body></html>
