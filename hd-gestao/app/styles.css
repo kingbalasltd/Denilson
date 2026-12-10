@@ -345,3 +345,28 @@ input[type=checkbox]{accent-color:var(--tinta)}
 #act-estado:empty{display:none}#act-estado{margin-right:8px}
 .sinc-pilula.c-act{background:var(--azul);color:#fff;border-color:var(--azul);font-weight:600;cursor:pointer;font-family:inherit}.sinc-pilula.c-act svg{stroke:#fff}
 .sinc-pilula.c-act:hover{filter:brightness(1.1)}
+
+/* permissões: esconde o que o utilizador não pode fazer (o clique também é bloqueado) */
+html[data-sem~="apagar"] [data-acc="apagar"],
+html[data-sem~="editar"] :is([data-acc="editar"],[data-acc="acertar-stock"],[data-acc="cancelar-encomenda"],[data-acc="t-cancelar"],[data-acc="p-anular"]),
+html[data-sem~="lancar"] :is([data-acc^="nova-"],[data-acc^="novo-"],[data-acc^="t-nova-"],[data-acc^="t-novo-"],[data-acc^="p-novo-"],[data-acc="t-desp-viagem"]):not([data-acc="novo-utilizador"]){display:none!important}
+/* formulário de permissões */
+.perm-sec{grid-column:1/-1;margin-top:6px}
+.perm-sec h4{margin:4px 0 8px;font-size:13.5px;color:var(--tinta-media,#445);display:flex;align-items:center;gap:10px}
+.perm-sec h4 .btn{margin-left:auto}
+.perm-accoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.perm-cx{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--linha);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff;user-select:none}
+.perm-cx input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--azul)}
+.perm-cx b{display:block;font-size:13.5px}.perm-cx small{color:var(--tinta-suave);font-size:11.5px;line-height:1.3}
+.perm-cx:has(input:checked){border-color:var(--azul);background:#f2f7fd}
+.perm-cx:has(input:disabled){opacity:.45;cursor:not-allowed}
+.perm-neg{border:1px solid var(--linha);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.perm-grupo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.perm-grupo>span{font-size:11.5px;color:var(--tinta-suave);width:92px;flex:none}
+.perm-pag{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--linha);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;background:#fff;user-select:none}
+.perm-pag input{width:17px;height:17px;margin:0;accent-color:var(--azul)}
+.perm-pag:has(input:checked){border-color:var(--azul);background:#f2f7fd}
+.perm-pag:has(input:disabled){opacity:.4;cursor:not-allowed}
+.perm-pag .din{font-size:10px;color:#b07a00;font-weight:700}
+.perm-bloq{opacity:.5;pointer-events:none}
+.perm-resumo{font-size:12px;color:var(--tinta-suave)}
