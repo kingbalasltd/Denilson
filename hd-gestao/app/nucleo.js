@@ -2,7 +2,7 @@
    Um só sistema para os negócios do grupo (fábrica de blocos e transportes). Funciona sem internet. */
 'use strict';
 
-const APP = { nome: 'HD Gestão', versao: '1.3.2', autor: 'KingBalas Ltd' };
+const APP = { nome: 'HD Gestão', versao: '1.4.0', autor: 'KingBalas Ltd' };
 const NATIVO = typeof window !== 'undefined' && !!window.hd;   // dentro do programa Windows (Electron)
 const CHAVE_DB = 'hd-gestao-db-v1';
 const CHAVE_SESSAO = 'hd-gestao-sessao';
