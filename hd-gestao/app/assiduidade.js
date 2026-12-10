@@ -100,7 +100,7 @@ function paginaAssiduidade(m) {
   const sem = !db.presencas.length;
   const hojeD = hoje();
   const corpo = `<table class="ponto-mapa"><thead><tr><th class="pm-nome">Trabalhador</th>${dias.map(d => { const w = new Date(d + 'T12:00:00').getDay(); return `<th class="${ponto.diaTrabalho(d, cfg) ? '' : 'pm-fds'} ${d === hojeD ? 'pm-hoje' : ''}"><small>${DIAS_SEMANA[w][0]}</small>${+d.slice(8)}</th>`; }).join('')}<th class="num" title="Dias presente">Pres.</th><th class="num" title="Atrasos">Atr.</th><th class="num" title="Faltas sem justificação">Faltas</th><th class="num">Horas</th></tr></thead><tbody>
-    ${lista.map(l => `<tr><td class="pm-nome"><b>${esc(l.p.nome)}</b><div class="l2">${esc(l.p.funcao)}${ponto.relId(l.p.k) ? ` · relógio nº ${esc(ponto.relId(l.p.k))}` : ''}</div></td>
+    ${lista.map(l => `<tr><td class="pm-nome" title="${esc(l.p.nome + (ponto.relId(l.p.k) ? ' — nº ' + ponto.relId(l.p.k) + ' no relógio' : ''))}"><b>${esc(l.p.nome)}</b><div class="l2">${esc(l.p.funcao)}</div></td>
       ${dias.map((d, i) => { const e = l.ests[i], pr = ponto.dia(l.p.k, d); return `<td class="pm-c ${e ? CLASSE_DIA[e] : ponto.diaTrabalho(d, cfg) ? '' : 'pm-fds'}" data-acc="p-dia" data-k="${l.p.k}" data-d="${d}" title="${esc(`${l.p.nome} — ${fmtData(d)}${e ? ': ' + e : ''}${pr?.marc?.length ? '\n' + pr.marc.join(' · ') : ''}${pr?.nota ? '\n' + pr.nota : ''}`)}">${e ? SIGLA_DIA[e] : ''}</td>`; }).join('')}
       <td class="num"><b>${l.pres}</b></td><td class="num">${l.atrasos || ''}</td><td class="num ${l.faltas ? 'pm-tfal' : ''}">${l.faltas || ''}</td><td class="num">${l.horas ? fmtQ(Math.round(l.horas)) : ''}</td></tr>`).join('') || `<tr><td colspan="${dias.length + 5}" class="vazio">Sem trabalhadores registados.</td></tr>`}
     </tbody></table>`;

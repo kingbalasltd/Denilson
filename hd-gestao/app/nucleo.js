@@ -2,7 +2,7 @@
    Um só sistema para os negócios do grupo (fábrica de blocos e transportes). Funciona sem internet. */
 'use strict';
 
-const APP = { nome: 'HD Gestão', versao: '1.3.1', autor: 'KingBalas Ltd' };
+const APP = { nome: 'HD Gestão', versao: '1.3.2', autor: 'KingBalas Ltd' };
 const NATIVO = typeof window !== 'undefined' && !!window.hd;   // dentro do programa Windows (Electron)
 const CHAVE_DB = 'hd-gestao-db-v1';
 const CHAVE_SESSAO = 'hd-gestao-sessao';
@@ -263,9 +263,24 @@ function desenhar() {
   if (!$('.aplicacao')) raiz.innerHTML = moldura();
   $('.lateral').outerHTML = barraLateral();
   $('.conteudo').innerHTML = conteudo;
+  travarCodigos($('.conteudo'));
   $('.conteudo').scrollTop = 0;
   const tit = document.querySelector('.cabecalho h1')?.textContent || '';
   document.title = `${tit} — ${mod === 'g' ? db.empresa.nome : nomeNeg(mod)} — ${APP.nome}`;
+}
+// matrículas (AGB-530-MC), nº de viagem/encomenda (VG2026-0127) e valores nunca se partem em duas linhas
+const RE_COD = /\b[A-Z]{2,4}-\d{2,4}-[A-Z]{2}\b|\b[A-Z]{2}\d{4}-\d{3,5}\b|[−+-]?\d{1,3}(?:[  ]\d{3})+(?:,\d{2})?(?: MZN)?/g;
+function travarCodigos(raiz) {
+  if (!raiz) return;
+  const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('script,style,textarea,input,select,option,.cod,svg') || !/[0-9]/.test(n.data) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nos = []; let n; while ((n = w.nextNode())) nos.push(n);
+  for (const t of nos) {
+    RE_COD.lastIndex = 0; if (!RE_COD.test(t.data)) continue;
+    RE_COD.lastIndex = 0; const frag = document.createDocumentFragment(); let i = 0, m;
+    while ((m = RE_COD.exec(t.data))) { if (m.index > i) frag.append(t.data.slice(i, m.index)); const s = document.createElement('span'); s.className = 'cod'; s.textContent = m[0]; frag.append(s); i = m.index + m[0].length; }
+    if (i < t.data.length) frag.append(t.data.slice(i));
+    t.replaceWith(frag);
+  }
 }
 function redesenhar() { const s = $('.conteudo')?.scrollTop; desenhar(); if (s && $('.conteudo')) $('.conteudo').scrollTop = s; }
 
