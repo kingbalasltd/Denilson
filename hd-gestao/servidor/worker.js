@@ -93,6 +93,29 @@ export async function tratar(req, env) {
           await env.DB.batch([env.DB.prepare('DELETE FROM registos WHERE grupo = ?').bind(id), env.DB.prepare('DELETE FROM dispositivos WHERE grupo = ?').bind(id), env.DB.prepare('DELETE FROM grupos WHERE id = ?').bind(id)]);
           return json({ ok: true });
         }
+        // resumo e cópia dos registos de uma empresa (só leitura)
+        if ((rota === '/admin/resumo' || rota === '/admin/exportar') && req.method === 'GET') {
+          const id = +url.searchParams.get('id'); if (!id) return erro('Indique a empresa (id).');
+          if (rota === '/admin/resumo') {
+            const { results } = await env.DB.prepare('SELECT tabela, COUNT(*) AS n FROM registos WHERE grupo = ? AND apagado = 0 GROUP BY tabela ORDER BY tabela').bind(id).all();
+            return json({ id, tabelas: results });
+          }
+          const { results } = await env.DB.prepare('SELECT tabela AS t, id, dados, m FROM registos WHERE grupo = ? AND apagado = 0 ORDER BY tabela, id').bind(id).all();
+          return json({ id, hora: Date.now(), registos: results.map(r => ({ t: r.t, id: r.id, m: r.m, d: JSON.parse(r.dados) })) });
+        }
+        // apaga os registos das tabelas indicadas: ficam marcados como apagados, e cada computador apaga-os ao sincronizar
+        if (rota === '/admin/limpar' && req.method === 'POST') {
+          const id = +b.id, tabs = Array.isArray(b.tabelas) ? b.tabelas.filter(t => typeof t === 'string' && t.length < 40) : [];
+          if (!id || b.confirmar !== 'APAGAR' || !tabs.length) return erro('Confirmação em falta.');
+          const { results } = await env.DB.prepare(`SELECT tabela, id, m FROM registos WHERE grupo = ? AND apagado = 0 AND tabela IN (${tabs.map(() => '?').join(',')})`).bind(id, ...tabs).all();
+          if (!results.length) return json({ ok: true, apagados: 0 });
+          const fim = (await env.DB.prepare('UPDATE grupos SET seq = seq + ? WHERE id = ? RETURNING seq').bind(results.length, id).first()).seq;
+          let v = fim - results.length; const agora = Date.now();
+          const st = env.DB.prepare('UPDATE registos SET dados = NULL, apagado = 1, m = ?, v = ?, disp = 0 WHERE grupo = ? AND tabela = ? AND id = ?');
+          const lote = results.map(r => st.bind(Math.max(agora, r.m + 1), ++v, id, r.tabela, r.id));
+          for (let i = 0; i < lote.length; i += 100) await env.DB.batch(lote.slice(i, i + 100));
+          return json({ ok: true, apagados: results.length });
+        }
         return erro('Rota desconhecida.', 404);
       }
 
