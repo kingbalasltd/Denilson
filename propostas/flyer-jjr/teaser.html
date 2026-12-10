@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--g:#d4af5a;--g2:#f3d98b;--g3:#9c7a32;--W:1080px;--H:1350px}
+html,body{width:var(--W);height:var(--H);background:#060606;font-family:'Inter Display','Inter',sans-serif;color:#fff;overflow:hidden}
+.f{position:relative;width:var(--W);height:var(--H);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:radial-gradient(760px 620px at 50% 52%,rgba(212,175,90,.16),transparent 62%),#060606}
+.grid{position:absolute;inset:0;
+ background-image:linear-gradient(rgba(212,175,90,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,90,.07) 1px,transparent 1px);
+ background-size:54px 54px;-webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 30%,transparent 100%)}
+.frame{position:absolute;inset:26px;border:1.5px solid rgba(212,175,90,.45);border-radius:22px}
+.c{position:absolute;width:46px;height:46px;border-color:var(--g);border-style:solid}
+.c1{top:50px;left:50px;border-width:3px 0 0 3px}.c2{top:50px;right:50px;border-width:3px 3px 0 0}
+.c3{bottom:50px;left:50px;border-width:0 0 3px 3px}.c4{bottom:50px;right:50px;border-width:0 3px 3px 0}
+.in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+.logos{display:flex;align-items:center;justify-content:center;gap:40px;margin-bottom:var(--gapL)}
+.kb{height:150px;mix-blend-mode:screen}
+.x{font-size:56px;font-weight:200;color:var(--g)}
+.jjr{height:128px}
+.solo .kb{height:190px}
+.kick{display:inline-block;padding:11px 30px;border:1.5px solid var(--g);border-radius:40px;color:var(--g2);
+ font-weight:700;letter-spacing:.42em;font-size:22px;background:rgba(212,175,90,.08);margin-bottom:46px;padding-right:22px}
+h1{font-weight:800;font-size:104px;line-height:.98;letter-spacing:-.03em;padding:0 70px}
+h1 em{font-style:normal;background:linear-gradient(180deg,var(--g2),var(--g) 55%,var(--g3));-webkit-background-clip:text;color:transparent}
+.load{margin-top:64px;width:620px}
+.load .t{display:flex;justify-content:space-between;font-size:21px;letter-spacing:.28em;color:#b9ae92;font-weight:600;margin-bottom:14px}
+.load .t b{color:var(--g2)}
+.track{height:12px;border-radius:8px;background:#1d1910;border:1px solid rgba(212,175,90,.35);overflow:hidden}
+.track i{display:block;height:100%;width:87%;border-radius:8px;background:linear-gradient(90deg,var(--g3),var(--g),var(--g2));box-shadow:0 0 24px rgba(243,217,139,.6)}
+.soon{margin-top:66px;font-size:30px;letter-spacing:.5em;font-weight:300;color:#fff;padding-left:.5em}
+.soon b{color:var(--g2);font-weight:700}
+.foot{position:absolute;bottom:78px;left:0;right:0;text-align:center;font-size:22px;color:#a39a84;letter-spacing:.06em}
+.foot b{color:var(--g2);font-weight:600}
+.tall h1{font-size:118px}
+</style></head><body>
+<div class="f" id="f">
+ <div class="grid"></div><div class="frame"></div>
+ <div class="c c1"></div><div class="c c2"></div><div class="c c3"></div><div class="c c4"></div>
+ <div class="in">
+  <div class="logos" id="logos"><img class="kb" src="kb-logo.png"><span class="x" data-a>×</span><img class="jjr" src="jjr-logo.png" data-a></div>
+  <div class="kick">ANÚNCIO</div>
+  <h1>Algo grande<br>está a ser<br><em>construído.</em></h1>
+  <div class="load"><div class="t"><span>A CARREGAR</span><b>87%</b></div><div class="track"><i></i></div></div>
+  <div class="soon">EM <b>BREVE</b></div>
+ </div>
+ <div class="foot"><b>@kingbalasltd</b> &nbsp;·&nbsp; Fiquem atentos.</div>
+</div>
+<script>
+const q=new URLSearchParams(location.search),v=q.get('v')||'a',tall=q.get('s')==='9x16';
+if(tall){document.documentElement.style.setProperty('--H','1920px');document.body.classList.add('tall')}
+document.documentElement.style.setProperty('--gapL',tall?'110px':'64px');
+if(v==='b'){document.querySelectorAll('[data-a]').forEach(e=>e.remove());document.getElementById('logos').classList.add('solo')}
+</script>
+</body></html>
