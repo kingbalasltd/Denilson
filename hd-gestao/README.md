@@ -35,3 +35,20 @@ npm run dist:win
 ```
 
 This produces `dist/HDGestao_Setup_1.0.0.exe` and `dist/HDGestao-portatil.zip`.
+
+## Actualizações (desde 1.2.0)
+
+O programa procura versões novas sozinho (ao abrir e a cada 6 horas) em
+`https://hd-gestao-actualizacoes.apps-mz.workers.dev`. Quando há, aparece o botão
+**Actualizar para X** no canto de cima; um clique descarrega, verifica a assinatura e reinicia.
+
+Publicar uma actualização (só muda a pasta `app/`):
+
+1. Faça as alterações em `app/` e aumente `APP.versao` em `app/nucleo.js` (ex.: `1.2.1`).
+2. `NODE_USE_ENV_PROXY=1 node servidor/actualizacoes/publicar.mjs --notas "O que mudou" --notas "Outra coisa"`
+   (precisa de `entrega/CHAVE-ASSINATURA-ACTUALIZACOES.pem` — nunca no git).
+
+- Os pacotes ficam em `%APPDATA%\HD Gestão\actualizacoes\<versão>`; os dados nunca são tocados.
+- Se uma versão nova não arrancar, o programa volta sozinho à anterior e não a oferece de novo.
+- Alterações em `electron/` (main.js, preload.js) ou na versão do Electron precisam do instalador:
+  publique com `--requer-instalador` (ou `--minimo-base X.Y.Z`) e o programa manda descarregar o instalador.

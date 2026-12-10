@@ -341,3 +341,7 @@ input[type=checkbox]{accent-color:var(--tinta)}
 @media (max-width:700px){#sinc-estado{display:none}}
 .topo #sinc-estado+.utilizador{margin-left:0}
 .escolha-topo #sinc-estado+.utilizador{margin-left:0}
+
+#act-estado:empty{display:none}#act-estado{margin-right:8px}
+.sinc-pilula.c-act{background:var(--azul);color:#fff;border-color:var(--azul);font-weight:600;cursor:pointer;font-family:inherit}.sinc-pilula.c-act svg{stroke:#fff}
+.sinc-pilula.c-act:hover{filter:brightness(1.1)}

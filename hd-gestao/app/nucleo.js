@@ -2,7 +2,7 @@
    Um só sistema para os negócios do grupo (fábrica de blocos e transportes). Funciona sem internet. */
 'use strict';
 
-const APP = { nome: 'HD Gestão', versao: '1.1.0', autor: 'KingBalas Ltd' };
+const APP = { nome: 'HD Gestão', versao: '1.2.0', autor: 'KingBalas Ltd' };
 const NATIVO = typeof window !== 'undefined' && !!window.hd;   // dentro do programa Windows (Electron)
 const CHAVE_DB = 'hd-gestao-db-v1';
 const CHAVE_SESSAO = 'hd-gestao-sessao';
@@ -236,7 +236,7 @@ function moldura() {
     <header class="topo">
       <button class="icone-btn menu-btn" data-acc="menu">${ic('menu', 20)}</button>
       <div class="pesquisa">${ic('pesquisa', 15)}<input id="pesquisa-global" placeholder="Pesquisar clientes, encomendas, viagens, veículos…" autocomplete="off"><div class="resultados" hidden></div></div>
-      <div id="sinc-estado"></div><div class="utilizador"><div><div class="nome">${esc(u.nome)}</div><div class="papel">${PAPEIS[u.papel]}</div></div><div class="avatar">${esc(ini)}</div>
+      <div id="act-estado"></div><div id="sinc-estado"></div><div class="utilizador"><div><div class="nome">${esc(u.nome)}</div><div class="papel">${PAPEIS[u.papel]}</div></div><div class="avatar">${esc(ini)}</div>
       <button class="icone-btn" title="Sair" data-acc="sair">${ic('sair', 18)}</button></div>
     </header><main class="conteudo"></main></div></div>`;
 }

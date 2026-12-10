@@ -44,7 +44,7 @@ function ecraEscolha() {
   }).join('');
   return `<div class="escolha">
     <div class="escolha-topo"><div class="marca-icone"><img src="img/marca.png" alt="HD Serviços"></div><div><div class="marca-nome">${esc(APP.nome)}</div><div class="marca-sub">${esc(db.empresa.nome)}</div></div>
-      <div id="sinc-estado"></div><div class="utilizador"><div><div class="nome">${esc(u.nome)}</div><div class="papel">${PAPEIS[u.papel]}</div></div><div class="avatar">${esc(ini2)}</div><button class="icone-btn" title="Sair" data-acc="sair">${ic('sair', 18)}</button></div></div>
+      <div id="act-estado"></div><div id="sinc-estado"></div><div class="utilizador"><div><div class="nome">${esc(u.nome)}</div><div class="papel">${PAPEIS[u.papel]}</div></div><div class="avatar">${esc(ini2)}</div><button class="icone-btn" title="Sair" data-acc="sair">${ic('sair', 18)}</button></div></div>
     <div class="escolha-corpo"><div class="data">${esc(dataTxt.charAt(0).toUpperCase() + dataTxt.slice(1))}</div><h1>${saud()}, ${esc(u.nome.split(' ')[0])}.<br><span>Onde vamos trabalhar hoje?</span></h1>
       <div class="portas" style="--n:${ops.length}">${portas}</div></div>
     <div class="escolha-rod"><span>Carregue em ${ops.map((_, i) => `<b>${i + 1}</b>`).join(', ')} para abrir</span><span>${APP.nome} ${APP.versao} · ${NATIVO ? 'funciona sem internet' : 'modo de demonstração'}</span></div></div>`;

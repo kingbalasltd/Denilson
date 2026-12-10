@@ -9,4 +9,8 @@ contextBridge.exposeInMainWorld('hd', {
   abrirBackup: () => ipcRenderer.invoke('hd:abrirBackup'),
   abrirPasta: () => ipcRenderer.invoke('hd:abrirPasta'),
   apagarTudo: () => ipcRenderer.invoke('hd:apagarTudo'),
+  actVerificar: () => ipcRenderer.invoke('hd:actVerificar'),
+  actInstalar: () => ipcRenderer.invoke('hd:actInstalar'),
+  arranqueOk: () => ipcRenderer.invoke('hd:arranqueOk'),
+  reiniciar: () => ipcRenderer.invoke('hd:reiniciar'),
 });
