@@ -1,1 +1,1 @@
-{"main_module":"worker.mjs","compatibility_date":"2025-01-01","bindings":[{"type":"durable_object_namespace","name":"DEMO","class_name":"Demo"}]}
+{"main_module":"worker.mjs","compatibility_date":"2025-01-01","bindings":[{"type":"durable_object_namespace","name":"DEMO","class_name":"Demo"},{"type":"kv_namespace","name":"MEDIA","namespace_id":"b71e8266edc34187ae462102e9360294"}]}
