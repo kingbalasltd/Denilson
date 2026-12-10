@@ -10,7 +10,7 @@
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, POST, PUT, OPTIONS',
   'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Chave-Admin',
   'Access-Control-Max-Age': '86400',
 };
@@ -48,6 +48,26 @@ export async function tratar(req, env) {
     const url = new URL(req.url), rota = url.pathname.replace(/\/+$/, '') || '/';
     try {
       if (rota === '/' || rota === '/saude') return json({ ok: true, servico: 'HD Gestão — sincronização', hora: Date.now() });
+
+      // ---------- anexos (fotos de requisições, recibos…) — cada empresa só vê os seus ----------
+      const ma = /^\/anexo\/([a-f0-9]{24})$/.exec(rota);
+      if (ma) {
+        const d = await dispositivo(req, env); if (!d) return erro('Computador não autorizado.', 401);
+        if (!env.ANEXOS) return erro('Anexos indisponíveis no servidor.', 503);
+        const chave = `g${d.grupo}/${ma[1]}`;
+        if (req.method === 'PUT') {
+          const buf = await req.arrayBuffer();
+          if (!buf.byteLength || buf.byteLength > 10 * 1024 * 1024) return erro('Ficheiro vazio ou demasiado grande (máximo 10 MB).', 413);
+          await env.ANEXOS.put(chave, buf, { metadata: { tipo: (req.headers.get('Content-Type') || 'application/octet-stream').slice(0, 60), disp: d.disp, quando: Date.now() } });
+          return json({ ok: true });
+        }
+        if (req.method === 'GET') {
+          const r = await env.ANEXOS.getWithMetadata(chave, { type: 'arrayBuffer' });
+          if (!r?.value) return erro('Anexo não encontrado.', 404);
+          return new Response(r.value, { headers: { ...CORS, 'Content-Type': r.metadata?.tipo || 'application/octet-stream', 'Cache-Control': 'private, max-age=31536000, immutable' } });
+        }
+        return erro('Método não permitido.', 405);
+      }
 
       // ---------- administração (quem instala o sistema) ----------
       if (rota.startsWith('/admin/')) {
@@ -160,7 +180,7 @@ export class Loja {
     for (const q of ESQUEMA.split(';').map(x => x.replace(/--.*$/gm, '').trim()).filter(Boolean)) this.storage.sql.exec(q);
     this.db = comoD1(this.storage.sql, this.storage);
   }
-  fetch(req) { return tratar(req, { DB: this.db, CHAVE_ADMIN: this.env.CHAVE_ADMIN }); }
+  fetch(req) { return tratar(req, { DB: this.db, CHAVE_ADMIN: this.env.CHAVE_ADMIN, ANEXOS: this.env.ANEXOS }); }
 }
 
 // Todos os pedidos vão para uma só Loja (os dados de cada empresa ficam separados pela coluna grupo)

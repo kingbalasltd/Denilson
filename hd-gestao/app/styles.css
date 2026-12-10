@@ -348,8 +348,8 @@ input[type=checkbox]{accent-color:var(--tinta)}
 
 /* permissões: esconde o que o utilizador não pode fazer (o clique também é bloqueado) */
 html[data-sem~="apagar"] [data-acc="apagar"],
-html[data-sem~="editar"] :is([data-acc="editar"],[data-acc="acertar-stock"],[data-acc="cancelar-encomenda"],[data-acc="t-cancelar"],[data-acc="p-anular"]),
-html[data-sem~="lancar"] :is([data-acc^="nova-"],[data-acc^="novo-"],[data-acc^="t-nova-"],[data-acc^="t-novo-"],[data-acc^="p-novo-"],[data-acc="t-desp-viagem"]):not([data-acc="novo-utilizador"]){display:none!important}
+html[data-sem~="editar"] :is([data-acc="editar"],[data-acc="acertar-stock"],[data-acc="t-acertar-dep"],[data-acc="t-dep-minimo"],[data-acc="p-ponto-config"],[data-acc="cancelar-encomenda"],[data-acc="t-cancelar"],[data-acc="p-anular"]),
+html[data-sem~="lancar"] :is([data-acc^="nova-"],[data-acc^="novo-"],[data-acc^="t-nova-"],[data-acc^="t-novo-"],[data-acc^="p-novo-"],[data-acc^="p-nova-"],[data-acc="t-desp-viagem"]):not([data-acc="novo-utilizador"]){display:none!important}
 /* formulário de permissões */
 .perm-sec{grid-column:1/-1;margin-top:6px}
 .perm-sec h4{margin:4px 0 8px;font-size:13.5px;color:var(--tinta-media,#445);display:flex;align-items:center;gap:10px}
@@ -370,3 +370,59 @@ html[data-sem~="lancar"] :is([data-acc^="nova-"],[data-acc^="novo-"],[data-acc^=
 .perm-pag .din{font-size:10px;color:#b07a00;font-weight:700}
 .perm-bloq{opacity:.5;pointer-events:none}
 .perm-resumo{font-size:12px;color:var(--tinta-suave)}
+
+/* depósito de combustível */
+.dep-cartao{padding:18px 20px}.mb{margin-bottom:14px}
+.dep-cab{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.dep-cab h3{margin:0;font-size:16px}
+.dep-icone{width:44px;height:44px;border-radius:12px;background:#eaf2fb;color:var(--azul);display:grid;place-items:center;flex:none}
+.dep-accoes{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.dep-kpis{margin-top:16px;gap:14px}
+.dep-kpis>div{border:1px solid var(--linha);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.dep-kpis b{font-size:20px}.dep-kpis .dep-litros{font-size:26px;color:var(--azul)}.dep-kpis .dep-baixo{color:var(--vermelho)}
+.dep-barra{height:6px;background:#eef1f5;border-radius:4px;overflow:hidden;margin:6px 0 2px}.dep-barra i{display:block;height:100%;background:#1f9d5a}.dep-barra i.baixo{background:var(--vermelho)}
+.dep-mais{color:#1f8a4c}.dep-menos{color:var(--vermelho)}
+/* anexos */
+.anexos-campo{border:1.5px dashed var(--linha);border-radius:10px;padding:10px 12px;transition:.15s}
+.anexos-campo.arrastar{border-color:var(--azul);background:#f2f7fd}
+.anexos-rot{display:block;font-size:12.5px;font-weight:600;color:var(--tinta-media,#445);margin-bottom:8px}
+.anexos-zona{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.anexos-lista{display:contents}
+.anexo-mini{position:relative;width:72px;height:72px;border-radius:8px;overflow:hidden;border:1px solid var(--linha);cursor:zoom-in;background:#f5f6f8}
+.anexo-mini img{width:100%;height:100%;object-fit:cover}
+.anexo-tirar{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:14px;line-height:18px;padding:0;cursor:pointer}
+.anexo-pdf{width:100%;height:100%;display:grid;place-items:center;font-weight:800;color:#b3261e;font-size:13px}
+.anexo-pdf.grande{width:90px;height:110px;margin:0 auto;border:1px solid var(--linha);border-radius:8px;font-size:20px}
+.anexos-add{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--azul);color:var(--azul);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;background:#fff}
+.anexos-dica{font-size:12px}.anexos-erro{color:var(--vermelho);font-size:12.5px;margin-top:6px}.anexos-erro:empty{display:none}
+.anexo-visor{text-align:center;background:#f5f6f8;border-radius:8px;max-height:70vh;overflow:auto}
+.anexo-img{max-width:100%;display:block;margin:0 auto}
+.anexo-nav{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.anexo-clip{position:relative;color:var(--azul)}.anexo-clip small{position:absolute;top:-2px;right:-4px;font-size:9px;background:var(--azul);color:#fff;border-radius:8px;padding:0 4px}
+.anexo-sobre{z-index:1001}
+
+/* ---------- assiduidade (relógio de ponto) ---------- */
+.pm-wrap{max-height:70vh}
+.ponto-mapa{border-collapse:separate;border-spacing:0;font-size:12.5px}
+.ponto-mapa th,.ponto-mapa td{padding:0}
+.ponto-mapa thead th{position:sticky;top:0;z-index:2;background:var(--sup);text-align:center;font-weight:600;min-width:26px;padding:6px 2px;line-height:1.1}
+.ponto-mapa thead th small{display:block;font-weight:400;color:var(--tinta-suave);font-size:10px}
+.ponto-mapa .pm-nome{position:sticky;left:0;z-index:1;background:var(--sup);text-align:left;min-width:190px;padding:6px 12px;white-space:nowrap}
+.ponto-mapa thead .pm-nome{z-index:3}
+.ponto-mapa .pm-nome .l2{font-size:11px;color:var(--tinta-suave);font-weight:400}
+.ponto-mapa td.num,.ponto-mapa th.num{padding:6px 10px;text-align:right}
+.ponto-mapa tbody tr+tr td{border-top:1px solid var(--linha-suave)}
+.pm-c{text-align:center;cursor:pointer;font-weight:600;height:34px;border-left:2px solid var(--sup)}
+.pm-c:hover{outline:2px solid var(--pri-600);outline-offset:-2px}
+.pm-fds{background:repeating-linear-gradient(135deg,transparent 0 4px,rgba(120,120,120,.08) 4px 6px)}
+.pm-hoje{color:var(--pri-600)}
+.pd-ok{background:#e6f4ea;color:#1e7b34}
+.pd-atr{background:#fff3d6;color:#8a5a00}
+.pd-inc{background:#fdebd3;color:#9a4a00}
+.pd-fal{background:#fde2e1;color:#b42318}
+.pd-just{background:#e5edff;color:#2a4fb0}
+.pd-folga{color:#888}
+.pm-tfal{color:#b42318;font-weight:700}
+.pm-legenda{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--tinta-suave);margin-left:auto;align-items:center}
+.pm-legenda span{display:inline-flex;gap:5px;align-items:center}
+.pm-legenda i{font-style:normal;font-weight:700;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px}

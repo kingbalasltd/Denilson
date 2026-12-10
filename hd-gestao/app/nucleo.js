@@ -2,7 +2,7 @@
    Um só sistema para os negócios do grupo (fábrica de blocos e transportes). Funciona sem internet. */
 'use strict';
 
-const APP = { nome: 'HD Gestão', versao: '1.2.1', autor: 'KingBalas Ltd' };
+const APP = { nome: 'HD Gestão', versao: '1.3.0', autor: 'KingBalas Ltd' };
 const NATIVO = typeof window !== 'undefined' && !!window.hd;   // dentro do programa Windows (Electron)
 const CHAVE_DB = 'hd-gestao-db-v1';
 const CHAVE_SESSAO = 'hd-gestao-sessao';
@@ -754,7 +754,8 @@ function campoHTML(c, v) {
   else input = `<input type="${c.t || 'text'}" ${attrs} value="${esc(val)}" ${c.ph ? `placeholder="${esc(c.ph)}"` : ''}>` + (c.lista ? `<datalist id="dl-${c.n}">${c.lista.map(x => `<option value="${esc(x)}">`).join('')}</datalist>` : '');
   return `<div class="campo ${c.cheio ? 'cheio' : ''}"><label>${c.l}${c.req ? ' *' : ''}</label>${input}${c.ajuda ? `<div class="ajuda">${c.ajuda}</div>` : ''}</div>`;
 }
-function abrirForm({ titulo, campos, valores = {}, guardar, largo, extra = '' }) {
+function abrirForm({ titulo, campos, valores = {}, guardar, largo, extra = '', anexos: comAnexos }) {
+  if (comAnexos) campos = [...campos, { n: 'requisicao', l: 'Nº da requisição / documento', ph: 'Ex.: REQ-0153' }, { html: campoAnexos(valores.anexos, comAnexos === true ? undefined : comAnexos) }];
   abrirModal({ titulo, largo, corpo: `<form class="form" id="f-modal">${campos.map(c => c.html ? `<div class="campo cheio">${c.html}</div>` : campoHTML(c, valores[c.n])).join('')}${extra}</form>`,
     aoGuardar: async () => {
       const f = $('#f-modal'); const v = {};
@@ -769,8 +770,10 @@ function abrirForm({ titulo, campos, valores = {}, guardar, largo, extra = '' })
         if (c.int && (x === '' || Number.isNaN(x))) x = null;
         v[c.n] = x;
       }
+      const ax = f.querySelector('.anexos-campo'); if (ax) v.anexos = JSON.parse(ax.dataset.lista || '[]');
       const erro = await guardar(v, f);
       if (erro) return erroModal(erro);
+      if (ax) confirmarAnexos(ax);
       guardarDB(); fecharModal(); redesenhar();
     } });
 }
