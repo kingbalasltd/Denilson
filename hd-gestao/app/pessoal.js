@@ -34,7 +34,14 @@ const pessoal = {
     const ds = this.descontos(m, mes, p.k), g = { ali: 0, fal: 0, val: 0, out: 0 };
     for (const d of ds) g[GRUPO_DESC[d.tipo] || 'out'] += +d.valor || 0;
     const pg = this.pago(m, mes, p.k), base = pg ? pg.base : p.salario, tot = g.ali + g.fal + g.val + g.out;
-    return { p, ds, g, base, tot, dias: soma(ds.filter(d => d.tipo === 'Falta'), d => +d.dias || 0), liquido: pg ? pg.liquido : Math.max(0, base - tot), excesso: tot > base + 0.001, pg };
+    const vp = this.viagensPremio(m, mes, p.k), prem = pg ? +pg.premios || 0 : soma(vp, v => +v.premio || 0);
+    return { p, ds, g, base, tot, vp, prem, dias: soma(ds.filter(d => d.tipo === 'Falta'), d => +d.dias || 0), liquido: pg ? pg.liquido : Math.max(0, base + prem - tot), excesso: tot > base + prem + 0.001, pg };
+  },
+  // prémios por viagem (motoristas): entram no salário do mês da viagem
+  viagensPremio(m, mes, k) {
+    if (m !== 't' || !String(k).startsWith('M:')) return [];
+    const id = +String(k).slice(2);
+    return db.viagens.filter(v => v.motoristaId === id && v.estado !== 'Cancelada' && +v.premio > 0 && mesDe(v.data) === mes).sort((a, b) => a.data.localeCompare(b.data));
   },
   folha(m, mes) {
     return this.pessoas(m, true).filter(p => p.estado !== 'Inactivo' || this.pago(m, mes, p.k) || this.descontos(m, mes, p.k).length).map(p => this.linha(m, mes, p));
@@ -106,16 +113,16 @@ function paginasPessoal(m) {
       const fol = pessoal.folha(m, mes), porPagar = fol.filter(l => !l.pg && l.base > 0);
       const T = k => soma(fol, l => k(l));
       const N = v => nfMoeda.format(v || 0);
-      const corpo = `<table><thead><tr><th>Nº</th><th>Trabalhador</th><th class="num">Salário base</th><th class="num">Alimentação</th><th class="num">Faltas</th><th class="num">Vales e dívidas</th><th class="num">Outros</th><th class="num">Total descontos</th><th class="num">Líquido</th><th>Estado</th><th class="nao-imprimir"></th></tr></thead><tbody>
-        ${fol.map((l, i) => `<tr><td>${i + 1}</td><td><b>${esc(l.p.nome)}</b><div class="l2">${esc(l.p.funcao)}</div>${l.excesso ? '<div class="l2 t-vermelho">descontos maiores que o salário</div>' : ''}</td><td class="num">${N(l.base)}</td>
+      const corpo = `<table><thead><tr><th>Nº</th><th>Trabalhador</th><th class="num">Salário base</th>${m === 't' ? '<th class="num">Prémios</th>' : ''}<th class="num">Alimentação</th><th class="num">Faltas</th><th class="num">Vales e dívidas</th><th class="num">Outros</th><th class="num">Total descontos</th><th class="num">Líquido</th><th>Estado</th><th class="nao-imprimir"></th></tr></thead><tbody>
+        ${fol.map((l, i) => `<tr><td>${i + 1}</td><td><b>${esc(l.p.nome)}</b><div class="l2">${esc(l.p.funcao)}</div>${l.excesso ? '<div class="l2 t-vermelho">descontos maiores que o salário</div>' : ''}</td><td class="num">${N(l.base)}</td>${m === 't' ? `<td class="num">${l.prem ? '+' + N(l.prem) + (l.vp.length ? `<div class="l2">${l.vp.length} viagem(ns)</div>` : '') : '—'}</td>` : ''}
           <td class="num">${l.g.ali ? N(l.g.ali) : '—'}</td><td class="num">${l.g.fal ? N(l.g.fal) + `<div class="l2">${fmtQ(l.dias)} dia(s)</div>` : '—'}</td><td class="num">${l.g.val ? N(l.g.val) : '—'}</td><td class="num">${l.g.out ? N(l.g.out) : '—'}</td>
           <td class="num">${l.tot ? '−' + N(l.tot) : '—'}</td><td class="num"><b>${N(l.liquido)}</b></td><td>${l.pg ? etq('Pago') + `<div class="l2">${fmtData(l.pg.data)} · ${esc(l.pg.metodo || '')}</div>` : etq('Por pagar')}</td>
-          <td class="accoes-linha nao-imprimir">${btn(ic('ficheiro', 13) + 'Recibo', 'p-recibo', `data-k="${l.p.k}" data-mes="${mes}"`, 'peq')}${l.pg ? btn('Anular', 'p-anular', `data-id="${l.pg.id}"`, 'peq') : l.base > 0 ? btn('Pagar', 'p-pagar', `data-k="${l.p.k}" data-mes="${mes}"`, 'peq pri') : ''}</td></tr>`).join('') || '<tr><td colspan="11" class="vazio">Sem trabalhadores neste mês.</td></tr>'}
-        </tbody><tfoot><tr><td colspan="2">Total (${fol.length} trabalhadores)</td><td class="num">${N(T(l => l.base))}</td><td class="num">${N(T(l => l.g.ali))}</td><td class="num">${N(T(l => l.g.fal))}</td><td class="num">${N(T(l => l.g.val))}</td><td class="num">${N(T(l => l.g.out))}</td><td class="num">−${N(T(l => l.tot))}</td><td class="num">${N(T(l => l.liquido))}</td><td colspan="2"></td></tr></tfoot></table>
+          <td class="accoes-linha nao-imprimir">${btn(ic('ficheiro', 13) + 'Recibo', 'p-recibo', `data-k="${l.p.k}" data-mes="${mes}"`, 'peq')}${l.pg ? btn('Anular', 'p-anular', `data-id="${l.pg.id}"`, 'peq') : l.base > 0 ? btn('Pagar', 'p-pagar', `data-k="${l.p.k}" data-mes="${mes}"`, 'peq pri') : ''}</td></tr>`).join('') || `<tr><td colspan="${m === 't' ? 12 : 11}" class="vazio">Sem trabalhadores neste mês.</td></tr>`}
+        </tbody><tfoot><tr><td colspan="2">Total (${fol.length} trabalhadores)</td><td class="num">${N(T(l => l.base))}</td>${m === 't' ? `<td class="num">+${N(T(l => l.prem))}</td>` : ''}<td class="num">${N(T(l => l.g.ali))}</td><td class="num">${N(T(l => l.g.fal))}</td><td class="num">${N(T(l => l.g.val))}</td><td class="num">${N(T(l => l.g.out))}</td><td class="num">−${N(T(l => l.tot))}</td><td class="num">${N(T(l => l.liquido))}</td><td colspan="2"></td></tr></tfoot></table>
         <div style="display:flex;justify-content:space-between;margin-top:60px;gap:40px"><div style="border-top:1px solid #333;flex:1;padding-top:6px;text-align:center;font-size:12px">Preparado por</div><div style="border-top:1px solid #333;flex:1;padding-top:6px;text-align:center;font-size:12px">Aprovado por</div></div>`;
-      return cabecalho('Folha de salários', 'Salário base, descontos do mês e valor líquido a pagar a cada trabalhador.',
+      return cabecalho('Folha de salários', m === 't' ? 'Salário base, prémios das viagens, descontos do mês e valor líquido a pagar.' : 'Salário base, descontos do mês e valor líquido a pagar a cada trabalhador.',
         btn(ic('descarregar', 15) + 'Excel (CSV)', 'csv') + btn(ic('imprimir', 15) + 'Imprimir folha', 'imprimir') + (porPagar.length ? btnPri(`Pagar ${porPagar.length === fol.length ? 'todos' : 'os restantes'} (${porPagar.length})`, 'p-pagar', `data-mes="${mes}"`) : ''))
-        + `<div class="grelha g4">${kpi('Salários base', fmtCurto(T(l => l.base)), fmtMT(T(l => l.base)), 'carteira', 'azul')}${kpi('Descontos', fmtCurto(T(l => l.tot)), `${soma(fol, l => l.ds.length)} registo(s)`, 'dinheiro', 'ambar')}
+        + `<div class="grelha g4">${kpi('Salários base', fmtCurto(T(l => l.base)), T(l => l.prem) ? `+ ${fmtMT(T(l => l.prem))} em prémios` : fmtMT(T(l => l.base)), 'carteira', 'azul')}${kpi('Descontos', fmtCurto(T(l => l.tot)), `${soma(fol, l => l.ds.length)} registo(s)`, 'dinheiro', 'ambar')}
           ${kpi('Líquido a pagar', fmtCurto(T(l => l.liquido)), fmtMT(T(l => l.liquido)), 'ok', 'verde')}${kpi('Pagos', `${fol.filter(l => l.pg).length} / ${fol.length}`, porPagar.length ? `${porPagar.length} por pagar · ${fmtMT(soma(porPagar, l => l.liquido))}` : 'Mês fechado', 'carteira', 'roxo')}</div>
         <div class="cartao mt nao-imprimir" style="margin-bottom:14px"><div class="filtros" style="border:0"><label class="t-suave" style="font-size:13px">Mês</label><input type="month" data-filtro="${P}.mes" value="${esc(mes)}"></div></div>`
         + relatorioHTML(`Folha de salários — ${mesLongo(mes)}`, nomeNeg(m) + ' · valores em MZN', corpo).replace('class="relatorio"', 'class="relatorio largo"');
@@ -195,13 +202,13 @@ Object.assign(ACC, {
     const linhas = pessoal.folha(m, mes).filter(l => !l.pg && l.base > 0 && (!d.k || l.p.k === d.k));
     if (!linhas.length) return toast('Não há salários por pagar neste mês.');
     const total = soma(linhas, l => l.liquido);
-    const resumo = `<div class="campo cheio"><table class="itens-enc"><thead><tr><th>Trabalhador</th><th class="num">Base</th><th class="num">Descontos</th><th class="num">Líquido</th></tr></thead><tbody>${linhas.map(l => `<tr><td>${esc(l.p.nome)}</td><td class="num">${fmtMT(l.base)}</td><td class="num">${l.tot ? '−' + fmtMT(l.tot) : '—'}</td><td class="num"><b>${fmtMT(l.liquido)}</b></td></tr>`).join('')}</tbody></table>
+    const resumo = `<div class="campo cheio"><table class="itens-enc"><thead><tr><th>Trabalhador</th><th class="num">Base</th>${linhas.some(l => l.prem) ? '<th class="num">Prémios</th>' : ''}<th class="num">Descontos</th><th class="num">Líquido</th></tr></thead><tbody>${linhas.map(l => `<tr><td>${esc(l.p.nome)}</td><td class="num">${fmtMT(l.base)}</td>${linhas.some(l => l.prem) ? `<td class="num">${l.prem ? '+' + fmtMT(l.prem) : '—'}</td>` : ''}<td class="num">${l.tot ? '−' + fmtMT(l.tot) : '—'}</td><td class="num"><b>${fmtMT(l.liquido)}</b></td></tr>`).join('')}</tbody></table>
       <div style="text-align:right;font-size:17px;margin-top:10px">Total a pagar: <b>${fmtMT(total)}</b></div></div>`;
     abrirForm({ titulo: linhas.length === 1 ? `Pagar salário de ${linhas[0].p.nome} — ${fmtMes(mes)}` : `Pagar salários de ${mesLongo(mes)}`, largo: linhas.length > 1, valores: { data: hoje(), metodo: 'Transferência' },
       campos: [{ html: resumo }, { n: 'data', l: 'Data do pagamento', t: 'date', req: 1 }, { n: 'metodo', l: 'Pago por', t: 'select', opts: METODOS }],
       guardar(v) {
         const desp = inserir(tabDesp(m), { data: v.data, categoria: 'Salários', descricao: linhas.length === 1 ? `Salário de ${linhas[0].p.nome} — ${fmtMes(mes)}` : `Salários de ${fmtMes(mes)} — ${linhas.length} trabalhadores`, valor: Math.round(total * 100) / 100, metodo: v.metodo, origem: 'SALARIOS' });
-        for (const l of linhas) inserir('salarios', { negocio: m, mes, pessoa: l.p.k, base: l.base, descontos: l.tot, liquido: l.liquido, data: v.data, metodo: v.metodo, despesaId: desp.id });
+        for (const l of linhas) inserir('salarios', { negocio: m, mes, pessoa: l.p.k, base: l.base, premios: l.prem, descontos: l.tot, liquido: l.liquido, data: v.data, metodo: v.metodo, despesaId: desp.id });
         auditar('Pagou salários', `${fmtMes(mes)} — ${linhas.length} trabalhador(es), ${fmtMT(total)}`);
         setTimeout(() => toast(`Pago: ${fmtMT(total)} — registado nas despesas (Salários)`), 50);
       } });
@@ -220,6 +227,7 @@ Object.assign(ACC, {
       <p><b>Trabalhador:</b> ${esc(p.nome)}<br><b>Função:</b> ${esc(p.funcao)}${p.reg.bi ? ` · <b>BI:</b> ${esc(p.reg.bi)}` : ''}${p.reg.nuit ? ` · <b>NUIT:</b> ${esc(p.reg.nuit)}` : ''}</p>
       <table><thead><tr><th>Descrição</th><th>Data</th><th class="num">Valor</th></tr></thead><tbody>
       <tr><td><b>Salário base</b></td><td></td><td class="num"><b>${fmtMT(l.base)}</b></td></tr>
+      ${l.vp.map(v => `<tr><td>Prémio — viagem ${esc(v.numero)} (${esc(v.origem)} → ${esc(v.destino)})</td><td>${fmtData(v.data)}</td><td class="num">+${fmtMT(v.premio)}</td></tr>`).join('')}${l.pg && l.prem && !l.vp.length ? `<tr><td>Prémios das viagens</td><td></td><td class="num">+${fmtMT(l.prem)}</td></tr>` : ''}
       ${l.ds.map(x => `<tr><td>${esc(x.tipo)} — ${esc(x.descricao || '')}${x.prestacao ? ` (prestação ${esc(x.prestacao)})` : ''}${x.tipo === 'Falta' ? ` · ${fmtQ(x.dias)} dia(s)` : ''}</td><td>${fmtData(x.data)}</td><td class="num">−${fmtMT(x.valor)}</td></tr>`).join('')}
       </tbody><tfoot><tr><td colspan="2">Total de descontos</td><td class="num">−${fmtMT(l.tot)}</td></tr><tr><td colspan="2" style="font-size:16px">Líquido a receber</td><td class="num" style="font-size:16px">${fmtMT(l.liquido)}</td></tr></tfoot></table>
       <p style="margin-top:14px">${l.pg ? `Pago em ${fmtData(l.pg.data)} por ${esc(l.pg.metodo || '')}.` : 'Ainda por pagar.'}</p>
@@ -298,7 +306,19 @@ MIGRACOES.push(() => {
     const linhas = pessoal.folha(neg, mm).filter(l => l.base > 0), tot = soma(linhas, l => l.liquido);
     const dp = antigas[0]; Object.assign(dp, { valor: Math.round(tot * 100) / 100, descricao: `Salários de ${fmtMes(mm)} — ${linhas.length} trabalhadores`, origem: 'SALARIOS', metodo: 'Transferência' });
     for (const x of antigas.slice(1)) remover(tabDesp(neg), x.id);
-    for (const l of linhas) inserir('salarios', { negocio: neg, mes: mm, pessoa: l.p.k, base: l.base, descontos: l.tot, liquido: l.liquido, data: dp.data, metodo: 'Transferência', despesaId: dp.id });
+    for (const l of linhas) inserir('salarios', { negocio: neg, mes: mm, pessoa: l.p.k, base: l.base, premios: l.prem, descontos: l.tot, liquido: l.liquido, data: dp.data, metodo: 'Transferência', despesaId: dp.id });
+  }
+  return true;
+});
+
+/* demonstração: prémios dos motoristas nas viagens do mês corrente (meses já pagos não mexem) */
+MIGRACOES.push(() => {
+  if (!db.demo || db.premioDemo || !db.viagens?.length) return false;
+  db.premioDemo = true;
+  let s = 11; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (const v of db.viagens) {
+    if (v.estado === 'Cancelada' || !v.motoristaId || mesDe(v.data) < mesDe(hoje()) || pessoal.pago('t', mesDe(v.data), 'M:' + v.motoristaId) || r() < 0.3) continue;
+    v.premio = Math.max(500, Math.round((+v.distancia || 300) * 2.5 / 250) * 250);
   }
   return true;
 });
