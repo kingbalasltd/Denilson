@@ -48,13 +48,14 @@ function sincDespesaAcerto(c) {
 FORMS.abastecimentos = (reg, pre = {}) => {
   const est = deposito.estado();
   const origemPadrao = est.litros > 0 ? 'Depósito' : 'Posto';
-  const val = reg || { data: hoje(), origem: origemPadrao, metodo: 'Numerário', precoLitro: db.abastecimentos.filter(a => a.origem !== 'Depósito').at(-1)?.precoLitro || 87.5, ...pre };
+  const val = reg ? { ...reg, quem: reg.trabalhadorId ? 'T:' + reg.trabalhadorId : reg.motoristaId ? 'M:' + reg.motoristaId : '' } : { data: hoje(), origem: origemPadrao, metodo: 'Numerário', precoLitro: db.abastecimentos.filter(a => a.origem !== 'Depósito').at(-1)?.precoLitro || 87.5, ...pre };
   if (reg && !reg.origem) val.origem = 'Posto';
+  if (!reg && val.motoristaId && !val.quem) val.quem = 'M:' + val.motoristaId;
   if (!reg && val.veiculoId) val.odometro = porId('veiculos', val.veiculoId)?.km || '';
   abrirForm({ titulo: reg ? 'Editar abastecimento' : 'Registar abastecimento', largo: true, valores: val, anexos: 'Foto da requisição / recibo',
     campos: [
       { n: 'origem', l: 'De onde veio o combustível', t: 'select', opts: [['Depósito', `Depósito da empresa (stock: ${fmtQ(est.litros)} L)`], ['Posto', 'Posto de abastecimento (compra)']], req: 1, cheio: 1 },
-      { n: 'data', l: 'Data', t: 'date', req: 1 }, { n: 'veiculoId', l: 'Veículo', t: 'select', opts: optVeic(!!reg), req: 1, int: 1 }, { n: 'motoristaId', l: 'Motorista', t: 'select', opts: optMot(true), vazio: '—', int: 1 },
+      { n: 'data', l: 'Data', t: 'date', req: 1 }, { n: 'veiculoId', l: 'Veículo', t: 'select', opts: optVeic(!!reg), req: 1, int: 1 }, { n: 'quem', l: 'Motorista / operador', t: 'select', opts: optQuem(!!reg), vazio: '—', ajuda: 'Motoristas e todos os trabalhadores registados' },
       { n: 'viagemId', l: 'Viagem (opcional)', t: 'select', opts: db.viagens.filter(x => x.estado !== 'Cancelada').slice(-40).reverse().map(x => [x.id, `${x.numero} — ${nomeVeic(x.veiculoId)} — ${x.origem} → ${x.destino}`]), vazio: '— Nenhuma —', int: 1 },
       { n: 'litros', l: 'Litros', t: 'number', min: 0.1, step: 0.01, req: 1 }, { n: 'odometro', l: 'Odómetro / horímetro', t: 'number', min: 0, nulo: 1, ajuda: 'km nas viaturas, horas nas máquinas — serve para calcular o consumo' },
       { n: 'posto', l: 'Posto', lista: FORNECEDORES_COMB }, { n: 'precoLitro', l: 'Preço por litro (MZN)', t: 'number', min: 0, step: 0.01 },
@@ -72,7 +73,8 @@ FORMS.abastecimentos = (reg, pre = {}) => {
       v.total = arred(v.litros * v.precoLitro);
       const ve = porId('veiculos', v.veiculoId);
       if (v.odometro && ve && !reg && v.odometro + 1 < (ve.km || 0) - 50000) return `A leitura parece errada (muito abaixo dos ${fmtLeit(ve)} registados).`;
-      const vi = porId('viagens', v.viagemId); if (vi && !v.motoristaId) v.motoristaId = vi.motoristaId;
+      const q = String(v.quem || ''); delete v.quem; v.motoristaId = q.startsWith('M:') ? +q.slice(2) : null; v.trabalhadorId = q.startsWith('T:') ? +q.slice(2) : null;
+      const vi = porId('viagens', v.viagemId); if (vi && !v.motoristaId && !v.trabalhadorId) v.motoristaId = vi.motoristaId;
       const a = reg ? actualizar('abastecimentos', reg.id, v) : inserir('abastecimentos', v);
       sincDespesaAbast(a); auditar('Abastecimento', `${nomeVeic(v.veiculoId)} — ${fmtQ(v.litros)} L (${v.origem === 'Depósito' ? 'do depósito' : 'posto'})`);
       setTimeout(() => toast(v.origem === 'Depósito' ? `Abastecimento do depósito: ${fmtQ(v.litros)} L. Ficam ${fmtQ(deposito.estado().litros)} L no depósito.` : `Abastecimento registado: ${fmtQ(v.litros)} L — ${fmtMT(v.total)}`), 50);
@@ -145,7 +147,7 @@ REGRAS_APAGAR.cdeposito = (reg, fase) => {
       </div></div>`;
     const tabela = painel('Movimentos do depósito', 'Compras, saídas para camiões e acertos, no período', `<div class="tabela-wrap"><table><thead><tr><th>Data</th><th>Movimento</th><th>Detalhe</th><th class="num">Litros</th>${din ? '<th class="num">Preço/L</th><th class="num">Valor</th>' : ''}<th class="num">Saldo</th><th></th></tr></thead><tbody>
       ${mov.map(m => { const r = m.r, lit = m.k === 'Saída' ? -r.litros : +r.litros;
-        const det = m.k === 'Compra' ? `${esc(r.fornecedor || '')}${r.recibo ? `<div class="l2">Factura ${esc(r.recibo)}</div>` : ''}` : m.k === 'Saída' ? `${esc(nomeVeic(r.veiculoId))}<div class="l2">${esc(nomeMot(r.motoristaId))}</div>` : `${esc(r.motivo || '')}${r.nota ? `<div class="l2">${esc(r.nota)}</div>` : ''}`;
+        const det = m.k === 'Compra' ? `${esc(r.fornecedor || '')}${r.recibo ? `<div class="l2">Factura ${esc(r.recibo)}</div>` : ''}` : m.k === 'Saída' ? `${esc(nomeVeic(r.veiculoId))}<div class="l2">${esc(nomeQuem(r))}</div>` : `${esc(r.motivo || '')}${r.nota ? `<div class="l2">${esc(r.nota)}</div>` : ''}`;
         const val = m.k === 'Compra' ? r.total : m.k === 'Saída' ? r.total : r.valorPerda ? -r.valorPerda : 0;
         return `<tr><td>${fmtData(m.data)}</td><td>${etq(m.k)}${r.requisicao ? `<div class="l2">Req. ${esc(r.requisicao)}</div>` : ''}</td><td>${det}</td><td class="num ${lit < 0 ? 'dep-menos' : 'dep-mais'}"><b>${lit > 0 ? '+' : ''}${fmtQ(lit)}</b></td>${din ? `<td class="num">${m.k !== 'Acerto' ? fmtMT(r.precoLitro) : ''}</td><td class="num">${val ? fmtMT(val) : ''}</td>` : ''}<td class="num">${fmtQ(Math.round(m.saldo))}</td>${accLinha(m.tab, r.id, clipAnexos(r, m.tab))}</tr>`; }).join('') || `<tr><td colspan="8" class="vazio">${e.usado || db.abastecimentos.some(a => a.origem === 'Depósito') ? 'Sem movimentos no período.' : 'Ainda não registou nenhuma compra para o depósito.'}</td></tr>`}
       </tbody></table></div>`, '', true);
