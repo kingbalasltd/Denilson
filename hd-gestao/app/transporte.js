@@ -2,7 +2,15 @@
 'use strict';
 const PT = {};
 
-const TIPOS_VEIC = ['Camião', 'Camião basculante', 'Tractor + semi-reboque', 'Carrinha', 'Ligeiro', 'Autocarro'];
+const TIPOS_VEIC = ['Camião', 'Camião basculante', 'Tractor + semi-reboque', 'Camião-cisterna', 'Camião-grua', 'Carrinha', 'Ligeiro', 'Autocarro', 'Mota', 'Reboque'];
+// máquinas e equipamentos: medem-se em horas de trabalho (horímetro), não em km
+const TIPOS_MAQ = ['Empilhadora', 'Pá carregadora', 'Retroescavadora', 'Escavadora', 'Bulldozer', 'Motoniveladora', 'Cilindro compactador', 'Grua', 'Betoneira', 'Dumper', 'Tractor agrícola', 'Gerador', 'Compressor', 'Bomba de água'];
+const TODOS_TIPOS = [...TIPOS_VEIC, ...TIPOS_MAQ];
+const porHoras = v => v ? (v.medidor ? v.medidor === 'horas' : TIPOS_MAQ.includes(v.tipo)) : false;
+const unid = v => porHoras(v) ? 'h' : 'km';
+const fmtLeit = (v, n = v?.km) => n == null || n === '' ? '—' : `${fmtQ(n)} ${unid(v)}`;
+const unidCons = v => porHoras(v) ? 'L/h' : 'L/100 km';
+const fmtCons = (v, c) => c ? `${fmtQ(arred(c, 1))} ${unidCons(v)}` : '—';
 const COMBUST = ['Diesel', 'Gasolina', 'Gás', 'Eléctrico'];
 const ESTADOS_VEIC = ['Disponível', 'Em viagem', 'Em manutenção', 'Inactivo'];
 const ESTADOS_MOT = ['Activo', 'Férias', 'Suspenso', 'Inactivo'];
@@ -44,11 +52,11 @@ const calcT = {
     const km = soma(vs, v => this.kmViagem(v) || 0), litros = soma(ab, a => a.litros);
     return { viagens: vs.length, receita, despesas, lucro: receita - despesas, km, litros, combustivel: soma(ab, a => a.total), consumo: this.consumo(id, de, ate) };
   },
-  consumo(id, de, ate) { // litros por 100 km, pelos odómetros dos abastecimentos
+  consumo(id, de, ate) { // litros por 100 km (viaturas) ou litros por hora (máquinas), pelas leituras dos abastecimentos
     const ab = db.abastecimentos.filter(a => a.veiculoId === id && a.odometro && (!de || (a.data >= de && a.data <= ate))).sort((a, b) => a.odometro - b.odometro);
     if (ab.length < 2) return null;
     const km = ab[ab.length - 1].odometro - ab[0].odometro, l = soma(ab.slice(1), a => a.litros);
-    return km > 0 ? l / km * 100 : null;
+    return km > 0 ? (porHoras(porId('veiculos', id)) ? l / km : l / km * 100) : null;
   },
   alertas() {
     const a = [];
@@ -60,7 +68,7 @@ const calcT = {
     for (const mn of db.vmanutencoes.filter(x => x.estado === 'Agendada' && x.data <= somarDias(hoje(), 5))) a.push({ tipo: 'azul', txt: `Manutenção agendada: ${nomeVeic(mn.veiculoId)} — ${mn.descricao} (${fmtData(mn.data)})`, link: '#/t/manutencoes' });
     for (const v of db.veiculos.filter(v => v.estado !== 'Inactivo')) {
       const ult = db.vmanutencoes.filter(x => x.veiculoId === v.id && x.estado === 'Concluída' && x.proximaKm).sort((a, b) => b.data.localeCompare(a.data))[0];
-      if (ult && v.km >= ult.proximaKm - 500) a.push({ tipo: v.km >= ult.proximaKm ? 'vermelho' : 'ambar', txt: `${v.matricula}: revisão aos ${fmtQ(ult.proximaKm)} km (está com ${fmtQ(v.km)} km)`, link: '#/t/manutencoes' });
+      if (ult && v.km >= ult.proximaKm - (porHoras(v) ? 25 : 500)) a.push({ tipo: v.km >= ult.proximaKm ? 'vermelho' : 'ambar', txt: `${v.matricula}: revisão aos ${fmtLeit(v, ult.proximaKm)} (está com ${fmtLeit(v)})`, link: '#/t/manutencoes' });
     }
     const atraso = db.receitas.filter(r => this.estadoReceita(r) !== 'Pago' && r.data < somarDias(hoje(), -30));
     if (atraso.length) a.push({ tipo: 'ambar', txt: `${atraso.length} receita(s) por cobrar há mais de 30 dias (${fmtCurto(soma(atraso, r => r.valor - this.pagoReceita(r)))} MZN)`, link: '#/t/receitas' });
@@ -201,14 +209,14 @@ PT.despacho = () => {
 
 /* ---------- Veículos ---------- */
 PT.veiculos = () => {
-  const P = 't-veiculos', q = filtro(P, 'q', ''), fe = filtro(P, 'estado', '');
+  const P = 't-veiculos', q = filtro(P, 'q', ''), fe = filtro(P, 'estado', ''), ft = filtro(P, 'tipo', '');
   const t = hoje(), ini = mesDe(t) + '-01', din = verDinheiro();
-  const lista = db.veiculos.filter(v => (!fe || v.estado === fe) && contem([v.matricula, v.marca, v.modelo, v.tipo].join(' '), q));
-  return cabecalho('Veículos', 'A frota: estado, quilometragem, documentos e rentabilidade de cada camião.', btnPri('Novo veículo', 't-novo-veiculo'))
-    + `<div class="cartao"><div class="filtros">${inputFiltro(P, 'q', 'search', 'Pesquisar por matrícula, marca ou modelo…')}${selFiltro(P, 'estado', ESTADOS_VEIC, 'Todos os estados')}${limparFiltros(P)}</div><div class="tabela-wrap"><table><thead><tr><th>Veículo</th><th>Tipo</th><th class="num">Quilometragem</th><th class="num">Consumo</th><th class="num">Viagens (mês)</th>${din ? '<th class="num">Receita (mês)</th><th class="num">Lucro (mês)</th>' : ''}<th>Documentos</th><th>Estado</th><th></th></tr></thead><tbody>
+  const lista = db.veiculos.filter(v => (!fe || v.estado === fe) && (!ft || (ft === 'Máquinas' ? porHoras(v) : ft === 'Viaturas' ? !porHoras(v) : v.tipo === ft)) && contem([v.matricula, v.marca, v.modelo, v.tipo].join(' '), q));
+  return cabecalho('Veículos e máquinas', 'A frota: camiões, viaturas, máquinas, empilhadoras e outros equipamentos — estado, km ou horas, combustível e documentos.', btnPri('Novo veículo / máquina', 't-novo-veiculo'))
+    + `<div class="cartao"><div class="filtros">${inputFiltro(P, 'q', 'search', 'Pesquisar por matrícula, marca ou modelo…')}${selFiltro(P, 'tipo', ['Viaturas', 'Máquinas', ...[...new Set(db.veiculos.map(v => v.tipo).filter(Boolean))].sort()], 'Todos os tipos')}${selFiltro(P, 'estado', ESTADOS_VEIC, 'Todos os estados')}${limparFiltros(P)}</div><div class="tabela-wrap"><table><thead><tr><th>Veículo / máquina</th><th>Tipo</th><th class="num">Km / horas</th><th class="num">Consumo</th><th class="num">Viagens (mês)</th>${din ? '<th class="num">Receita (mês)</th><th class="num">Lucro (mês)</th>' : ''}<th>Documentos</th><th>Estado</th><th></th></tr></thead><tbody>
     ${lista.map(v => { const s = calcT.veiculo(v.id, ini, t), docs = db.documentos.filter(d => d.entidade === 'Veículo' && d.entidadeId === v.id).map(d => calcT.estadoDoc(d)); const ed = docs.includes('Vencido') ? 'Vencido' : docs.includes('A vencer') ? 'A vencer' : docs.length ? 'Válido' : 'Sem data'; const c = calcT.consumo(v.id);
-      return `<tr style="cursor:pointer" data-acc="abrir" data-href="#/t/veiculo/${v.id}"><td><b>${esc(v.matricula)}</b><div class="l2">${esc(v.marca)} ${esc(v.modelo)}${v.ano ? ' · ' + v.ano : ''}</div></td><td>${esc(v.tipo)}<div class="l2">${v.capacidade ? fmtQ(v.capacidade) + ' t' : ''}</div></td><td class="num">${fmtQ(v.km)} km</td><td class="num">${c ? fmtQ(arred(c, 1)) + ' L/100' : '—'}</td><td class="num">${s.viagens}</td>${din ? `<td class="num">${fmtMT(s.receita)}</td><td class="num ${s.lucro < 0 ? 't-vermelho' : 't-verde'}">${fmtMT(s.lucro)}</td>` : ''}<td>${docs.length ? etq(ed) : '<span class="t-suave">—</span>'}</td><td>${etq(v.estado)}</td>${din ? accLinha('veiculos', v.id) : '<td></td>'}</tr>`; }).join('') || '<tr><td colspan="10" class="vazio">Sem veículos. Comece por registar a frota.</td></tr>'}
-    </tbody></table></div><div class="rodape-tabela">${lista.length} veículos · clique numa linha para ver a ficha</div></div>`;
+      return `<tr style="cursor:pointer" data-acc="abrir" data-href="#/t/veiculo/${v.id}"><td><b>${esc(v.matricula)}</b><div class="l2">${esc(v.marca)} ${esc(v.modelo)}${v.ano ? ' · ' + v.ano : ''}</div></td><td>${esc(v.tipo)}<div class="l2">${v.capacidade ? fmtQ(v.capacidade) + ' t' : ''}</div></td><td class="num">${fmtLeit(v)}</td><td class="num">${fmtCons(v, c)}</td><td class="num">${s.viagens}</td>${din ? `<td class="num">${fmtMT(s.receita)}</td><td class="num ${s.lucro < 0 ? 't-vermelho' : 't-verde'}">${fmtMT(s.lucro)}</td>` : ''}<td>${docs.length ? etq(ed) : '<span class="t-suave">—</span>'}</td><td>${etq(v.estado)}</td>${din ? accLinha('veiculos', v.id) : '<td></td>'}</tr>`; }).join('') || '<tr><td colspan="10" class="vazio">Sem veículos nem máquinas. Comece por registar a frota.</td></tr>'}
+    </tbody></table></div><div class="rodape-tabela">${lista.length} veículo(s) / máquina(s) · clique numa linha para ver a ficha</div></div>`;
 };
 PT.veiculo = id => {
   const v = porId('veiculos', id); if (!v) return cabecalho('Veículo não encontrado', '');
@@ -218,14 +226,14 @@ PT.veiculo = id => {
   const vs = db.viagens.filter(x => x.veiculoId === v.id).sort((a, b) => b.data.localeCompare(a.data)).slice(0, 8);
   const ms = db.vmanutencoes.filter(x => x.veiculoId === v.id).sort((a, b) => b.data.localeCompare(a.data)).slice(0, 6);
   const ab = db.abastecimentos.filter(x => x.veiculoId === v.id).sort((a, b) => b.data.localeCompare(a.data)).slice(0, 6);
-  return `<div class="nao-imprimir" style="margin-bottom:10px"><a href="#/t/veiculos" class="btn peq">${ic('voltar', 14)}Veículos</a></div>`
-    + cabecalho(`${esc(v.matricula)} ${etq(v.estado)}`, `${esc(v.marca)} ${esc(v.modelo)} · ${esc(v.tipo)} · ${fmtQ(v.km)} km`, btn(ic('rota', 15) + 'Nova viagem', 't-nova-viagem', `data-veic="${v.id}"`) + btn(ic('bomba', 15) + 'Combustível', 't-novo-abast', `data-veic="${v.id}"`) + btn(ic('ferramenta', 15) + 'Manutenção', 't-nova-manut', `data-veic="${v.id}"`) + btn(ic('documento', 15) + 'Documento', 't-novo-doc', `data-ent="V:${v.id}"`) + (din ? btn(ic('lapis', 15) + 'Editar', 'editar', `data-t="veiculos" data-id="${v.id}"`) : ''))
-    + `<div class="grelha g4">${din ? kpi('Receita (90 dias)', fmtCurto(s.receita), s.viagens + ' viagens', 'receita', 'verde') + kpi('Despesas (90 dias)', fmtCurto(s.despesas), 'combustível, manutenção…', 'dinheiro', 'ambar') + kpi('Lucro (90 dias)', fmtCurto(s.lucro), s.receita ? 'Margem ' + fmtPct(s.lucro / s.receita) : '—', 'tendencia', s.lucro >= 0 ? 'verde' : 'vermelho', s.lucro >= 0 ? 't-verde' : 't-vermelho') : kpi('Viagens (90 dias)', s.viagens, '', 'rota', 'azul')}${kpi('Consumo médio', s.consumo ? fmtQ(arred(s.consumo, 1)) + ' L/100 km' : '—', fmtQ(Math.round(s.litros)) + ' L em 90 dias', 'bomba', 'azul')}</div>
-    <div class="grelha g2 mt">${painel('Dados do veículo', '', linhasFicha([['Matrícula', esc(v.matricula)], ['Marca / modelo', esc(v.marca + ' ' + v.modelo)], ['Ano', v.ano || '—'], ['Tipo', esc(v.tipo)], ['Cor', esc(v.cor || '—')], ['Chassis', esc(v.chassis || '—')], ['Capacidade de carga', v.capacidade ? fmtQ(v.capacidade) + ' t' : '—'], ['Combustível', esc(v.combustivel)], ['Quilometragem', fmtQ(v.km) + ' km'], ['Notas', esc(v.notas || '—')]]), '', true)}
+  return `<div class="nao-imprimir" style="margin-bottom:10px"><a href="#/t/veiculos" class="btn peq">${ic('voltar', 14)}Veículos e máquinas</a></div>`
+    + cabecalho(`${esc(v.matricula)} ${etq(v.estado)}`, `${esc(v.marca)} ${esc(v.modelo)} · ${esc(v.tipo)} · ${fmtLeit(v)}`, btn(ic('rota', 15) + 'Nova viagem', 't-nova-viagem', `data-veic="${v.id}"`) + btn(ic('bomba', 15) + 'Combustível', 't-novo-abast', `data-veic="${v.id}"`) + btn(ic('ferramenta', 15) + 'Manutenção', 't-nova-manut', `data-veic="${v.id}"`) + btn(ic('documento', 15) + 'Documento', 't-novo-doc', `data-ent="V:${v.id}"`) + (din ? btn(ic('lapis', 15) + 'Editar', 'editar', `data-t="veiculos" data-id="${v.id}"`) : ''))
+    + `<div class="grelha g4">${din ? kpi('Receita (90 dias)', fmtCurto(s.receita), s.viagens + ' viagens', 'receita', 'verde') + kpi('Despesas (90 dias)', fmtCurto(s.despesas), 'combustível, manutenção…', 'dinheiro', 'ambar') + kpi('Lucro (90 dias)', fmtCurto(s.lucro), s.receita ? 'Margem ' + fmtPct(s.lucro / s.receita) : '—', 'tendencia', s.lucro >= 0 ? 'verde' : 'vermelho', s.lucro >= 0 ? 't-verde' : 't-vermelho') : kpi('Viagens (90 dias)', s.viagens, '', 'rota', 'azul')}${kpi('Consumo médio', fmtCons(v, s.consumo), fmtQ(Math.round(s.litros)) + ' L em 90 dias', 'bomba', 'azul')}</div>
+    <div class="grelha g2 mt">${painel(porHoras(v) ? 'Dados da máquina' : 'Dados do veículo', '', linhasFicha([['Matrícula', esc(v.matricula)], ['Marca / modelo', esc(v.marca + ' ' + v.modelo)], ['Ano', v.ano || '—'], ['Tipo', esc(v.tipo)], ['Cor', esc(v.cor || '—')], ['Chassis', esc(v.chassis || '—')], ['Capacidade', v.capacidade ? fmtQ(v.capacidade) + ' t' : '—'], ['Combustível', esc(v.combustivel)], [porHoras(v) ? 'Horas de trabalho (horímetro)' : 'Quilometragem', fmtLeit(v)], ['Notas', esc(v.notas || '—')]]), '', true)}
       ${painel('Documentos', docs.length + ' documento(s)', `<table><thead><tr><th>Tipo</th><th>Número</th><th>Validade</th><th>Estado</th><th></th></tr></thead><tbody>${docs.map(d => `<tr><td>${esc(d.tipo)}</td><td>${esc(d.numero || '')}</td><td>${fmtData(d.validade)}</td><td>${etq(calcT.estadoDoc(d))}</td>${accLinha('documentos', d.id)}</tr>`).join('') || '<tr><td colspan="5" class="vazio">Sem documentos.</td></tr>'}</tbody></table>`, '', true)}</div>
     <div class="mt">${painel('Últimas viagens', '', tabelaViagens(vs, true), '', true)}</div>
     <div class="grelha g2 mt">${painel('Manutenções', '', `<table><thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th>${din ? '<th class="num">Custo</th>' : ''}<th>Estado</th></tr></thead><tbody>${ms.map(m => `<tr><td>${fmtData(m.data)}</td><td>${esc(m.tipo)}</td><td>${esc(m.descricao)}</td>${din ? `<td class="num">${fmtMT(m.total)}</td>` : ''}<td>${etq(m.estado)}</td></tr>`).join('') || '<tr><td colspan="5" class="vazio">Sem manutenções.</td></tr>'}</tbody></table>`, '', true)}
-      ${painel('Abastecimentos', '', `<table><thead><tr><th>Data</th><th class="num">Litros</th><th class="num">Odómetro</th>${din ? '<th class="num">Total</th>' : ''}</tr></thead><tbody>${ab.map(a => `<tr><td>${fmtData(a.data)}<div class="l2">${esc(a.posto || '')}</div></td><td class="num">${fmtQ(a.litros)}</td><td class="num">${a.odometro ? fmtQ(a.odometro) : '—'}</td>${din ? `<td class="num">${fmtMT(a.total)}</td>` : ''}</tr>`).join('') || '<tr><td colspan="4" class="vazio">Sem abastecimentos.</td></tr>'}</tbody></table>`, '', true)}</div>`;
+      ${painel('Abastecimentos', '', `<table><thead><tr><th>Data</th><th class="num">Litros</th><th class="num">${porHoras(v) ? 'Horímetro' : 'Odómetro'}</th>${din ? '<th class="num">Total</th>' : ''}</tr></thead><tbody>${ab.map(a => `<tr><td>${fmtData(a.data)}<div class="l2">${esc(a.posto || '')}</div></td><td class="num">${fmtQ(a.litros)}</td><td class="num">${a.odometro ? fmtLeit(v, a.odometro) : '—'}</td>${din ? `<td class="num">${fmtMT(a.total)}</td>` : ''}</tr>`).join('') || '<tr><td colspan="4" class="vazio">Sem abastecimentos.</td></tr>'}</tbody></table>`, '', true)}</div>`;
 };
 
 /* ---------- Motoristas ---------- */
@@ -261,9 +269,9 @@ PT.manutencoes = () => {
   const ini = mesDe(hoje()) + '-01', ano = hoje().slice(0, 4) + '-01-01';
   const custoAno = soma(db.vmanutencoes.filter(m => m.estado === 'Concluída' && m.data >= ano), m => m.total);
   return cabecalho('Manutenções', 'Preventivas e correctivas — custo por veículo e próxima revisão.', btnPri('Nova manutenção', 't-nova-manut'))
-    + `<div class="grelha g4">${kpi('Agendadas', db.vmanutencoes.filter(m => m.estado === 'Agendada').length, 'por fazer', 'relogio', 'azul')}${kpi('Em curso', db.vmanutencoes.filter(m => m.estado === 'Em curso').length, 'camiões na oficina', 'ferramenta', 'ambar')}${din ? kpi('Custo do mês', fmtCurto(soma(db.vmanutencoes.filter(m => m.estado === 'Concluída' && m.data >= ini), m => m.total)), 'concluídas este mês', 'dinheiro', 'ambar') + kpi('Custo do ano', fmtCurto(custoAno), fmtMT(custoAno), 'dinheiro', 'roxo') : ''}</div>
+    + `<div class="grelha g4">${kpi('Agendadas', db.vmanutencoes.filter(m => m.estado === 'Agendada').length, 'por fazer', 'relogio', 'azul')}${kpi('Em curso', db.vmanutencoes.filter(m => m.estado === 'Em curso').length, 'na oficina', 'ferramenta', 'ambar')}${din ? kpi('Custo do mês', fmtCurto(soma(db.vmanutencoes.filter(m => m.estado === 'Concluída' && m.data >= ini), m => m.total)), 'concluídas este mês', 'dinheiro', 'ambar') + kpi('Custo do ano', fmtCurto(custoAno), fmtMT(custoAno), 'dinheiro', 'roxo') : ''}</div>
     <div class="cartao mt"><div class="filtros">${selFiltro(P, 'estado', ['Agendada', 'Em curso', 'Concluída'], 'Todos os estados')}${selFiltro(P, 'veic', db.veiculos.map(v => [v.id, v.matricula]), 'Todos os veículos')}${limparFiltros(P)}</div><div class="tabela-wrap"><table><thead><tr><th>Data</th><th>Veículo</th><th>Descrição</th><th>Oficina</th>${din ? '<th class="num">Peças</th><th class="num">Mão-de-obra</th><th class="num">Total</th>' : ''}<th>Estado</th><th></th></tr></thead><tbody>
-    ${lista.map(m => `<tr><td>${fmtData(m.data)}<div class="l2">${m.odometro ? fmtQ(m.odometro) + ' km' : ''}</div></td><td><a href="#/t/veiculo/${m.veiculoId}">${esc(nomeVeic(m.veiculoId))}</a></td><td>${esc(m.descricao)}<div class="l2">${esc(m.tipo)}</div></td><td>${esc(m.oficina || '')}<div class="l2">${esc(m.mecanico || '')}</div></td>${din ? `<td class="num">${fmtMT(m.custoPecas)}</td><td class="num">${fmtMT(m.custoMaoObra)}</td><td class="num"><b>${fmtMT(m.total)}</b></td>` : ''}<td>${etq(m.estado)}${m.proximaData || m.proximaKm ? `<div class="l2">Próxima: ${[m.proximaData && fmtData(m.proximaData), m.proximaKm && fmtQ(m.proximaKm) + ' km'].filter(Boolean).join(' · ')}</div>` : ''}</td>${accLinha('vmanutencoes', m.id, m.estado !== 'Concluída' ? btn('Concluir', 't-concluir-manut', `data-id="${m.id}"`, 'peq') : '')}</tr>`).join('') || '<tr><td colspan="9" class="vazio">Sem manutenções.</td></tr>'}
+    ${lista.map(m => `<tr><td>${fmtData(m.data)}<div class="l2">${m.odometro ? fmtLeit(porId('veiculos', m.veiculoId), m.odometro) : ''}</div></td><td><a href="#/t/veiculo/${m.veiculoId}">${esc(nomeVeic(m.veiculoId))}</a></td><td>${esc(m.descricao)}<div class="l2">${esc(m.tipo)}</div></td><td>${esc(m.oficina || '')}<div class="l2">${esc(m.mecanico || '')}</div></td>${din ? `<td class="num">${fmtMT(m.custoPecas)}</td><td class="num">${fmtMT(m.custoMaoObra)}</td><td class="num"><b>${fmtMT(m.total)}</b></td>` : ''}<td>${etq(m.estado)}${m.proximaData || m.proximaKm ? `<div class="l2">Próxima: ${[m.proximaData && fmtData(m.proximaData), m.proximaKm && fmtLeit(porId('veiculos', m.veiculoId), m.proximaKm)].filter(Boolean).join(' · ')}</div>` : ''}</td>${accLinha('vmanutencoes', m.id, m.estado !== 'Concluída' ? btn('Concluir', 't-concluir-manut', `data-id="${m.id}"`, 'peq') : '')}</tr>`).join('') || '<tr><td colspan="9" class="vazio">Sem manutenções.</td></tr>'}
     </tbody>${din ? `<tfoot><tr><td colspan="6">Total</td><td class="num">${fmtMT(soma(lista, m => m.total))}</td><td colspan="2"></td></tr></tfoot>` : ''}</table></div></div>`;
 };
 
@@ -275,12 +283,12 @@ PT.combustivel = () => {
   const lista = db.abastecimentos.filter(a => noPeriodo(P, a.data) && (!fv || a.veiculoId == fv)).sort((a, b) => b.data.localeCompare(a.data) || b.id - a.id);
   const l = soma(lista, a => a.litros), tot = soma(lista, a => a.total);
   const de = filtro(P, 'de', '') || '0000', ate = filtro(P, 'ate', '') || '9999';
-  return cabecalho('Combustível', 'Abastecimentos, preço por litro e consumo de cada camião.', btnPri('Registar abastecimento', 't-novo-abast'))
+  return cabecalho('Combustível', 'Abastecimentos, preço por litro e consumo de cada veículo e máquina.', btnPri('Registar abastecimento', 't-novo-abast'))
     + `<div class="grelha g4">${kpi('Litros', fmtQ(Math.round(l)) + ' L', lista.length + ' abastecimentos', 'bomba', 'azul')}${din ? kpi('Custo', fmtCurto(tot), fmtMT(tot), 'dinheiro', 'ambar') + kpi('Preço médio', l ? fmtMT(tot / l) : '—', 'por litro', 'tendencia', 'roxo') : ''}${kpi('Veículos abastecidos', new Set(lista.map(a => a.veiculoId)).size, 'no período', 'camiao', 'verde')}</div>
-    <div class="grelha mt" style="grid-template-columns:2fr 1fr"><div class="cartao"><div class="filtros">${selFiltro(P, 'veic', db.veiculos.map(v => [v.id, v.matricula]), 'Todos os veículos')}${inputFiltro(P, 'de', 'date')}${inputFiltro(P, 'ate', 'date')}${limparFiltros(P)}</div><div class="tabela-wrap"><table><thead><tr><th>Data</th><th>Veículo / motorista</th><th>Posto</th><th class="num">Litros</th>${din ? '<th class="num">Preço/L</th><th class="num">Total</th>' : ''}<th class="num">Odómetro</th><th>Viagem</th><th></th></tr></thead><tbody>
-    ${lista.map(a => { const vi = porId('viagens', a.viagemId); return `<tr><td>${fmtData(a.data)}</td><td>${esc(nomeVeic(a.veiculoId))}<div class="l2">${esc(nomeMot(a.motoristaId))}</div></td><td>${esc(a.posto || '')}<div class="l2">${esc(a.metodo || '')}</div></td><td class="num">${fmtQ(a.litros)}</td>${din ? `<td class="num">${fmtMT(a.precoLitro)}</td><td class="num"><b>${fmtMT(a.total)}</b></td>` : ''}<td class="num">${a.odometro ? fmtQ(a.odometro) : '—'}</td><td>${vi ? `<a href="#/t/viagem/${vi.id}">${esc(vi.numero)}</a>` : '—'}</td>${accLinha('abastecimentos', a.id, clipAnexos(a, 'abastecimentos'))}</tr>`; }).join('') || '<tr><td colspan="9" class="vazio">Sem abastecimentos no período.</td></tr>'}
+    <div class="grelha mt" style="grid-template-columns:2fr 1fr"><div class="cartao"><div class="filtros">${selFiltro(P, 'veic', db.veiculos.map(v => [v.id, v.matricula]), 'Todos os veículos')}${inputFiltro(P, 'de', 'date')}${inputFiltro(P, 'ate', 'date')}${limparFiltros(P)}</div><div class="tabela-wrap"><table><thead><tr><th>Data</th><th>Veículo / motorista</th><th>Posto</th><th class="num">Litros</th>${din ? '<th class="num">Preço/L</th><th class="num">Total</th>' : ''}<th class="num">Km / horas</th><th>Viagem</th><th></th></tr></thead><tbody>
+    ${lista.map(a => { const vi = porId('viagens', a.viagemId); return `<tr><td>${fmtData(a.data)}</td><td>${esc(nomeVeic(a.veiculoId))}<div class="l2">${esc(nomeMot(a.motoristaId))}</div></td><td>${esc(a.posto || '')}<div class="l2">${esc(a.metodo || '')}</div></td><td class="num">${fmtQ(a.litros)}</td>${din ? `<td class="num">${fmtMT(a.precoLitro)}</td><td class="num"><b>${fmtMT(a.total)}</b></td>` : ''}<td class="num">${a.odometro ? fmtLeit(porId('veiculos', a.veiculoId), a.odometro) : '—'}</td><td>${vi ? `<a href="#/t/viagem/${vi.id}">${esc(vi.numero)}</a>` : '—'}</td>${accLinha('abastecimentos', a.id, clipAnexos(a, 'abastecimentos'))}</tr>`; }).join('') || '<tr><td colspan="9" class="vazio">Sem abastecimentos no período.</td></tr>'}
     </tbody><tfoot><tr><td colspan="3">Total</td><td class="num">${fmtQ(l)}</td>${din ? `<td></td><td class="num">${fmtMT(tot)}</td>` : ''}<td colspan="3"></td></tr></tfoot></table></div></div>
-    ${painel('Consumo por veículo', 'Litros por 100 km (pelos odómetros)', barrasLista(db.veiculos.map((v, i) => ({ nome: v.matricula, valor: arred(calcT.consumo(v.id, de, ate) || calcT.consumo(v.id) || 0, 1), cor: CORES[(i + 1) % CORES.length] })).filter(x => x.valor), v => fmtQ(v) + ' L'))}</div>`;
+    ${painel('Consumo de viaturas', 'Litros por 100 km (pelos odómetros)', barrasLista(db.veiculos.filter(v => !porHoras(v)).map((v, i) => ({ nome: v.matricula, valor: arred(calcT.consumo(v.id, de, ate) || calcT.consumo(v.id) || 0, 1), cor: CORES[(i + 1) % CORES.length] })).filter(x => x.valor), v => fmtQ(v) + ' L'))}${db.veiculos.some(porHoras) ? `<div class="mt">${painel('Consumo de máquinas', 'Litros por hora de trabalho (pelos horímetros)', barrasLista(db.veiculos.filter(porHoras).map((v, i) => ({ nome: v.matricula, valor: arred(calcT.consumo(v.id, de, ate) || calcT.consumo(v.id) || 0, 1), cor: CORES[(i + 3) % CORES.length] })).filter(x => x.valor), v => fmtQ(v) + ' L/h'))}</div>` : ''}</div>`;
 };
 
 /* ---------- Financeiro ---------- */
@@ -349,7 +357,7 @@ PT.relatorios = () => {
   const vs = db.viagens.filter(v => v.data >= de && v.data <= ate).sort((a, b) => a.data.localeCompare(b.data));
   if (tipo === 'frota') {
     const linhas = db.veiculos.map(v => ({ v, ...calcT.veiculo(v.id, de, ate) }));
-    corpo = `<h3>Por veículo</h3><table><thead><tr><th>Veículo</th><th class="num">Viagens</th><th class="num">Km</th><th class="num">Litros</th><th class="num">L/100 km</th><th class="num">Receita</th><th class="num">Despesas</th><th class="num">Lucro</th></tr></thead><tbody>${linhas.map(x => `<tr><td>${esc(descVeic(x.v))}</td><td class="num">${x.viagens}</td><td class="num">${fmtQ(x.km)}</td><td class="num">${fmtQ(Math.round(x.litros))}</td><td class="num">${x.consumo ? fmtQ(arred(x.consumo, 1)) : '—'}</td><td class="num">${fmtMT(x.receita)}</td><td class="num">${fmtMT(x.despesas)}</td><td class="num">${fmtMT(x.lucro)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="num">${soma(linhas, x => x.viagens)}</td><td class="num">${fmtQ(soma(linhas, x => x.km))}</td><td class="num">${fmtQ(Math.round(soma(linhas, x => x.litros)))}</td><td></td><td class="num">${fmtMT(soma(linhas, x => x.receita))}</td><td class="num">${fmtMT(soma(linhas, x => x.despesas))}</td><td class="num">${fmtMT(soma(linhas, x => x.lucro))}</td></tr></tfoot></table>
+    corpo = `<h3>Por veículo</h3><table><thead><tr><th>Veículo</th><th class="num">Viagens</th><th class="num">Km</th><th class="num">Litros</th><th class="num">Consumo</th><th class="num">Receita</th><th class="num">Despesas</th><th class="num">Lucro</th></tr></thead><tbody>${linhas.map(x => `<tr><td>${esc(descVeic(x.v))}</td><td class="num">${x.viagens}</td><td class="num">${fmtQ(x.km)}</td><td class="num">${fmtQ(Math.round(x.litros))}</td><td class="num">${fmtCons(x.v, x.consumo)}</td><td class="num">${fmtMT(x.receita)}</td><td class="num">${fmtMT(x.despesas)}</td><td class="num">${fmtMT(x.lucro)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="num">${soma(linhas, x => x.viagens)}</td><td class="num">${fmtQ(soma(linhas, x => x.km))}</td><td class="num">${fmtQ(Math.round(soma(linhas, x => x.litros)))}</td><td></td><td class="num">${fmtMT(soma(linhas, x => x.receita))}</td><td class="num">${fmtMT(soma(linhas, x => x.despesas))}</td><td class="num">${fmtMT(soma(linhas, x => x.lucro))}</td></tr></tfoot></table>
       <h3>Por motorista</h3><table><thead><tr><th>Motorista</th><th class="num">Viagens</th><th class="num">Km</th><th class="num">Receita gerada</th></tr></thead><tbody>${db.motoristas.map(m => { const x = vs.filter(v => v.motoristaId === m.id && v.estado !== 'Cancelada'); return `<tr><td>${esc(m.nome)}</td><td class="num">${x.length}</td><td class="num">${fmtQ(soma(x, v => calcT.kmViagem(v) || 0))}</td><td class="num">${fmtMT(soma(x, v => v.preco))}</td></tr>`; }).join('')}</tbody></table>`;
   } else if (tipo === 'viagens') {
     corpo = `<h3>Viagens</h3><table><thead><tr><th>Nº</th><th>Data</th><th>Rota</th><th>Cliente</th><th>Veículo</th><th>Estado</th><th class="num">Receita</th><th class="num">Despesas</th><th class="num">Lucro</th></tr></thead><tbody>${vs.map(v => `<tr><td>${esc(v.numero)}</td><td>${fmtData(v.data)}</td><td>${rotaTxt(v)}</td><td>${esc(nomeCli(v.clienteId))}</td><td>${esc(nomeVeic(v.veiculoId))}</td><td>${esc(v.estado)}</td><td class="num">${fmtMT(v.estado === 'Cancelada' ? 0 : v.preco)}</td><td class="num">${fmtMT(calcT.despViagem(v.id))}</td><td class="num">${fmtMT(calcT.lucroViagem(v))}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="6">Total</td><td class="num">${fmtMT(soma(vs.filter(v => v.estado !== 'Cancelada'), v => v.preco))}</td><td class="num">${fmtMT(soma(vs, v => calcT.despViagem(v.id)))}</td><td class="num">${fmtMT(soma(vs, v => calcT.lucroViagem(v)))}</td></tr></tfoot></table>`;
@@ -380,16 +388,20 @@ const optCli = () => db.clientes.map(c => [c.id, c.nome]).sort((a, b) => a[1].lo
 
 Object.assign(FORMS, {
   veiculos(reg) {
-    abrirForm({ titulo: reg ? 'Editar veículo' : 'Novo veículo', largo: true, valores: reg || { tipo: 'Camião', combustivel: 'Diesel', estado: 'Disponível', km: 0 },
-      campos: [{ n: 'matricula', l: 'Matrícula', req: 1, ph: 'AAA-123-MC' }, { n: 'tipo', l: 'Tipo', t: 'select', opts: TIPOS_VEIC }, { n: 'marca', l: 'Marca', req: 1 }, { n: 'modelo', l: 'Modelo', req: 1 },
-        { n: 'ano', l: 'Ano', t: 'number', min: 1950, nulo: 1 }, { n: 'cor', l: 'Cor' }, { n: 'chassis', l: 'Nº de chassis' }, { n: 'capacidade', l: 'Capacidade de carga (t)', t: 'number', min: 0, step: 0.5, nulo: 1 },
-        { n: 'combustivel', l: 'Combustível', t: 'select', opts: COMBUST }, { n: 'consumoRef', l: 'Consumo de referência (L/100 km)', t: 'number', min: 0, step: 0.5, nulo: 1 },
-        { n: 'km', l: 'Quilometragem actual', t: 'number', min: 0, req: 1 }, { n: 'estado', l: 'Estado', t: 'select', opts: ESTADOS_VEIC }, { n: 'notas', l: 'Notas', t: 'textarea', cheio: 1 }],
+    const val = reg ? { ...reg, medidor: reg.medidor || (porHoras(reg) ? 'horas' : 'km') } : { tipo: 'Camião', medidor: 'km', combustivel: 'Diesel', estado: 'Disponível', km: 0 };
+    abrirForm({ titulo: reg ? (porHoras(reg) ? 'Editar máquina' : 'Editar veículo') : 'Novo veículo / máquina', largo: true, valores: val,
+      campos: [{ n: 'tipo', l: 'Tipo', req: 1, lista: TODOS_TIPOS, ph: 'Escolha ou escreva: camião, empilhadora, escavadora…', ajuda: 'Pode escrever um tipo que não esteja na lista' },
+        { n: 'medidor', l: 'Como se mede o uso', t: 'select', opts: [['km', 'Quilómetros (conta-quilómetros)'], ['horas', 'Horas de trabalho (horímetro)']], ajuda: 'Camiões e viaturas: km. Máquinas, empilhadoras, geradores: horas.' },
+        { n: 'matricula', l: 'Matrícula ou nº interno', req: 1, ph: 'AAA-123-MC ou EMP-01' }, { n: 'marca', l: 'Marca', req: 1 }, { n: 'modelo', l: 'Modelo', req: 1 },
+        { n: 'ano', l: 'Ano', t: 'number', min: 1950, nulo: 1 }, { n: 'cor', l: 'Cor' }, { n: 'chassis', l: 'Nº de chassis / série' }, { n: 'capacidade', l: 'Capacidade (t)', t: 'number', min: 0, step: 0.5, nulo: 1 },
+        { n: 'combustivel', l: 'Combustível', t: 'select', opts: COMBUST }, { n: 'consumoRef', l: 'Consumo de referência', t: 'number', min: 0, step: 0.5, nulo: 1, ajuda: 'L/100 km para viaturas, L/hora para máquinas' },
+        { n: 'km', l: 'Leitura actual (km ou horas)', t: 'number', min: 0, req: 1, ajuda: 'O que marca hoje o conta-quilómetros ou o horímetro' }, { n: 'estado', l: 'Estado', t: 'select', opts: ESTADOS_VEIC }, { n: 'notas', l: 'Notas', t: 'textarea', cheio: 1 }],
       guardar(v) {
-        v.matricula = v.matricula.toUpperCase();
-        if (db.veiculos.some(x => x.matricula.toUpperCase() === v.matricula && x.id !== reg?.id)) return `Já existe um veículo com a matrícula ${v.matricula}.`;
+        v.matricula = v.matricula.toUpperCase(); v.tipo = v.tipo.trim();
+        if (!v.medidor) v.medidor = TIPOS_MAQ.includes(v.tipo) ? 'horas' : 'km';
+        if (db.veiculos.some(x => x.matricula.toUpperCase() === v.matricula && x.id !== reg?.id)) return `Já existe um veículo ou máquina com a matrícula / nº ${v.matricula}.`;
         if (v.ano && (v.ano > new Date().getFullYear() + 1)) return 'Ano inválido.';
-        reg ? actualizar('veiculos', reg.id, v) : inserir('veiculos', v); auditar('Veículo', v.matricula);
+        reg ? actualizar('veiculos', reg.id, v) : inserir('veiculos', v); auditar(porHoras(v) ? 'Máquina' : 'Veículo', `${v.matricula} (${v.tipo})`);
       } });
   },
   motoristas(reg) {
@@ -470,11 +482,11 @@ Object.assign(FORMS, {
       campos: [{ n: 'data', l: 'Data', t: 'date', req: 1 }, { n: 'veiculoId', l: 'Veículo', t: 'select', opts: optVeic(!!reg), req: 1, int: 1 }, { n: 'motoristaId', l: 'Motorista', t: 'select', opts: optMot(true), vazio: '—', int: 1 },
         { n: 'viagemId', l: 'Viagem (opcional)', t: 'select', opts: db.viagens.filter(x => x.estado !== 'Cancelada').slice(-40).reverse().map(x => [x.id, `${x.numero} — ${nomeVeic(x.veiculoId)} — ${x.origem} → ${x.destino}`]), vazio: '— Nenhuma —', int: 1 },
         { n: 'posto', l: 'Posto', lista: ['Petromoc', 'Galp', 'Total', 'Puma', 'Engen'] }, { n: 'litros', l: 'Litros', t: 'number', min: 0.1, step: 0.01, req: 1 }, { n: 'precoLitro', l: 'Preço por litro (MZN)', t: 'number', min: 0, step: 0.01, req: 1 },
-        { n: 'odometro', l: 'Odómetro (km)', t: 'number', min: 0, nulo: 1, ajuda: 'Serve para calcular o consumo' }, { n: 'metodo', l: 'Pago por', t: 'select', opts: [...METODOS, 'Cartão de frota', 'Crédito no posto'] }, { n: 'recibo', l: 'Nº do recibo' }],
+        { n: 'odometro', l: 'Odómetro / horímetro', t: 'number', min: 0, nulo: 1, ajuda: 'km nas viaturas, horas nas máquinas — serve para calcular o consumo' }, { n: 'metodo', l: 'Pago por', t: 'select', opts: [...METODOS, 'Cartão de frota', 'Crédito no posto'] }, { n: 'recibo', l: 'Nº do recibo' }],
       guardar(v) {
         v.total = arred(v.litros * v.precoLitro);
         const ve = porId('veiculos', v.veiculoId);
-        if (v.odometro && ve && !reg && v.odometro + 1 < (ve.km || 0) - 50000) return 'O odómetro parece errado (muito abaixo da quilometragem do veículo).';
+        if (v.odometro && ve && !reg && v.odometro + 1 < (ve.km || 0) - 50000) return `A leitura parece errada (muito abaixo dos ${fmtLeit(ve)} registados).`;
         const vi = porId('viagens', v.viagemId); if (vi && !v.motoristaId) v.motoristaId = vi.motoristaId;
         const a = reg ? actualizar('abastecimentos', reg.id, v) : inserir('abastecimentos', v);
         sincDespesaAbast(a); auditar('Abastecimento', `${nomeVeic(v.veiculoId)} — ${fmtQ(v.litros)} L`); setTimeout(() => toast(`Abastecimento registado: ${fmtQ(v.litros)} L — ${fmtMT(v.total)}`), 50);
@@ -483,9 +495,9 @@ Object.assign(FORMS, {
   vmanutencoes(reg, pre = {}) {
     abrirForm({ titulo: reg ? 'Editar manutenção' : 'Nova manutenção', largo: true, valores: reg || { data: hoje(), tipo: 'Preventiva', estado: 'Agendada', custoPecas: 0, custoMaoObra: 0, ...pre },
       campos: [{ n: 'veiculoId', l: 'Veículo', t: 'select', opts: optVeic(true), req: 1, int: 1 }, { n: 'data', l: 'Data', t: 'date', req: 1 }, { n: 'tipo', l: 'Tipo', t: 'select', opts: ['Preventiva', 'Correctiva'] }, { n: 'estado', l: 'Estado', t: 'select', opts: ['Agendada', 'Em curso', 'Concluída'] },
-        { n: 'descricao', l: 'O que foi / vai ser feito', req: 1, cheio: 1 }, { n: 'oficina', l: 'Oficina' }, { n: 'mecanico', l: 'Mecânico' }, { n: 'odometro', l: 'Odómetro (km)', t: 'number', min: 0, nulo: 1 },
+        { n: 'descricao', l: 'O que foi / vai ser feito', req: 1, cheio: 1 }, { n: 'oficina', l: 'Oficina' }, { n: 'mecanico', l: 'Mecânico' }, { n: 'odometro', l: 'Odómetro / horímetro', t: 'number', min: 0, nulo: 1 },
         { n: 'custoPecas', l: 'Custo das peças (MZN)', t: 'number', min: 0 }, { n: 'custoMaoObra', l: 'Mão-de-obra (MZN)', t: 'number', min: 0 },
-        { n: 'proximaData', l: 'Próxima revisão (data)', t: 'date' }, { n: 'proximaKm', l: 'Próxima revisão (km)', t: 'number', min: 0, nulo: 1 }, { n: 'notas', l: 'Notas', t: 'textarea', cheio: 1 }],
+        { n: 'proximaData', l: 'Próxima revisão (data)', t: 'date' }, { n: 'proximaKm', l: 'Próxima revisão (km ou horas)', t: 'number', min: 0, nulo: 1 }, { n: 'notas', l: 'Notas', t: 'textarea', cheio: 1 }],
       guardar(v) {
         v.total = arred((v.custoPecas || 0) + (v.custoMaoObra || 0));
         const m = reg ? actualizar('vmanutencoes', reg.id, v) : inserir('vmanutencoes', v);
@@ -693,7 +705,7 @@ MODULOS.t = {
   tabelas: ['veiculos', 'motoristas', 'documentos', 'viagens', 'abastecimentos', 'vmanutencoes', 'vdespesas', 'receitas', 'recebimentos'],
   nav: [
     [null, [['painel', 'Painel', 'grid']]],
-    ['Frota', [['veiculos', 'Veículos', 'camiao'], ['motoristas', 'Motoristas', 'volante'], ['documentos', 'Documentos', 'documento']]],
+    ['Frota', [['veiculos', 'Veículos e máquinas', 'camiao'], ['motoristas', 'Motoristas', 'volante'], ['documentos', 'Documentos', 'documento']]],
     ['Operações', [['viagens', 'Viagens', 'rota'], ['despacho', 'Despacho', 'despacho']]],
     ['Financeiro', [['financeiro', 'Resumo financeiro', 'grafico'], ['receitas', 'Receitas', 'receita'], ['despesas', 'Despesas', 'dinheiro'], ['pagamentos', 'Pagamentos', 'carteira']]],
     ['Manutenção', [['manutencoes', 'Manutenções', 'ferramenta'], ['combustivel', 'Combustível', 'bomba']]],
@@ -723,8 +735,15 @@ MODULOS.t = {
   pesquisa(q) {
     const r = [];
     for (const v of db.viagens) if (contem([v.numero, v.origem, v.destino, v.carga, nomeCli(v.clienteId)].join(' '), q)) r.push(`<a href="#/t/viagem/${v.id}">${esc(v.numero)} — ${esc(v.origem)} → ${esc(v.destino)}<small>Viagem · ${fmtData(v.data)} · ${esc(v.estado)}</small></a>`);
-    for (const v of db.veiculos) if (contem([v.matricula, v.marca, v.modelo].join(' '), q)) r.push(`<a href="#/t/veiculo/${v.id}">${esc(v.matricula)} — ${esc(v.marca)} ${esc(v.modelo)}<small>Veículo · ${esc(v.estado)} · ${fmtQ(v.km)} km</small></a>`);
+    for (const v of db.veiculos) if (contem([v.matricula, v.marca, v.modelo, v.tipo].join(' '), q)) r.push(`<a href="#/t/veiculo/${v.id}">${esc(v.matricula)} — ${esc(v.marca)} ${esc(v.modelo)}<small>${esc(v.tipo || 'Veículo')} · ${esc(v.estado)} · ${fmtLeit(v)}</small></a>`);
     for (const m of db.motoristas) if (contem(m.nome + ' ' + (m.telefone || ''), q)) r.push(`<a href="#/t/motoristas">${esc(m.nome)}<small>Motorista · ${esc(m.telefone || '')}</small></a>`);
     return r.slice(0, 10);
   },
 };
+
+/* no formulário do veículo: escolher um tipo de máquina passa a medir em horas; um tipo de viatura, em km */
+document.addEventListener('change', e => {
+  if (!e.target.matches?.('#f-modal [name=tipo]')) return;
+  const m = e.target.form?.elements.medidor, t = e.target.value.trim(); if (!m) return;
+  if (TIPOS_MAQ.includes(t)) m.value = 'horas'; else if (TIPOS_VEIC.includes(t)) m.value = 'km';
+});

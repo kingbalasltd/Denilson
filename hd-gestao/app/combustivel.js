@@ -56,7 +56,7 @@ FORMS.abastecimentos = (reg, pre = {}) => {
       { n: 'origem', l: 'De onde veio o combustível', t: 'select', opts: [['Depósito', `Depósito da empresa (stock: ${fmtQ(est.litros)} L)`], ['Posto', 'Posto de abastecimento (compra)']], req: 1, cheio: 1 },
       { n: 'data', l: 'Data', t: 'date', req: 1 }, { n: 'veiculoId', l: 'Veículo', t: 'select', opts: optVeic(!!reg), req: 1, int: 1 }, { n: 'motoristaId', l: 'Motorista', t: 'select', opts: optMot(true), vazio: '—', int: 1 },
       { n: 'viagemId', l: 'Viagem (opcional)', t: 'select', opts: db.viagens.filter(x => x.estado !== 'Cancelada').slice(-40).reverse().map(x => [x.id, `${x.numero} — ${nomeVeic(x.veiculoId)} — ${x.origem} → ${x.destino}`]), vazio: '— Nenhuma —', int: 1 },
-      { n: 'litros', l: 'Litros', t: 'number', min: 0.1, step: 0.01, req: 1 }, { n: 'odometro', l: 'Odómetro (km)', t: 'number', min: 0, nulo: 1, ajuda: 'Serve para calcular o consumo' },
+      { n: 'litros', l: 'Litros', t: 'number', min: 0.1, step: 0.01, req: 1 }, { n: 'odometro', l: 'Odómetro / horímetro', t: 'number', min: 0, nulo: 1, ajuda: 'km nas viaturas, horas nas máquinas — serve para calcular o consumo' },
       { n: 'posto', l: 'Posto', lista: FORNECEDORES_COMB }, { n: 'precoLitro', l: 'Preço por litro (MZN)', t: 'number', min: 0, step: 0.01 },
       { n: 'metodo', l: 'Pago por', t: 'select', opts: [...METODOS, 'Cartão de frota', 'Crédito no posto'] }, { n: 'recibo', l: 'Nº do recibo' }],
     guardar(v) {
@@ -71,7 +71,7 @@ FORMS.abastecimentos = (reg, pre = {}) => {
       }
       v.total = arred(v.litros * v.precoLitro);
       const ve = porId('veiculos', v.veiculoId);
-      if (v.odometro && ve && !reg && v.odometro + 1 < (ve.km || 0) - 50000) return 'O odómetro parece errado (muito abaixo da quilometragem do veículo).';
+      if (v.odometro && ve && !reg && v.odometro + 1 < (ve.km || 0) - 50000) return `A leitura parece errada (muito abaixo dos ${fmtLeit(ve)} registados).`;
       const vi = porId('viagens', v.viagemId); if (vi && !v.motoristaId) v.motoristaId = vi.motoristaId;
       const a = reg ? actualizar('abastecimentos', reg.id, v) : inserir('abastecimentos', v);
       sincDespesaAbast(a); auditar('Abastecimento', `${nomeVeic(v.veiculoId)} — ${fmtQ(v.litros)} L (${v.origem === 'Depósito' ? 'do depósito' : 'posto'})`);
@@ -191,3 +191,14 @@ MIGRACOES.push(() => {
   for (const c of db.cdeposito) sincDespesaAcerto(c);
   return true;
 });
+
+/* ao escolher o veículo/máquina no abastecimento ou manutenção: rótulo em km ou horas e última leitura */
+function acertarLeitura() {
+  const f = $('#f-modal'); if (!f?.elements.veiculoId || !f.elements.odometro) return;
+  const ve = porId('veiculos', +f.elements.veiculoId.value), o = f.elements.odometro, lab = o.closest('.campo')?.querySelector('label');
+  if (!ve) return;
+  if (lab) lab.textContent = porHoras(ve) ? 'Horímetro (horas de trabalho)' : 'Odómetro (km)';
+  o.placeholder = 'Última leitura: ' + fmtLeit(ve);
+}
+document.addEventListener('change', e => { if (e.target.matches?.('#f-modal [name=veiculoId]')) acertarLeitura(); });
+document.addEventListener('focusin', e => { if (e.target.matches?.('#f-modal [name=odometro]')) acertarLeitura(); });
