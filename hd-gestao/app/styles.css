@@ -464,3 +464,14 @@ html[data-sem~="lancar"] :is([data-acc^="nova-"],[data-acc^="novo-"],[data-acc^=
 .fin-fich .btn{max-width:260px;display:inline-flex;align-items:center;gap:6px}
 .fin-nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
 .pend-dir{display:flex;align-items:center;gap:10px;text-align:right;flex:none}
+
+/* ---------- Pasta do mês (1.7.0) ---------- */
+.pasta-tab input,.pasta-tab select{height:32px;padding:0 8px;font-size:13px;width:100%;min-width:88px}
+.pasta-tab input.mal{border-color:var(--vermelho,#c0392b)}
+.pasta-tab td{vertical-align:middle}
+.pasta-ok{color:#1a7f4b;font-weight:600;white-space:nowrap}.pasta-falta{color:#b45309;font-size:12px}
+.pasta-assin{display:flex;gap:40px;margin-top:44px;break-inside:avoid}.pasta-assin div{flex:1;border-top:1px solid #333;padding-top:6px;text-align:center}
+.relatorio tfoot{display:table-row-group}
+.pasta-doc table{font-size:10.5px;width:100%}.pasta-doc :is(td,th){padding:4px 5px}.pasta-doc td.num,.pasta-doc th.num{white-space:nowrap}.pasta-doc td:first-child{white-space:nowrap}
+.pasta-tab td:first-child{white-space:nowrap}.pasta-doc h3{break-after:avoid}.pasta-doc tr{break-inside:avoid}
+.pasta-foto{break-before:page;text-align:center}.pasta-foto:first-child{break-before:auto}.pasta-foto img{max-width:100%;max-height:235mm}.pasta-foto p{text-align:left;font-size:12px;margin:0 0 8px}

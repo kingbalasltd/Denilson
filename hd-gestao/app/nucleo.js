@@ -2,7 +2,7 @@
    Um só sistema para os negócios do grupo (fábrica de blocos e transportes). Funciona sem internet. */
 'use strict';
 
-const APP = { nome: 'HD Gestão', versao: '1.6.0', autor: 'KingBalas Ltd' };
+const APP = { nome: 'HD Gestão', versao: '1.7.0', autor: 'KingBalas Ltd' };
 const NATIVO = typeof window !== 'undefined' && !!window.hd;   // dentro do programa Windows (Electron)
 const CHAVE_DB = 'hd-gestao-db-v1';
 const CHAVE_SESSAO = 'hd-gestao-sessao';
@@ -206,7 +206,7 @@ function pode(mod, pag) {
     if (pag === 'definicoes') return admin || (P.paginas.g || []).includes('definicoes');
     if (pag === 'inicio' || pag === 'consolidado') return verGrupo(u) && verDinheiro() && modulosDe(u).length > 0;
     if (pag === 'escolher') return opcoesEntrada(u).length > 1;
-    if (['fin', 'finmov', 'finrel'].includes(pag)) return admin || ((P.paginas.g || []).includes('fin') && !!P.dinheiro);   // departamento financeiro
+    if (['fin', 'finmov', 'finrel', 'finpasta'].includes(pag)) return admin || ((P.paginas.g || []).includes('fin') && !!P.dinheiro);   // departamento financeiro
     if (pag === 'findoc') return admin || (P.paginas.g || []).includes('findoc');
     return false;
   }
@@ -328,7 +328,7 @@ function barraLateral() {
     }
   } else {
     if (pode('g', 'inicio')) h += `<div class="grupo-nav">Grupo</div>` + item('#/g/inicio', 'Visão geral', 'grid', pag === 'inicio') + item('#/g/consolidado', 'Relatório consolidado', 'ficheiro', pag === 'consolidado');
-    const fi = [['fin', 'Painel financeiro', 'grafico'], ['finmov', 'Movimentos', 'dinheiro'], ['findoc', 'Documentos', 'ficheiro'], ['finrel', 'Relatórios', 'imprimir']].filter(x => pode('g', x[0]));
+    const fi = [['fin', 'Painel financeiro', 'grafico'], ['finmov', 'Movimentos', 'dinheiro'], ['findoc', 'Documentos', 'ficheiro'], ['finpasta', 'Pasta do mês', 'camadas'], ['finrel', 'Relatórios', 'imprimir']].filter(x => pode('g', x[0]));
     if (fi.length) { h += `<div class="grupo-nav">Departamento financeiro</div>`; for (const [id, nome, icone] of fi) { const n = id === 'finmov' ? fin.alertas().length : 0; h += item(`#/g/${id}`, nome, icone, pag === id, n ? `<span class="sinal">${n}</span>` : ''); } }
   }
   const sis = [['utilizadores', 'Utilizadores', 'utilizador'], ['definicoes', 'Definições e backup', 'definicoes']].filter(x => pode('g', x[0]));
@@ -815,7 +815,20 @@ function toast(msg) {
 
 /* ---------- impressão, PDF, CSV, ficheiros ---------- */
 function cssTexto() { let s = ''; for (const sh of document.styleSheets) { try { for (const r of sh.cssRules) s += r.cssText + '\n'; } catch { } } return s; }
-function documentoHTML(corpo, titulo) { return `<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>${esc(titulo)}</title><style>${cssTexto()} body{background:#fff;padding:24px} .relatorio{border:0;padding:0;max-width:none}</style></head><body>${corpo}</body></html>`; }
+// tabelas com muitas colunas não cabiam na folha A4 (ficavam cortadas à direita): aperta-as até caberem
+function ajusteFolha(corpo) {
+  if (!corpo.includes('class="relatorio')) return '';
+  const cx = document.createElement('div'); cx.style.cssText = 'position:absolute;left:-9999px;top:0;width:640px;visibility:hidden'; cx.className = 'folha-medida'; document.body.appendChild(cx);
+  const css = n => `.relatorio :is(td,th){padding:${n < 11 ? '3px 4px' : '5px 5px'}}.relatorio :is(table,td,th,td b){font-size:${n}px}.relatorio td .l2{font-size:${n - 1}px}`;
+  const st = document.createElement('style'); let r = '';
+  try {
+    cx.innerHTML = corpo; const rel = cx.querySelector('.relatorio'); if (!rel) return ''; rel.style.cssText = 'border:0;padding:0;max-width:none'; cx.appendChild(st);
+    const cabe = () => [...rel.querySelectorAll('table')].every(t => t.offsetWidth <= rel.clientWidth + 1);
+    for (const n of [0, 12, 11, 10, 9, 8]) { r = n ? css(n) : ''; st.textContent = r.replace(/\.relatorio/g, '.folha-medida .relatorio'); if (cabe()) break; }
+  } finally { cx.remove(); }
+  return r;
+}
+function documentoHTML(corpo, titulo) { const largura = ajusteFolha(corpo); return `<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>${esc(titulo)}</title><style>${cssTexto()} body{background:#fff;padding:24px} .relatorio{border:0;padding:0;max-width:none} ${largura}</style></head><body>${corpo}</body></html>`; }
 function imprimirHTML(corpo, titulo) {
   const fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0';
   document.body.appendChild(fr);

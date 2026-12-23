@@ -61,4 +61,7 @@ documentos (arquivo de PDF, fotos, Word, Excel, CSV — ver e descarregar) e rel
 É uma vista de caixa: combustível do depósito e material do armazém contam na compra, não no uso (`fin.soStock`, `fin.compras`).
 Compras a crédito ficam por pagar até alguém carregar em "Pago" (`credPago`, `credMetodo` no registo de origem).
 Contas "todos os meses" (`repete: 'mes'`) criam a do mês seguinte ao serem pagas (`fin.criarSeguinte`).
+**Pasta do mês** (1.7.0, `app/pasta.js`): vendas, compras, salários e comprovativos de um mês/trimestre para imprimir (ou ZIP) e entregar
+ao contabilista/AT. Documento de apoio: nunca inventa valores fiscais; o que falta aparece como em falta. Dados da factura no campo `fis` do registo.
+Regime e NUIT em `definicoes.fiscal`, `empresa.nuit`, `negocios[m].nuit`. Taxas em `IVA_TAXAS`, `INSS_TRAB`, `INSS_EMP`.
 Tabelas novas `finmov` e `findoc` (sincronizam como as outras). Permissões em Utilizadores → Grupo → Departamento financeiro.
