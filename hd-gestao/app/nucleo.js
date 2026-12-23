@@ -2,7 +2,7 @@
    Um só sistema para os negócios do grupo (fábrica de blocos e transportes). Funciona sem internet. */
 'use strict';
 
-const APP = { nome: 'HD Gestão', versao: '1.5.1', autor: 'KingBalas Ltd' };
+const APP = { nome: 'HD Gestão', versao: '1.6.0', autor: 'KingBalas Ltd' };
 const NATIVO = typeof window !== 'undefined' && !!window.hd;   // dentro do programa Windows (Electron)
 const CHAVE_DB = 'hd-gestao-db-v1';
 const CHAVE_SESSAO = 'hd-gestao-sessao';
@@ -18,6 +18,7 @@ const ACC = {};     // acções dos botões (data-acc)
 const FORMS = {};   // formulários por tabela (data-t)
 const MIGRACOES = [];  // funções que actualizam dados antigos; devolvem true se mudaram algo
 const REGRAS_APAGAR = {}; // tabela -> função(reg) que devolve mensagem de bloqueio ou faz limpeza
+const TABELAS_GRUPO = []; // tabelas que não pertencem a nenhum negócio (ex.: departamento financeiro)
 
 let db = null;
 
@@ -60,7 +61,7 @@ function fmtPct(v) { return nfQ.format(arred((v || 0) * 100, 1)) + ' %'; }
 function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 /* ---------- base de dados ---------- */
-function todasTabelas() { return ['users', 'clientes', 'auditoria', ...ORDEM_MOD.flatMap(m => MODULOS[m].tabelas)]; }
+function todasTabelas() { return ['users', 'clientes', 'auditoria', ...TABELAS_GRUPO, ...ORDEM_MOD.flatMap(m => MODULOS[m].tabelas)]; }
 function dbVazia() {
   const d = { app: 'hd-gestao', versao: 1, seq: {}, empresa: null, negocios: {}, definicoes: { moeda: 'MZN', custoIndirecto: true } };
   for (const t of todasTabelas()) d[t] = [];
@@ -181,10 +182,16 @@ function permPadrao(papel) {
     const M = MODULOS[m]; if (!M) continue;
     paginas[m] = paginasModulo(m).filter(p => ['ADMINISTRADOR', 'GESTOR'].includes(papel) || (p === 'clientes' ? papel !== 'OPERADOR' : (M.acesso[papel] || []).includes(p)));
   }
-  paginas.g = papel === 'OPERADOR' ? [] : ['ADMINISTRADOR', 'GESTOR'].includes(papel) ? ['inicio', 'definicoes'] : ['inicio'];
+  paginas.g = papel === 'OPERADOR' ? [] : [...(['ADMINISTRADOR', 'GESTOR'].includes(papel) ? ['inicio', 'definicoes'] : ['inicio']), 'fin', 'findoc'];
   return { paginas, dinheiro: papel !== 'OPERADOR', lancar: true, editar: papel !== 'OPERADOR', apagar: ['ADMINISTRADOR', 'GESTOR'].includes(papel) };
 }
-function permDe(u) { return !u ? null : u.papel === 'ADMINISTRADOR' || !u.perm ? permPadrao(u.papel) : u.perm; }
+function permDe(u) {
+  if (!u) return null; if (u.papel === 'ADMINISTRADOR') return permPadrao(u.papel); if (u.perm) return u.perm;
+  // utilizador antigo sem permissões gravadas: só vê o departamento financeiro (que junta todos os negócios) se já via todos os negócios
+  const P = permPadrao(u.papel);
+  if (u.negocios && !ORDEM_MOD.filter(negocioActivo).every(m => u.negocios.includes(m))) P.paginas.g = P.paginas.g.filter(p => p !== 'fin' && p !== 'findoc');
+  return P;
+}
 const verDinheiro = () => { const u = eu(); return !!u && (u.papel === 'ADMINISTRADOR' || !!permDe(u).dinheiro); };
 const ehAdmin = () => eu()?.papel === 'ADMINISTRADOR';
 function modulosDe(u) {
@@ -199,6 +206,8 @@ function pode(mod, pag) {
     if (pag === 'definicoes') return admin || (P.paginas.g || []).includes('definicoes');
     if (pag === 'inicio' || pag === 'consolidado') return verGrupo(u) && verDinheiro() && modulosDe(u).length > 0;
     if (pag === 'escolher') return opcoesEntrada(u).length > 1;
+    if (['fin', 'finmov', 'finrel'].includes(pag)) return admin || ((P.paginas.g || []).includes('fin') && !!P.dinheiro);   // departamento financeiro
+    if (pag === 'findoc') return admin || (P.paginas.g || []).includes('findoc');
     return false;
   }
   const M = MODULOS[mod]; if (!M || !modulosDe(u).includes(mod)) return false;
@@ -219,10 +228,12 @@ function marcarPermissoes() {
   const u = eu(), h = document.documentElement;
   h.dataset.sem = !u || u.papel === 'ADMINISTRADOR' ? '' : ['lancar', 'editar', 'apagar'].filter(k => !permDe(u)[k]).join(' ');
 }
-function opcoesEntrada(u) { const mods = modulosDe(u); return [...mods, ...(verGrupo(u) && (u.papel === 'ADMINISTRADOR' || permDe(u).dinheiro) && mods.length > 1 ? ['g'] : [])]; }
+function opcoesEntrada(u) { const mods = modulosDe(u); return [...mods, ...(verGrupo(u) && (u.papel === 'ADMINISTRADOR' || permDe(u).dinheiro) && mods.length > 1 ? ['g'] : []), ...(pode('g', 'fin') || pode('g', 'findoc') ? ['fin'] : [])]; }
 function rotaInicial(u) {
   const mods = modulosDe(u);
-  if (opcoesEntrada(u).length > 1) return '#/g/escolher';
+  const ops = opcoesEntrada(u);
+  if (ops.length > 1) return '#/g/escolher';
+  if (ops[0] === 'fin') return pode('g', 'fin') ? '#/g/fin' : '#/g/findoc';
   return mods.length ? `#/${mods[0]}/painel` : '#/g/semacesso';
 }
 
@@ -302,7 +313,7 @@ function barraLateral() {
   const activa = M?.alias?.[pag] || pag;
   const varios = opcoesEntrada(u).length > 1;
   let h = `<aside class="lateral"><a class="marca" href="${varios ? '#/g/escolher' : '#/'}" title="Escolher o negócio"><div class="marca-icone"><img src="img/marca.png" alt="HD Serviços"></div><div><div class="marca-nome">${esc(APP.nome)}</div><div class="marca-sub">${esc(db.empresa.nome)}</div></div></a>`;
-  const ctx = M ? [mod, nomeNeg(mod), M.icone] : ['g', 'Visão geral do grupo', 'grupo'];
+  const ctx = M ? [mod, nomeNeg(mod), M.icone] : /^fin/.test(pag) ? ['g', 'Departamento financeiro', 'carteira'] : ['g', 'Visão geral do grupo', 'grupo'];
   h += `<a class="contexto" href="${varios ? '#/g/escolher' : '#/'}" ${varios ? '' : 'style="pointer-events:none"'}><span class="q ${ctx[0]}">${ic(ctx[2], 14)}</span><span><span class="n">${esc(ctx[1])}</span><small>${varios ? 'Mudar de negócio' : esc(db.empresa.nome)}</small></span>${varios ? `<span class="seta">${ic('setas', 15)}</span>` : ''}</a>`;
   h += '<nav class="nav">';
   const item = (href, nome, icone, act, sinal = '') => `<a class="item-nav ${act ? 'activo' : ''}" href="${href}">${ic(icone, 16)}<span>${nome}</span>${sinal}</a>`;
@@ -315,8 +326,10 @@ function barraLateral() {
         h += item(`#/${mod}/${id}`, nome, icone, activa === id, n ? `<span class="sinal">${n}</span>` : '');
       }
     }
-  } else if (pode('g', 'inicio')) {
-    h += `<div class="grupo-nav">Grupo</div>` + item('#/g/inicio', 'Visão geral', 'grid', pag === 'inicio') + item('#/g/consolidado', 'Relatório consolidado', 'ficheiro', pag === 'consolidado');
+  } else {
+    if (pode('g', 'inicio')) h += `<div class="grupo-nav">Grupo</div>` + item('#/g/inicio', 'Visão geral', 'grid', pag === 'inicio') + item('#/g/consolidado', 'Relatório consolidado', 'ficheiro', pag === 'consolidado');
+    const fi = [['fin', 'Painel financeiro', 'grafico'], ['finmov', 'Movimentos', 'dinheiro'], ['findoc', 'Documentos', 'ficheiro'], ['finrel', 'Relatórios', 'imprimir']].filter(x => pode('g', x[0]));
+    if (fi.length) { h += `<div class="grupo-nav">Departamento financeiro</div>`; for (const [id, nome, icone] of fi) { const n = id === 'finmov' ? fin.alertas().length : 0; h += item(`#/g/${id}`, nome, icone, pag === id, n ? `<span class="sinal">${n}</span>` : ''); } }
   }
   const sis = [['utilizadores', 'Utilizadores', 'utilizador'], ['definicoes', 'Definições e backup', 'definicoes']].filter(x => pode('g', x[0]));
   if (sis.length) { h += `<div class="grupo-nav">Sistema</div>`; for (const [id, nome, icone] of sis) h += item(`#/g/${id}`, nome, icone, mod === 'g' && pag === id); }
@@ -364,10 +377,11 @@ function contem(txt, q) { return !q || String(txt).toLowerCase().includes(q.toLo
 const nomeCli = id => porId('clientes', id)?.nome || '—';
 function linhasFicha(pares) { return `<table class="ficha-linhas"><tbody>${pares.map(([k, v]) => `<tr><td>${k}</td><td>${v ?? '—'}</td></tr>`).join('')}</tbody></table>`; }
 
+const dataOk = d => d && d >= '2000' && d < '2100' ? d : '';   // data apagada ou ano a meio de escrever
 function periodoSel(P, def = 'd30') {
   const p = filtro(P, 'periodo', def), t = hoje(), m = mesDe(t);
   const ant = ultimosMeses(2)[0];
-  const map = { d30: [somarDias(t, -29), t, 'Últimos 30 dias'], hoje: [t, t, 'Hoje'], semana: [inicioSemana(t), t, 'Esta semana'], mes: [m + '-01', t, 'Este mês'], anterior: [ant + '-01', fimMes(ant), 'Mês anterior'], tri: [ultimosMeses(3)[0] + '-01', t, 'Últimos 3 meses'], ano: [t.slice(0, 4) + '-01-01', t, 'Este ano'], pers: [filtro(P, 'de', m + '-01'), filtro(P, 'ate', t), 'Personalizado'] };
+  const map = { d30: [somarDias(t, -29), t, 'Últimos 30 dias'], hoje: [t, t, 'Hoje'], semana: [inicioSemana(t), t, 'Esta semana'], mes: [m + '-01', t, 'Este mês'], anterior: [ant + '-01', fimMes(ant), 'Mês anterior'], tri: [ultimosMeses(3)[0] + '-01', t, 'Últimos 3 meses'], ano: [t.slice(0, 4) + '-01-01', t, 'Este ano'], pers: [dataOk(filtro(P, 'de')) || m + '-01', dataOk(filtro(P, 'ate')) || t, 'Personalizado'] };
   const [de, ate, nome] = map[p] || map[def];
   const html = `<select data-filtro="${P}.periodo">${opcoes(Object.entries(map).map(([k, v]) => [k, v[2]]), p)}</select>` + (p === 'pers' ? inputFiltro(P, 'de', 'date') + inputFiltro(P, 'ate', 'date') : '');
   return { de, ate, nome, html };
@@ -542,7 +556,7 @@ function resumoPerm(u) {
 }
 PG.utilizadores = () => cabecalho('Utilizadores', 'Quem entra no sistema, o que vê e o que pode fazer.', btnPri('Novo utilizador', 'novo-utilizador'))
   + `<div class="grelha" style="grid-template-columns:2fr 1fr"><div class="cartao"><div class="tabela-wrap"><table><thead><tr><th>Nome</th><th>Utilizador</th><th>Perfil e acesso</th><th>Negócios</th><th>Último acesso</th><th>Estado</th><th></th></tr></thead><tbody>
-  ${db.users.map(u => `<tr><td><b>${esc(u.nome)}</b></td><td>${esc(u.username)}</td><td>${PAPEIS[u.papel]}<div class="perm-resumo">${esc(resumoPerm(u))}</div></td><td>${u.papel === 'ADMINISTRADOR' ? '<span class="t-suave">Todos</span>' : modulosDe(u).map(etqNeg).join(' ') || '<span class="t-suave">—</span>'}</td><td>${u.ultimoAcesso ? fmtData(u.ultimoAcesso) + ' ' + u.ultimoAcesso.slice(11, 16) : '—'}</td><td>${etq(u.activo ? 'Activo' : 'Inactivo')}</td>${accLinha('users', u.id)}</tr>`).join('')}
+  ${db.users.map(u => `<tr><td><b>${esc(u.nome)}</b></td><td>${esc(u.username)}</td><td>${PAPEIS[u.papel]}<div class="perm-resumo">${esc(resumoPerm(u))}</div></td><td>${u.papel === 'ADMINISTRADOR' ? '<span class="t-suave">Todos</span>' : (modulosDe(u).map(etqNeg).join(' ') + (['fin', 'findoc'].some(p => (permDe(u).paginas.g || []).includes(p)) ? ' <span class="etq cinza">Financeiro</span>' : '')).trim() || '<span class="t-suave">—</span>'}</td><td>${u.ultimoAcesso ? fmtData(u.ultimoAcesso) + ' ' + u.ultimoAcesso.slice(11, 16) : '—'}</td><td>${etq(u.activo ? 'Activo' : 'Inactivo')}</td>${accLinha('users', u.id)}</tr>`).join('')}
   </tbody></table></div></div>${painel('Como funciona', '', `<p>Ao criar um utilizador, escolha um <b>perfil</b> como ponto de partida e depois marque ou desmarque o que essa pessoa <b>vê</b> e o que pode <b>fazer</b>.</p>
     <p class="mt"><b>Operador</b> — para os trabalhadores: só regista dados (produção, entregas, viagens, combustível). Não altera nem apaga o que já foi lançado e não vê dinheiro.</p>
     <p class="mt"><b>Financeiro</b> — receitas, despesas, pagamentos, salários e relatórios. Não apaga.</p>
@@ -553,7 +567,7 @@ PG.utilizadores = () => cabecalho('Utilizadores', 'Quem entra no sistema, o que 
 const MODELOS_PERFIL = [['OPERADOR', 'Operador — trabalhador, só regista dados'], ['FINANCEIRO', 'Financeiro'], ['GESTOR', 'Gestor'], ['ADMINISTRADOR', 'Administrador — tudo']];
 function gradePerm(P) {
   const cx = (nome, tit, sub, on, din) => `<label class="perm-cx"><input type="checkbox" name="${nome}" ${on ? 'checked' : ''} ${din ? 'data-din="1"' : ''}><span><b>${tit}</b>${sub ? `<small>${sub}</small>` : ''}</span></label>`;
-  const pg = (m, p, nome, on) => `<label class="perm-pag"><input type="checkbox" name="pg-${m}-${p}" ${on ? 'checked' : ''} ${PAG_DINHEIRO.includes(p) || (m === 'g' && p === 'inicio') ? 'data-din="1"' : ''}>${esc(nome)}${PAG_DINHEIRO.includes(p) || (m === 'g' && p === 'inicio') ? ' <span class="din">MZN</span>' : ''}</label>`;
+  const pg = (m, p, nome, on) => `<label class="perm-pag"><input type="checkbox" name="pg-${m}-${p}" ${on ? 'checked' : ''} ${PAG_DINHEIRO.includes(p) || (m === 'g' && (p === 'inicio' || p === 'fin')) ? 'data-din="1"' : ''}>${esc(nome)}${PAG_DINHEIRO.includes(p) || (m === 'g' && (p === 'inicio' || p === 'fin')) ? ' <span class="din">MZN</span>' : ''}</label>`;
   const negs = ORDEM_MOD.filter(negocioActivo);
   return `<div class="perm-sec" id="perm-caixa">
     <div class="alerta c-azul" id="perm-admin-nota" style="display:none">${ic('info', 15)}<span>O administrador vê e faz tudo, em todos os negócios.</span></div>
@@ -564,7 +578,8 @@ function gradePerm(P) {
       ${negs.map(m => `<div class="perm-neg"><h4>${esc(nomeNeg(m))}<button type="button" class="btn peq" data-perm-todos="${m}">Marcar tudo</button></h4>
         ${MODULOS[m].nav.filter(([g]) => g).map(([g, it]) => `<div class="perm-grupo"><span>${esc(g)}</span>${it.map(([p, n]) => pg(m, p, n, (P.paginas[m] || []).includes(p))).join('')}</div>`).join('')}
         <div class="t-suave" style="font-size:11.5px;margin-top:4px">O painel do negócio aparece sempre. Páginas <span class="din" style="color:#b07a00;font-weight:700">MZN</span> precisam de "Ver valores em dinheiro".</div></div>`).join('')}
-      <div class="perm-neg"><h4>Grupo</h4><div class="perm-grupo">${pg('g', 'inicio', 'Visão geral do grupo', (P.paginas.g || []).includes('inicio'))}${pg('g', 'definicoes', 'Definições (sem utilizadores nem backups)', (P.paginas.g || []).includes('definicoes'))}</div></div>
+      <div class="perm-neg"><h4>Grupo</h4><div class="perm-grupo">${pg('g', 'inicio', 'Visão geral do grupo', (P.paginas.g || []).includes('inicio'))}${pg('g', 'definicoes', 'Definições (sem utilizadores nem backups)', (P.paginas.g || []).includes('definicoes'))}</div>
+        <div class="perm-grupo"><span>Departamento financeiro</span>${pg('g', 'fin', 'Painel, movimentos e relatórios financeiros (dinheiro de todos os negócios)', (P.paginas.g || []).includes('fin'))}${pg('g', 'findoc', 'Documentos financeiros (ver e anexar ficheiros)', (P.paginas.g || []).includes('findoc'))}</div></div>
     </div></div>`;
 }
 function preencherPerm(f, P) {
@@ -607,7 +622,7 @@ FORMS.users = reg => {
       else {
         v.perm = lerPerm(f);
         v.negocios = negs.filter(m => (v.perm.paginas[m] || []).length);
-        if (!v.negocios.length) return 'Marque pelo menos uma página que esta pessoa pode ver.';
+        if (!v.negocios.length && !['fin', 'findoc'].some(p => (v.perm.paginas.g || []).includes(p))) return 'Marque pelo menos uma página que esta pessoa pode ver.';
       }
       if (db.users.some(u => u.username.toLowerCase() === v.username.toLowerCase() && u.id !== reg?.id)) return 'Esse nome de utilizador já existe.';
       if (reg && reg.id === eu().id && (v.papel !== 'ADMINISTRADOR' || !v.activo)) return 'Não pode tirar o seu próprio acesso de administrador.';
@@ -902,8 +917,9 @@ function pesquisar(q) {
   if (q.length < 2) { box.hidden = true; return; }
   const r = [];
   const mods = modulosDe(eu());
-  if (verDinheiro()) for (const c of db.clientes) if (contem(c.nome + ' ' + (c.telefone || '') + ' ' + (c.nuit || ''), q)) r.push(`<a href="#/${mods[0]}/clientes">${esc(c.nome)}<small>Cliente · ${esc(c.telefone || '')}</small></a>`);
+  if (verDinheiro() && mods.length) for (const c of db.clientes) if (contem(c.nome + ' ' + (c.telefone || '') + ' ' + (c.nuit || ''), q)) r.push(`<a href="#/${mods[0]}/clientes">${esc(c.nome)}<small>Cliente · ${esc(c.telefone || '')}</small></a>`);
   for (const m of mods) for (const x of MODULOS[m].pesquisa(q)) r.push(x);
+  r.unshift(...fin.pesquisa(q).slice(0, 6));
   box.innerHTML = r.slice(0, 14).join('') || '<div style="padding:12px" class="t-suave">Nada encontrado.</div>';
   box.hidden = false;
 }

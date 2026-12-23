@@ -52,3 +52,13 @@ Publicar uma actualização (só muda a pasta `app/`):
 - Se uma versão nova não arrancar, o programa volta sozinho à anterior e não a oferece de novo.
 - Alterações em `electron/` (main.js, preload.js) ou na versão do Electron precisam do instalador:
   publique com `--requer-instalador` (ou `--minimo-base X.Y.Z`) e o programa manda descarregar o instalador.
+
+## Departamento financeiro (desde 1.6.0)
+
+Área do grupo (fora dos negócios) em `app/financas.js`: painel (entradas, saídas, saldo, contas a pagar/receber),
+movimentos (os recebimentos e despesas da fábrica e dos transportes entram sozinhos; o resto lança-se ali, com ficheiros),
+documentos (arquivo de PDF, fotos, Word, Excel, CSV — ver e descarregar) e relatórios (PDF, impressão, CSV/Excel).
+É uma vista de caixa: combustível do depósito e material do armazém contam na compra, não no uso (`fin.soStock`, `fin.compras`).
+Compras a crédito ficam por pagar até alguém carregar em "Pago" (`credPago`, `credMetodo` no registo de origem).
+Contas "todos os meses" (`repete: 'mes'`) criam a do mês seguinte ao serem pagas (`fin.criarSeguinte`).
+Tabelas novas `finmov` e `findoc` (sincronizam como as outras). Permissões em Utilizadores → Grupo → Departamento financeiro.

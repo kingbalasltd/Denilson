@@ -16,6 +16,13 @@ function iluGrupo() {
   return `<svg viewBox="0 0 340 210" aria-hidden="true">${g}</svg>`;
 }
 
+function iluFin() {
+  let g = '<line x1="20" y1="180" x2="320" y2="180" stroke="#cfcfca"/>';
+  [[40, 60], [62, 48], [54, 80], [86, 66], [78, 104], [110, 92]].forEach(([e, s], i) => { const x = 34 + i * 48; g += `<rect x="${x}" y="${180 - e}" width="14" height="${e}" fill="#1a7f4b"/><rect x="${x + 16}" y="${180 - s}" width="14" height="${s}" fill="#e08a00"/>`; });
+  g += '<circle cx="290" cy="38" r="22" fill="#fff" stroke="#15181c" stroke-width="1.6"/><path d="M290 27v22M296 31h-9a5 5 0 0 0 0 10h4a5 5 0 0 1 0 10h-10" fill="none" stroke="#15181c" stroke-width="1.6" stroke-linecap="round"/>';
+  return `<svg viewBox="0 0 340 210" aria-hidden="true">${g}</svg>`;
+}
+
 /* ---------- ecrã ---------- */
 function ecraEscolha() {
   const u = eu(), ops = opcoesEntrada(u), t = hoje(), ini = mesDe(t) + '-01', d30 = somarDias(t, -29);
@@ -23,7 +30,12 @@ function ecraEscolha() {
   const dataTxt = new Date(t + 'T12:00').toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const portas = ops.map((m, i) => {
     let titulo, desc, ilu, nums, cor, href;
-    if (m === 'g') {
+    if (m === 'fin') {
+      const L = pode('g', 'fin') ? fin.linhas(ini, t) : null, T = L && fin.totais(L);
+      titulo = 'Departamento financeiro'; desc = 'Entradas, saídas, contas a pagar e a receber, documentos e relatórios do grupo.';
+      ilu = iluFin(); cor = '#1a7f4b'; href = pode('g', 'fin') ? '#/g/fin' : '#/g/findoc';
+      nums = T ? [[fmtCurto(T.ent), 'entradas do mês'], [fmtCurto(T.sai), 'saídas do mês'], [db.findoc.length, 'documentos']] : [[db.findoc.length, 'documentos'], ['', ''], ['', '']];
+    } else if (m === 'g') {
       const { tot } = resumoGrupo(d30, t);
       const nAl = modulosDe(u).reduce((n, x) => n + MODULOS[x].alertas().length, 0);
       titulo = 'Visão geral do grupo'; desc = 'Os negócios lado a lado: lucro, contas a receber, alertas e relatório consolidado.';
@@ -36,7 +48,7 @@ function ecraEscolha() {
       nums.push(verDinheiro() ? [fmtCurto(M.resumo(ini, t).receita), (M.rotuloReceita || 'receita').toLowerCase() + ' do mês'] : (op[2] ? [op[2][1], op[2][0].toLowerCase()] : ['', '']));
     }
     return `<a class="porta" href="${href}" style="--c:${cor}" data-tecla="${i + 1}">
-      <div class="cab"><i></i>${m === 'g' ? esc(db.empresa.nome) : 'Negócio'}<kbd>${i + 1}</kbd></div>
+      <div class="cab"><i></i>${m === 'g' ? esc(db.empresa.nome) : m === 'fin' ? 'Departamento' : 'Negócio'}<kbd>${i + 1}</kbd></div>
       <span class="ir">${ic('seta', 16)}</span>
       <h2>${esc(titulo)}</h2><div class="desc">${esc(desc)}</div>
       <div class="ilu">${ilu}</div>

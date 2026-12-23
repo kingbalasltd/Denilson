@@ -350,7 +350,7 @@ input[type=checkbox]{accent-color:var(--tinta)}
 
 /* permissões: esconde o que o utilizador não pode fazer (o clique também é bloqueado) */
 html[data-sem~="apagar"] [data-acc="apagar"],
-html[data-sem~="editar"] :is([data-acc="editar"],[data-acc="acertar-stock"],[data-acc="t-acertar-dep"],[data-acc="t-dep-minimo"],[data-acc="p-ponto-config"],[data-acc="cancelar-encomenda"],[data-acc="t-cancelar"],[data-acc="p-anular"]),
+html[data-sem~="editar"] :is([data-acc="editar"],[data-acc="fin-pagar"],[data-acc="acertar-stock"],[data-acc="t-acertar-dep"],[data-acc="t-dep-minimo"],[data-acc="p-ponto-config"],[data-acc="cancelar-encomenda"],[data-acc="t-cancelar"],[data-acc="p-anular"]),
 html[data-sem~="lancar"] :is([data-acc^="nova-"],[data-acc^="novo-"],[data-acc^="t-nova-"],[data-acc^="t-novo-"],[data-acc^="p-novo-"],[data-acc^="p-nova-"],[data-acc="t-desp-viagem"]):not([data-acc="novo-utilizador"]){display:none!important}
 /* formulário de permissões */
 .perm-sec{grid-column:1/-1;margin-top:6px}
@@ -455,3 +455,12 @@ html[data-sem~="lancar"] :is([data-acc^="nova-"],[data-acc^="novo-"],[data-acc^=
 .cartao:has(> * .donut-wrap),.cartao:has(.donut-wrap){container-type:inline-size}
 @container (max-width:560px){.donut-wrap{flex-direction:column;align-items:stretch;gap:14px}.donut-wrap svg{align-self:center}.donut-leg{width:100%}}
 .cod{white-space:nowrap}
+
+/* ---------- Departamento financeiro (1.6.0) ---------- */
+.linha-pend{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--linha)}
+.linha-pend:last-child{border-bottom:0}
+.fin-fichs{display:flex;flex-direction:column;gap:5px}
+.fin-fich{display:inline-flex;align-items:center;gap:2px}
+.fin-fich .btn{max-width:260px;display:inline-flex;align-items:center;gap:6px}
+.fin-nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+.pend-dir{display:flex;align-items:center;gap:10px;text-align:right;flex:none}
